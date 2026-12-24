@@ -9,7 +9,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-DATA = Path(__file__).resolve().parent.parent / "SAFERA_devkit"
+DATA = Path(__file__).resolve().parent / "data" / "devkit"
 
 
 def read_data(filename):

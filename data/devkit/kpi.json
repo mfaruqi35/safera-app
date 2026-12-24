@@ -1,0 +1,240 @@
+{
+ "hotspot_ways": 806,
+ "hotspot_km": 91.2,
+ "hotspot_len_pct": 6.0,
+ "hotspot_risk_pct": 32.1,
+ "hotspot_riderkm_pct": 28.2,
+ "lambda": [
+  {
+   "lam": "0",
+   "t": 5.589,
+   "dt_pct": 0.0,
+   "dt_s": 0.0,
+   "km": 3.557,
+   "risk": 1.2323,
+   "dr_pct": 0.0
+  },
+  {
+   "lam": "0.5",
+   "t": 5.61,
+   "dt_pct": 0.37573805689747886,
+   "dt_s": 1.2599999999999945,
+   "km": 3.505,
+   "risk": 1.1592,
+   "dr_pct": 5.931997078633444
+  },
+  {
+   "lam": "1",
+   "t": 5.643,
+   "dt_pct": 0.9661835748792091,
+   "dt_s": 3.239999999999963,
+   "km": 3.483,
+   "risk": 1.1173,
+   "dr_pct": 9.33214314696097
+  },
+  {
+   "lam": "2",
+   "t": 5.727,
+   "dt_pct": 2.4691358024691246,
+   "dt_s": 8.279999999999994,
+   "km": 3.459,
+   "risk": 1.0598,
+   "dr_pct": 13.998214720441437
+  },
+  {
+   "lam": "4",
+   "t": 5.89,
+   "dt_pct": 5.385578815530501,
+   "dt_s": 18.059999999999956,
+   "km": 3.437,
+   "risk": 0.9941,
+   "dr_pct": 19.329708674835665
+  },
+  {
+   "lam": "8",
+   "t": 6.111,
+   "dt_pct": 9.339774557165859,
+   "dt_s": 31.31999999999996,
+   "km": 3.443,
+   "risk": 0.9444,
+   "dr_pct": 23.362817495739673
+  }
+ ],
+ "engineering_minus10_fatal_pct": 22.6,
+ "engineering_minus10_injury_pct": 12.9,
+ "admin_minus5pct_fatal": 18.5,
+ "top_roads": [
+  {
+   "name": "Jalan Sultan Iskandar Muda",
+   "risk_km": 2023,
+   "pct": 8.8,
+   "hot_km": 1.49
+  },
+  {
+   "name": "Jalan Mohammad Daud Beureueh",
+   "risk_km": 1755,
+   "pct": 7.7,
+   "hot_km": 0.04
+  },
+  {
+   "name": "Jalan Teuku Umar",
+   "risk_km": 1413,
+   "pct": 6.2,
+   "hot_km": 2.77
+  },
+  {
+   "name": "Jalan Teuku Nyak Arief",
+   "risk_km": 1313,
+   "pct": 5.7,
+   "hot_km": 1.15
+  },
+  {
+   "name": "Jalan Teuku Muhammad Hasan",
+   "risk_km": 1294,
+   "pct": 5.6,
+   "hot_km": 0.52
+  },
+  {
+   "name": "Jalan T. Iskandar",
+   "risk_km": 1136,
+   "pct": 5.0,
+   "hot_km": 0.32
+  },
+  {
+   "name": "Jalan Teungku Chik Ditiro",
+   "risk_km": 1056,
+   "pct": 4.6,
+   "hot_km": 2.24
+  },
+  {
+   "name": "Jalan Teungku Imum Lueng Bata",
+   "risk_km": 735,
+   "pct": 3.2,
+   "hot_km": 0.65
+  },
+  {
+   "name": "Jalan Syiah Kuala",
+   "risk_km": 622,
+   "pct": 2.7,
+   "hot_km": 0.47
+  },
+  {
+   "name": "Jalan Sultan Alauddin Mahmudsyah",
+   "risk_km": 600,
+   "pct": 2.6,
+   "hot_km": 0.94
+  },
+  {
+   "name": "Jalan Sultan Alaidin Johan Syah",
+   "risk_km": 589,
+   "pct": 2.6,
+   "hot_km": 0.65
+  },
+  {
+   "name": "Jalan Banda Aceh-Medan",
+   "risk_km": 463,
+   "pct": 2.0,
+   "hot_km": 0.0
+  },
+  {
+   "name": "Jalan Sultan Malikul Saleh",
+   "risk_km": 397,
+   "pct": 1.7,
+   "hot_km": 0.0
+  },
+  {
+   "name": "Jalan Teuku Panglima Nyak Makam",
+   "risk_km": 361,
+   "pct": 1.6,
+   "hot_km": 0.0
+  },
+  {
+   "name": "Jalan Pocut Baren",
+   "risk_km": 344,
+   "pct": 1.5,
+   "hot_km": 0.26
+  }
+ ],
+ "by_kecamatan": [
+  {
+   "kec": "Baiturrahman",
+   "km": 90.91,
+   "vk_pct": 22.31,
+   "rk_pct": 24.21,
+   "hot_km": 39.12,
+   "H": 0.19
+  },
+  {
+   "kec": "Kuta Alam",
+   "km": 156.53,
+   "vk_pct": 19.87,
+   "rk_pct": 21.14,
+   "hot_km": 31.91,
+   "H": 0.18
+  },
+  {
+   "kec": "Lueng Bata",
+   "km": 90.7,
+   "vk_pct": 11.92,
+   "rk_pct": 11.46,
+   "hot_km": 7.14,
+   "H": 0.17
+  },
+  {
+   "kec": "Ulee Kareng",
+   "km": 101.03,
+   "vk_pct": 10.64,
+   "rk_pct": 8.27,
+   "hot_km": 0.0,
+   "H": 0.16
+  },
+  {
+   "kec": "Syiah Kuala",
+   "km": 202.48,
+   "vk_pct": 9.43,
+   "rk_pct": 7.57,
+   "hot_km": 4.52,
+   "H": 0.16
+  },
+  {
+   "kec": "Meuraxa",
+   "km": 122.79,
+   "vk_pct": 6.52,
+   "rk_pct": 7.47,
+   "hot_km": 1.86,
+   "H": 0.19
+  },
+  {
+   "kec": "Banda Raya",
+   "km": 99.2,
+   "vk_pct": 6.45,
+   "rk_pct": 6.66,
+   "hot_km": 5.11,
+   "H": 0.15
+  },
+  {
+   "kec": "Luar batas",
+   "km": 504.53,
+   "vk_pct": 6.03,
+   "rk_pct": 5.83,
+   "hot_km": 0.53,
+   "H": 0.08
+  },
+  {
+   "kec": "Jaya Baru",
+   "km": 96.72,
+   "vk_pct": 4.58,
+   "rk_pct": 5.56,
+   "hot_km": 0.81,
+   "H": 0.18
+  },
+  {
+   "kec": "Kuta Raja",
+   "km": 44.63,
+   "vk_pct": 2.25,
+   "rk_pct": 1.81,
+   "hot_km": 0.2,
+   "H": 0.2
+  }
+ ]
+}
