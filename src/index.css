@@ -1,0 +1,31 @@
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
+
+:root {
+  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  color: #182838;
+  background: #f5f8fa;
+  --muted: #617385;
+  --teal: #00776c;
+  --line: #dfe7eb;
+  font-synthesis: none;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ol { margin: 0 }
+button, select, a { color: inherit; font: inherit; cursor: pointer }
+button, select { background: none; padding: 0; border: 0 }
+button, a { display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+a { text-decoration: none }
+button:disabled { opacity: .7; cursor: wait }
+svg { flex-shrink: 0 }
+h1 { font-size: 30px; letter-spacing: -1.1px; line-height: 1.3 }
+h2 { font-size: 17px; letter-spacing: -.4px; font-weight: 750 }
+p, small { color: var(--muted); font-size: 13px; line-height: 1.65 }
+table { border-collapse: collapse; width: 100%; font-size: 13px; text-align: left; font-variant-numeric: tabular-nums }
+th, td { border-top: 1px solid #e9eef1; padding: 14px 22px }
+th { background: #f8fafb; color: var(--muted); font-weight: 600 }
+td:last-child { font-weight: 650 }
+dialog { width: min(560px, 92%); max-height: 80dvh; border-radius: 18px; border: 0; padding: 24px; color: inherit }
+dialog::backdrop { background: #13233377 }
+dialog p { margin: 12px 0 }
+:focus-visible { outline: 3px solid #2894ce; outline-offset: 3px }
+
