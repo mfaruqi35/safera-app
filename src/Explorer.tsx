@@ -90,7 +90,7 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
             {Object.entries(classes).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </div>
-        <RoadMap local={Boolean(region.code)} roads={filtered} mode={mode} street={street} onSelect={setSelected}/>
+        <RoadMap context={roads} region={scoped} roads={filtered} mode={mode} street={street} onSelect={setSelected}/>
       </section>
       <section className="panel guide">
         <h2>{active.label}</h2>

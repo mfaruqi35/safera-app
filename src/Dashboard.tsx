@@ -151,7 +151,7 @@ export function Overview({ data, roads, bpjs }: { data: Summary; roads: Road[]; 
         <div className="row panel-title"><h2>{topic.mapTitle}</h2>
           <a href={mapUrl}>Jelajahi peta <ArrowRight size={16} /></a>
         </div>
-        <RoadMap roads={region.roads} mode={topic.id} local={Boolean(region.code)} />
+        <RoadMap roads={region.roads} mode={topic.id} context={roads} />
       </section>
     </div>
     <AreaChart areas={data.by_kecamatan} topic={topic} />

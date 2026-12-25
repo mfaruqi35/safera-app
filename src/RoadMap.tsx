@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import { ImageOverlay, MapContainer, TileLayer, useMap, useMapEvents } from 'react-leaflet'
-import { Crosshair, Maximize, Minimize } from 'lucide-react'
+import { Crosshair, Maximize2, Minimize2, Scan } from 'lucide-react'
 import 'leaflet/dist/leaflet.css'
 import { format, type Comparison, type Road } from './data'
+import StreetBase from './StreetBase'
 import { exposureMap } from './exposureMap'
 
 const center: L.LatLngTuple = [5.551, 95.325]
@@ -21,7 +22,8 @@ function Heat({ roads }: { roads: Road[] }) {
 
 type Props = {
   roads: Road[]
-  local?: boolean
+  context?: Road[]
+  region?: Road[]
   street?: string
   mode?: Mode
   result?: Comparison
@@ -31,7 +33,7 @@ type Props = {
 function Roads({ roads, mode = 'risk', street, onSelect, zoom }: Props & {zoom:number}) {
   const map = useMap()
   const all = Boolean(street) || zoom >= 15 || (mode === 'hot' && !roads.some(r => r.properties.hot))
-  const width = street ? 4 : Math.max(0.85, Math.min(3.6, 1.1 + (zoom - 13.25) * 0.55))
+  const width = street ? 4 : Math.max(0.95, Math.min(4, 1.35 + (zoom - 13.25) * 0.65))
   useEffect(() => {
     const key = field[mode]
     const chosen = street ? roads.filter(r => r.properties.name === street) : roads
@@ -71,18 +73,38 @@ function ZoomListener({ change }: { change: (zoom:number) => void }) {
   return null
 }
 
-function Focus({ roads, street, result, local }: Props) {
+// Focus on the main cluster when a handful of long approach roads stretch the view.
+// The full extent remains available from the "Tampilkan semua ruas" control.
+function roadBounds(roads: Road[], focus: boolean) {
+  const bounds = L.latLngBounds([])
+  const latitudes: number[] = []
+  const longitudes: number[] = []
+  for (const road of roads) {
+    const coords = road.geometry.coordinates
+    for (const [lon, lat] of coords) bounds.extend([lat, lon])
+    if (focus) {
+      const [lon, lat] = coords[Math.floor(coords.length / 2)]
+      latitudes.push(lat)
+      longitudes.push(lon)
+    }
+  }
+  if (!focus || roads.length < 12) return bounds
+  latitudes.sort((a,b) => a-b)
+  longitudes.sort((a,b) => a-b)
+  const edge = Math.floor(roads.length * (roads.length > 2500 ? 0.12 : 0.08))
+  const last = roads.length - edge - 1
+  return L.latLngBounds([latitudes[edge], longitudes[edge]], [latitudes[last], longitudes[last]])
+}
+
+function Focus({ roads, street, result, context, region }: Props) {
   const map = useMap()
   useEffect(() => {
     const layer = L.featureGroup().addTo(map)
     map.closePopup()
-    const focusBounds = L.latLngBounds([])
-    if (street || local) {
-      for (const road of roads) {
-        if (street && road.properties.name !== street) continue
-        for (const [lon,lat] of road.geometry.coordinates) focusBounds.extend([lat, lon])
-      }
-    }
+    const target = !roads.length && region ? region : roads
+    const local = context && context !== target
+    const focusBounds = street ? roadBounds(roads.filter(r => r.properties.name === street), false)
+      : local && target.length ? roadBounds(target, true) : undefined
     if (result) {
       const coords = (route: Comparison['fastest']) =>
         route.path.map(([lon, lat]): L.LatLngTuple => [lat, lon])
@@ -97,20 +119,31 @@ function Focus({ roads, street, result, local }: Props) {
     }
     function fit() {
       map.invalidateSize()
-      const bounds = focusBounds.isValid() ? focusBounds : layer.getBounds()
-      if (bounds.isValid()) map.fitBounds(bounds, { padding: local && !street ? [22, 35] : [52, 55], maxZoom: 17, animate: false })
+      const bounds = focusBounds ?? layer.getBounds()
+      if (bounds.isValid()) map.fitBounds(bounds, { padding: local && !street ? [16, 26] : [40, 48], maxZoom: 17.5, animate: false })
       else map.setView(center, map.getSize().x < 520 ? 12.5 : 13.25, { animate: false })
     }
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(map.getContainer())
     return () => { observer.disconnect(); layer.remove() }
-  }, [map, roads, result, street, local])
+  }, [map, roads, result, street, context, region])
   return null
 }
 
 
-export default function RoadMap({ roads, mode = 'risk', street, result, onSelect, local }: Props) {
+export default function RoadMap({ roads, mode = 'risk', street, result, onSelect, context, region }: Props) {
+  const [simple, setSimple] = useState(() => sessionStorage.getItem('safera-basemap') !== 'full')
+  const map = useRef<L.Map>(null)
+  function chooseBase(value: boolean) {
+    setSimple(value)
+    sessionStorage.setItem('safera-basemap', value ? 'roads' : 'full')
+  }
+  function fitAll() {
+    const selected = street ? roads.filter(road => road.properties.name === street) : roads
+    const bounds = roadBounds(selected, false)
+    if (bounds.isValid()) map.current?.fitBounds(bounds, { padding: [18, 35], maxZoom: 18 })
+  }
   const renderer = useMemo(() => L.canvas({ tolerance: 3 }), [])
   const [zoom,setZoom] = useState(13.25)
   const noHot = mode === 'hot' && !roads.some(r => r.properties.hot)
@@ -128,23 +161,30 @@ export default function RoadMap({ roads, mode = 'risk', street, result, onSelect
     return () => document.removeEventListener('fullscreenchange', onFullscreen)
   }, [])
 
-  return <div className="map" ref={container}>
-    <MapContainer center={center} zoom={13.25} zoomSnap={0.25} renderer={renderer} minZoom={11} maxZoom={18}
-      scrollWheelZoom={Boolean(onSelect)} maxBounds={[[5.40, 95.15], [5.70, 95.50]]}>
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
+  return <div className={simple ? 'map roads-only' : 'map'} ref={container}>
+    <MapContainer ref={map} center={center} zoom={13.25} zoomSnap={0.25} renderer={renderer} minZoom={11} maxZoom={18}
+      scrollWheelZoom maxBounds={[[5.40, 95.15], [5.70, 95.50]]}>
+      {simple ? <StreetBase roads={roads} context={context} street={street} /> :
+        <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />}
 
       <ZoomListener change={setZoom} />
       {heat ? <Heat roads={roads} /> :
         (showRoads || result) && <Roads roads={roads} street={street} mode={result ? 'hot' : mode}
           zoom={result ? 13 : zoom} onSelect={onSelect} />}
-      <Focus key={reset} local={local} roads={roads} street={street} result={result} />
+      <Focus key={reset} region={region} context={context} roads={roads} street={street} result={result} />
     </MapContainer>
     <div className="map-tools">
+      <div className="base-switch" role="group" aria-label="Tampilan peta">
+        <button aria-pressed={simple} title="Jalan tanpa gedung dan nama wilayah" onClick={() => chooseBase(true)}>Jalan</button>
+        <button aria-pressed={!simple} title="Peta lengkap dengan gedung dan nama wilayah" onClick={() => chooseBase(false)}>Lengkap</button>
+      </div>
+      {!result && <button title="Tampilkan semua ruas dalam pilihan" aria-label="Tampilkan semua ruas dalam pilihan"
+        onClick={fitAll} disabled={!roads.length}><Scan size={17} /></button>}
       <button title="Pusatkan peta" onClick={() => setReset(reset + 1)}><Crosshair size={17} /></button>
       {document.fullscreenEnabled && <button title={expanded ? 'Perkecil peta' : 'Layar penuh'}
         onClick={() => expanded ? document.exitFullscreen() : container.current?.requestFullscreen()}>
-        {expanded ? <Minimize size={17} /> : <Maximize size={17} />}
+        {expanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
       </button>}
     </div>
     {!result && (!roads.length || noTraffic || (noHot && !street)) &&
