@@ -56,10 +56,12 @@ export function Scenarios({ data }: { data: Summary }) {
 }
 
 const explanations = [
+  ['Bagaimana filter wilayah bekerja?', 'Setiap ruas dihitung utuh di wilayah tempat titik tengahnya berada. Garis jalan dapat melewati batas. Peta memakai batas gampong dari Cahya DSN (wilayah_boundaries) untuk memperkirakan lokasi. Perbandingan dari paper memakai pengelompokan asli penelitian sehingga angkanya bisa berbeda.',
+   'Data mencakup 90 gampong di Banda Aceh dan 67 gampong di sebagian Aceh Besar. Sebanyak 49 ruas tanpa kecocokan tunggal hanya muncul pada Semua wilayah. Status zona rawan mengikuti hasil penelitian pada jaringan lengkap.'],
   ['Apa arti bahaya, paparan, dan risiko?', 'Indeks bahaya (H) membandingkan karakteristik ruas pada skala 0–1. Model mempertimbangkan kecepatan, kepadatan simpang, hambatan samping, dan ruas cepat tanpa median. Nilai H sebesar 0,7 menunjukkan skor relatif. Peluang kecelakaan aktual belum diketahui.',
    'Paparan menggambarkan seberapa banyak pengemudi melintasi suatu ruas. Intensitas risiko mengalikan H dengan jumlah perjalanan simulasi. Untuk menghitung skor paparan risiko (km-bahaya), model juga memperhitungkan panjang ruas yang dilalui.'],
   ['Bagaimana membaca warna pada peta?', 'Pada skala kota, peta konsentrasi merangkum skor km-bahaya sepanjang ruas dan memperhalus sebarannya di sekitar jalan. Warna merah menunjukkan konsentrasi relatif tinggi. Visualisasi ini ditambahkan untuk membantu membaca data penelitian.',
-   'Saat diperbesar, peta konsentrasi menampilkan garis berdasarkan intensitas risiko. Pilihan Bahaya jalan memakai H, sedangkan Paparan pengemudi memakai total kilometer perjalanan simulasi. Peringkat dihitung dalam kelas jalan yang dipilih.'],
+   'Saat diperbesar, peta konsentrasi menampilkan garis berdasarkan intensitas risiko. Pilihan Bahaya jalan memakai H, sedangkan Paparan pengemudi memakai total kilometer perjalanan simulasi. Peringkat dihitung dalam wilayah dan kelas jalan yang dipilih.'],
   ['Bagaimana zona rawan ditentukan?', 'Zona rawan (hotspot) berasal dari analisis Getis-Ord Gi* dengan jarak 300 meter, 999 permutasi, z positif, dan p < 0,05. Sebanyak 806 ruas masuk klaster risiko tinggi. Ruas di luar klaster tetap dapat memiliki indeks bahaya tinggi.',
    'Peringkat koridor menggabungkan paparan ruas dengan nama jalan yang sama. Karena itu, suatu koridor dapat memiliki paparan tinggi sekalipun hanya sedikit ruasnya masuk zona rawan.'],
   ['Bagaimana API memilih rute?', 'Dijkstra menghitung biaya tiap sisi dengan rumus waktu × (1 + λ × H). Uji API membandingkan kandidat tercepat (λ = 0) dengan kandidat SAFERA (λ = 2). Paparan satu perjalanan adalah jumlah panjang tiap sisi dalam kilometer dikalikan H.',
@@ -71,8 +73,9 @@ const explanations = [
 export function Method() {
   return <section className="panel methods">
     {explanations.map(([title, first, second],index) =>
-      <details key={title} open={index === 0}>
+      <details key={title} open={index === 1}>
         <summary>{title}</summary><p>{first}</p><p>{second}</p>
+          {index === 0 && <a className="link" href="/wilayah-LICENSE.txt">Sumber dan lisensi batas wilayah</a>}
       </details>)}
     <small>Sumber · Paper SAFERA, subbab 3.4–3.8 dan 4.3–4.7, Lampiran 9, 13 dan 16.</small>
   </section>

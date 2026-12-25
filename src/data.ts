@@ -27,7 +27,7 @@ export type Summary = {
   admin_minus5pct_fatal: number
   lambda: { lam: string; dt_pct: number; dt_s: number; dr_pct: number }[]
   top_roads: Corridor[]
-  by_kecamatan: { kec: string; vk_pct: number; rk_pct: number; hot_km: number }[]
+  by_kecamatan: { kec: string; km: number; vk_pct: number; rk_pct: number; hot_km: number }[]
 }
 
 export type Route = {

@@ -12,7 +12,7 @@ import './App.css'
 
 const sections = [
   { path: '/', icon: LayoutDashboard, label: 'Ringkasan', title: 'Ringkasan keselamatan jalan',
-    subtitle: 'Dalam simulasi 18.000 perjalanan ojol, paparan risiko dihitung dari tingkat bahaya jalan dan jarak yang dilalui pengemudi.' },
+    subtitle: 'Pilih topik dan wilayah untuk melihat hasil simulasi 18.000 perjalanan ojol.' },
   { path: '/peta', icon: Map, label: 'Peta Risiko', title: 'Peta risiko',
     subtitle: 'Pilih satu tampilan peta atau cari jalan untuk memeriksa ruas tertentu.' },
   { path: '/koridor', icon: ListOrdered, label: 'Prioritas Koridor', title: 'Prioritas koridor',
@@ -59,7 +59,7 @@ function Page({ roads, data, bpjs }: { roads: Road[]; data: Summary; bpjs: boole
     case '/simulasi': return <Scenarios data={data} />
     case '/uji-rute': return <RouteTest roads={roads} />
     case '/metodologi': return <Method />
-    default: return <Overview data={data} roads={roads} bpjs={bpjs} />
+    default: return <Overview key={bpjs ? 'BPJS' : 'Dishub'} data={data} roads={roads} bpjs={bpjs} />
   }
 }
 
@@ -91,13 +91,14 @@ export default function App() {
     <header>
       <button className="mobile" aria-label="Buka menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
       <strong className="mobile">SAFERA</strong>
-      <div className="city"><MapPin size={17} />Kota Banda Aceh</div>
+      <div className="city"><MapPin size={17} />Banda Aceh dan sekitarnya</div>
       <a className="model" href="/metodologi">Data simulasi</a>
       <label className="role"><Building2 size={18} />
         <select aria-label="Tampilan ringkasan" value={role} onChange={event => {
           sessionStorage.setItem('safera-view', event.target.value)
           setRole(event.target.value)
           if (current.path !== '/') location.assign('/')
+          else history.replaceState(null, '', '/')
         }}>
           <option>Dishub</option><option value="BPJS">BPJS Ketenagakerjaan</option>
         </select><ChevronDown size={15} />
@@ -105,7 +106,7 @@ export default function App() {
     </header>
     <main>
       <div className="heading">
-        <small className="mobile">Kota Banda Aceh · Data simulasi</small>
+        <small className="mobile">Banda Aceh dan sekitarnya · Data simulasi</small>
         <h1>{current.title}</h1>
         <p>{current.subtitle}</p>
       </div>

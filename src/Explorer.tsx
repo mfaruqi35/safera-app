@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
 import { type Road, type Summary, format } from './data'
 import { CorridorInfo } from './Dashboard'
+import { RegionFilter } from './RegionFilter'
+import { useRegion } from './useRegion'
 import RoadMap, { type Mode } from './RoadMap'
 
 const modes = [
@@ -25,24 +27,36 @@ function normalize(text: string) {
 }
 
 export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}) {
-  const initial = new URLSearchParams(location.search).get('jalan')
-  const [street, setStreet] = useState(roads.some(r=>r.properties.name === initial) ? initial ?? '' : '')
+  const region = useRegion(roads)
+  const scoped = region.roads
+  const params = new URLSearchParams(location.search)
+  const initial = params.get('jalan')
+  const initialMode = modes.find(item => item.id === params.get('mode'))?.id
+  const [street, setStreet] = useState(scoped.some(r=>r.properties.name === initial) ? initial ?? '' : '')
   const [query, setQuery] = useState(street)
   const [category, setCategory] = useState('')
-  const [mode, setMode] = useState<Mode>(street ? 'hot' : 'risk')
+  const [mode, setMode] = useState<Mode>(initialMode ?? (street ? 'hot' : 'risk'))
   const [selected, setSelected] = useState<Road>()
-  const filtered = useMemo(() => category ? roads.filter(r => roadClass(r) === category) : roads, [category,roads])
+  const filtered = useMemo(() => category ? scoped.filter(r => roadClass(r) === category) : scoped, [category,scoped])
   const names = useMemo(() => Array.from(new Set(filtered.flatMap(r => r.properties.name ? [r.properties.name] : []))).sort(), [filtered])
   const matches = query.trim() && query !== street ? names.filter(name => normalize(name).includes(normalize(query))).slice(0,6) : []
   const active = modes.find(item => item.id === mode)!
-  const corridor = data.top_roads.find(r => r.name === street)
+  const corridor = region.code ? undefined : data.top_roads.find(r => r.name === street)
   const detail = selected?.properties
+
+  useEffect(() => {
+    const url = new URL(location.href)
+    if (street) url.searchParams.set('jalan', street)
+    else url.searchParams.delete('jalan')
+    if (mode === (street ? 'hot' : 'risk')) url.searchParams.delete('mode')
+    else url.searchParams.set('mode', mode)
+    history.replaceState(null, '', url)
+  }, [street, mode])
 
   function focus(name:string) {
     setStreet(name)
     setQuery(name)
     setSelected(undefined)
-    history.replaceState(null, '', name ? '?jalan=' + encodeURIComponent(name) : '/peta')
   }
 
   return <>
@@ -50,6 +64,7 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
       {modes.map(item => <button key={item.id} aria-pressed={item.id === mode}
         onClick={() => { setMode(item.id); setSelected(undefined) }}>{item.label}</button>)}
     </div>
+    <RegionFilter region={region} onChange={() => { setCategory(''); focus('') }} />
     <div className="main-grid explorer">
       <section className="panel map-panel">
         <div className="filters">
@@ -75,7 +90,7 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
             {Object.entries(classes).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </div>
-        <RoadMap roads={filtered} mode={mode} street={street} onSelect={setSelected}/>
+        <RoadMap local={Boolean(region.code)} roads={filtered} mode={mode} street={street} onSelect={setSelected}/>
       </section>
       <section className="panel guide">
         <h2>{active.label}</h2>
@@ -96,7 +111,7 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
           <div className="detail">
             <h2>{street || 'Cara membaca peta'}</h2>
             <p>{street ? 'Pilih garis jalan untuk melihat data tiap ruas.' : 'Perbesar peta untuk melihat lebih banyak ruas. Pilih garis jalan untuk melihat rinciannya.'}</p>
-            {mode !== 'hot' && <p>Persentase pada legenda menunjukkan peringkat ruas dalam kelas jalan yang ditampilkan. Merah menandai kelompok 10% teratas.</p>}
+            {mode !== 'hot' && <p>Persentase pada legenda menunjukkan peringkat ruas dalam pilihan wilayah dan kelas jalan. Merah menandai kelompok 10% teratas.</p>}
           </div>}
         <a className="link" href="/metodologi">Cara menghitung risiko <ArrowRight size={15} /></a>
       </section>
