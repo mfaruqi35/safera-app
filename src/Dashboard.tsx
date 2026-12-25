@@ -106,15 +106,15 @@ function Highlight({ data, area, topic, bpjs }: {
       <strong>{area ? areaValue(area, topic) : content.value}</strong>
       <p>{content.note}</p>
     </div>
-    <details key={topic.id + (area?.kec ?? '')}>
+    <details>
       <summary>Bagaimana membacanya? <ChevronDown size={16} /></summary>
       <p>{content.explanation}</p>
-      {!area && <p>Dari {format(data.total)} ruas yang dianalisis, {format(data.hotspot_ways)} ruas masuk zona rawan.</p>}
+      <p>Di seluruh wilayah studi, {format(data.hotspot_ways)} dari {format(data.total)} ruas masuk zona rawan.</p>
       <a href="/metodologi">Baca metodologi <ArrowRight size={15} /></a>
     </details>
-    {!area && <a className="primary" href={bpjs ? '/pemantauan' : '/koridor'}>
-      {bpjs ? 'Lihat target K3' : 'Lihat jalan prioritas'} <ArrowRight size={16} />
-    </a>}
+    <a className="primary" href={bpjs ? '/pemantauan' : '/koridor'}>
+      {bpjs ? 'Lihat semua target K3' : 'Lihat semua jalan prioritas'} <ArrowRight size={16} />
+    </a>
   </section>
 }
 

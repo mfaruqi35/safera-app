@@ -33,10 +33,10 @@ export function useRegion(roads: Road[]) {
 
   const levels = [
     { label: 'Kota / kabupaten', value: city, parent: '', placeholder: 'Semua wilayah', options: cities },
-    ...(city ? [{ label: 'Kecamatan', value: district, parent: city, placeholder: 'Semua kecamatan',
-      options: codes.filter(c => c.length === 8 && c.startsWith(city)) }] : []),
-    ...(district ? [{ label: 'Gampong', value: village, parent: district, placeholder: 'Semua gampong',
-      options: codes.filter(c => c.startsWith(district + '.')) }] : []),
+    { label: 'Kecamatan', value: district, parent: city, placeholder: 'Semua kecamatan',
+      options: city ? codes.filter(c => c.length === 8 && c.startsWith(city)) : [] },
+    { label: 'Gampong', value: village, parent: district, placeholder: 'Semua gampong',
+      options: district ? codes.filter(c => c.startsWith(district + '.')) : [] },
   ]
   return { code, setCode, levels, roads: filtered, name: names[code], partial: city === '11.06' }
 }

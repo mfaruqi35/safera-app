@@ -36,9 +36,9 @@ main { padding:30px var(--pad) 44px; max-width:1510px; margin:auto }
 .overview-controls, .topic-picker, .scope, .highlight summary {
   display:flex; align-items:center; gap:8px;
 }
-.overview-controls { flex-wrap:wrap; justify-content:space-between; margin-bottom:18px; gap:14px }
+.overview-controls { flex-direction:column; align-items:stretch; margin-bottom:18px; gap:14px }
 .topic-picker {
-  background:#e7eef1; border-radius:12px; padding:5px; gap:3px;
+  align-self:flex-start; background:#e7eef1; border-radius:12px; padding:5px; gap:3px;
 }
 .topic-picker button {
   color:#465c6b; padding:11px 17px; font-size:13px; font-weight:680; border-radius:9px;
@@ -47,11 +47,19 @@ main { padding:30px var(--pad) 44px; max-width:1510px; margin:auto }
 .topic-picker button[aria-pressed=true] {
   background:white; color:#00685d; box-shadow:0 1px 4px #1a38451c;
 }
-.region-controls { min-width:0 }
-.region-controls:has(.region-fields button) { flex-basis:100% }
-.region-fields { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
-.region-fields .link { padding:10px 6px }
-.region-controls p { margin:7px 0 0; font-size:12px }
+.region-controls {
+  display:grid; grid-template-columns: minmax(0, 1fr) 226px; gap:16px; align-items:center;
+}
+.region-fields {
+  display:grid; grid-template-columns:1.15fr 1fr 1fr auto; align-items:center; gap:10px;
+}
+.region-fields .link { padding:10px 6px; white-space:nowrap }
+.region-fields .link:disabled { color:#617385; text-decoration:none; cursor:default }
+.region-controls p { text-align:right; font-size:12px; line-height:1.5; font-variant-numeric:tabular-nums }
+.region-controls p b { display:block; font-size:14px; color:#274450 }
+.region-picker:has(select:disabled) { background:#eef2f5; color:#657583 }
+.region-picker select:disabled { opacity:1; cursor:default }
+.region-picker select:disabled + svg { color:inherit }
 main > .region-controls { margin-bottom:16px }
 .region-picker {
   position:relative; color:#274450; background:white; border:1px solid #d4e1e4;
@@ -62,7 +70,7 @@ main > .region-controls { margin-bottom:16px }
 }
 .region-picker select {
   appearance:none; font-size:13px; font-weight:700; width:100%; border-radius:10px;
-  padding:22px 34px 8px 13px; min-width:min(196px,100%); text-overflow:ellipsis;
+  padding:22px 34px 8px 13px; min-width:0; text-overflow:ellipsis;
 }
 .region-picker svg { position:absolute; right:12px; top:19px; pointer-events:none; color:var(--teal) }
 .map-note {
@@ -78,6 +86,7 @@ main > .region-controls { margin-bottom:16px }
 .scope { font-size:13px; font-weight:650; color:var(--teal); gap:6px }
 .highlight h2 { margin:34px 0 8px; font-size:16px; color:#415768; font-weight:650 }
 .highlight strong { display:block; font-size:clamp(38px,3.6vw,56px); letter-spacing:-.05em; line-height:1.2 }
+.highlight > div > p { min-height:3lh }
 .highlight p { margin-top:12px; font-size:14px; color:#516575; max-width:42ch }
 .highlight details { font-size:13px; margin:22px 0; padding-top:18px; border-top:1px solid var(--line); width:100% }
 .highlight summary, .highlight details a { color:var(--teal); font-weight:700; cursor:pointer }
@@ -188,6 +197,12 @@ td:nth-child(2) { color:#52667a }
 .message { margin: 45px auto; font-size: 14px; text-align: center; padding: 30px }
 .message button { margin: 15px auto 0; display: flex }
 
+@media(max-width:1200px) {
+  .region-controls { grid-template-columns:1fr; gap:8px }
+  .region-controls p { text-align:left }
+  .region-controls p b { display:inline; font-size:inherit }
+  .region-controls p b::after { content:' · ' }
+}
 @media(max-width:1180px) {
   .shell { --side:205px; --pad:22px }
   nav { padding:0 10px }
@@ -212,15 +227,21 @@ td:nth-child(2) { color:#52667a }
   th,td { padding:13px }
 }
 @media(max-width:780px) {
-  .region-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
   .region-picker:first-child { grid-column:1/-1 }
   .region-picker select { min-width:0; font-size:12px }
-  .region-fields .link { font-size:12px; padding:8px 4px }
-  .region-controls:has(.region-fields button) { flex-basis:auto }
+  .region-controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 8px }
+  .region-fields { display:contents }
+  .region-controls p { grid-area:3/1/4/3; padding-right:114px; font-size:11px; min-height:2lh }
+  .region-controls p b { display:block }
+  .region-controls p b::after { content:none }
+  .region-fields .link { grid-area:3/2; justify-self:end; z-index:1; font-size:12px; padding:8px 4px }
+  .topic-picker { align-self:stretch }
   .overview-controls { align-items:stretch; flex-direction:column; gap:10px; margin-bottom:14px }
   .topic-picker button { flex:1; padding:10px 4px; font-size:12px; flex-direction:column; gap:5px }
   .overview { grid-template-columns:1fr }
-  .highlight { border-right:none; border-bottom:1px solid var(--line); padding:20px }
+  .overview .map-panel { grid-row:1; border-bottom:1px solid var(--line) }
+  .highlight > div > p { min-height:auto }
+  .highlight { border-right:none; padding:20px }
   .highlight .scope { display:none }
   .highlight h2 { margin:0 0 4px; font-size:15px }
   .highlight p { max-width:none; font-size:13px; margin-top:8px }
