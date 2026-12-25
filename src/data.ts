@@ -5,6 +5,11 @@ export type Road = GeoJSON.Feature<GeoJSON.LineString, {
   highway: string
   hot: number
   H: number
+  way: number
+  length: number
+  risk: number
+  risk_km: number
+  veh_km: number
   highRisk: boolean
 }>
 
@@ -18,6 +23,9 @@ export type Summary = {
   hotspot_risk_pct: number
   hotspot_riderkm_pct: number
   engineering_minus10_fatal_pct: number
+  engineering_minus10_injury_pct: number
+  admin_minus5pct_fatal: number
+  lambda: { lam: string; dt_pct: number; dt_s: number; dr_pct: number }[]
   top_roads: Corridor[]
   by_kecamatan: { kec: string; vk_pct: number; rk_pct: number; hot_km: number }[]
 }

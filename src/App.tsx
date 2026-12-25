@@ -1,211 +1,66 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
-  ArrowUpRight, ArrowRight, ArrowLeft, ChevronDown, ChevronRight, MapPin,
-  ChartNoAxesCombined, LayoutDashboard, Route as RouteIcon, ShieldCheck, TriangleAlert,
-  Gauge, Building2, Smartphone, X, Play, CheckCircle2, CircleHelp, RotateCcw,
+  ArrowUpRight, BookOpen, Building2, ChevronDown, ClipboardCheck, FlaskConical,
+  LayoutDashboard, ListOrdered, Map, MapPin, Menu, Route, ShieldCheck, Smartphone, X,
 } from 'lucide-react'
-import { format, request, type Comparison, type Corridor, type Road, type Summary } from './data'
-import RoadMap from './RoadMap'
+import { request, type Road, type Summary } from './data'
+import { Overview, Monitoring, Corridors } from './Dashboard'
+import { Method, Scenarios } from './Research'
+import Explorer from './Explorer'
+import RouteTest from './RouteTest'
 import './App.css'
 
-const testing = window.location.pathname.replace(/\/$/, '') === '/uji-rute'
+const sections = [
+  { path: '/', icon: LayoutDashboard, label: 'Ringkasan', title: 'Ringkasan keselamatan jalan',
+    subtitle: 'Dalam simulasi 18.000 perjalanan ojol, paparan risiko dihitung dari tingkat bahaya jalan dan jarak yang dilalui pengemudi.' },
+  { path: '/peta', icon: Map, label: 'Peta Risiko', title: 'Peta risiko',
+    subtitle: 'Pilih satu tampilan peta atau cari jalan untuk memeriksa ruas tertentu.' },
+  { path: '/koridor', icon: ListOrdered, label: 'Prioritas Koridor', title: 'Prioritas koridor',
+    subtitle: '15 koridor dengan paparan risiko terbesar dalam simulasi. Pilih satu untuk melihat rinciannya.' },
+  { path: '/simulasi', icon: FlaskConical, label: 'Simulasi Dampak', title: 'Simulasi dampak',
+    subtitle: 'Bandingkan hasil skenario penelitian untuk pemilihan rute dan pengendalian kecepatan.' },
+  { path: '/pemantauan', icon: ClipboardCheck, label: 'Pemantauan K3', title: 'Pemantauan K3',
+    subtitle: 'Target keselamatan dan kesehatan kerja yang diusulkan untuk 24 bulan penerapan SAFERA.' },
+  { path: '/uji-rute', icon: Route, label: 'Uji SAFERA API', title: 'Uji rekomendasi rute',
+    subtitle: 'Lihat cara SAFERA API menilai dua pilihan rute untuk satu perjalanan.' },
+  { path: '/metodologi', icon: BookOpen, label: 'Metodologi', title: 'Metodologi',
+    subtitle: 'Cara membaca peta, indikator, dan hasil simulasi di dasbor SAFERA.' },
+]
+const current = sections.find(item => item.path === location.pathname.replace(/\/$/, '')) ?? sections[0]
 const figma = import.meta.env.VITE_FIGMA_URL
+const needsMap = ['/', '/peta', '/uji-rute'].includes(current.path)
 
-function Header() {
-  return <header>
-    <div className="wrap navbar">
-      <a href="/" className="brand"><ShieldCheck size={34} strokeWidth={2.3} />SAFERA</a>
-      <nav>
-        <a href="/" aria-current={!testing ? 'page' : undefined}><LayoutDashboard />Dasbor K3</a>
-        <a href="/uji-rute" aria-current={testing ? 'page' : undefined}><RouteIcon />Uji Rute</a>
-      </nav>
-      <a className="prototype" href={figma || '/api/demo/mitra'} target="_blank" rel="noreferrer">
-        <Smartphone size={17} />{figma ? 'Prototipe Figma' : 'Mockup Mitra'}<ArrowUpRight size={15} />
+function Navigation({ onClose }: { onClose: () => void }) {
+  function items(start: number, end?: number) {
+    return sections.slice(start, end).map(({ path, icon: Icon, label }) =>
+      <a key={path} href={path} aria-current={current.path === path ? 'page' : undefined}>
+        <Icon size={19} />{label}
+      </a>)
+  }
+  return <aside>
+    <div className="brand"><ShieldCheck size={33} strokeWidth={2.4} />SAFERA
+      <button className="mobile" aria-label="Tutup menu" onClick={onClose}><X /></button>
+    </div>
+    <nav>
+      <h2>Dasbor K3</h2>{items(0, 5)}
+      <h2>Alat & referensi</h2>{items(5)}
+      <a href={figma || '/api/demo/mitra'} target="_blank" rel="noreferrer">
+        <Smartphone size={19} />{figma ? 'Prototipe Figma' : 'Mockup Mitra'}<ArrowUpRight size={15} />
       </a>
-    </div>
-  </header>
+    </nav>
+  </aside>
 }
 
-function Metrics({ data }: { data: Summary }) {
-  const stats = [
-    { icon: TriangleAlert, color: 'red', name: 'Ruas hotspot', value: format(data.hotspot_ways),
-      note: format(data.hotspot_km, 1) + ' km · ' + format(data.total) + ' ruas dianalisis' },
-    { icon: ChartNoAxesCombined, color: 'orange', name: 'Paparan di hotspot',
-      value: format(data.hotspot_risk_pct, 1) + '%', note: format(data.hotspot_riderkm_pct, 1) + '% jarak tempuh pengemudi' },
-    { icon: RouteIcon, color: 'teal', name: 'Penurunan paparan', value: '7,7–14%',
-      note: 'Skenario rute SAFERA' },
-    { icon: Gauge, color: 'blue', name: 'Penurunan indeks fatal',
-      value: format(data.engineering_minus10_fatal_pct, 1) + '%', note: 'Skenario kecepatan −10 km/jam' },
-  ]
-  return <div className="metrics">{stats.map(({ icon: Icon, color, name, value, note }) =>
-    <article key={name} className="panel metric">
-      <div className="row"><h2>{name}</h2><div className={'symbol ' + color}><Icon size={20} /></div></div>
-      <strong>{value}</strong><p>{note}</p>
-    </article>)}</div>
-}
-
-function Monitoring({ data }: { data: Summary }) {
-  const indicators = [
-    ['Perjalanan dengan rute SAFERA', '0% sebelum penerapan', '≥ 70%'],
-    ['Porsi jarak tempuh di hotspot', format(data.hotspot_riderkm_pct, 1) + '% (simulasi)', '≤ 25%'],
-    ['Kecepatan rata-rata di koridor prioritas', 'Belum diukur', 'Turun ≥ 10 km/jam'],
-    ['Pengemudi bekerja lebih dari 11 jam/hari', 'Belum diukur', '< 5%'],
-    ['Laporan near-miss ditindaklanjuti dalam 14 hari', 'Belum diukur', '≥ 80%'],
-    ['Kecelakaan yang melibatkan pengemudi daring', 'Belum diukur', 'Turun ≥ 15%'],
-  ]
-  return <section className="panel table-panel">
-    <h2>Pemantauan pengendalian K3</h2>
-    <table><thead><tr><th>Indikator</th><th>Kondisi awal</th><th>Target bulan ke-24</th></tr></thead>
-      <tbody>{indicators.map(([name, baseline, target]) =>
-        <tr key={name}><td>{name}</td><td>{baseline}</td><td>{target}</td></tr>)}</tbody>
-    </table>
-  </section>
-}
-
-function Districts({ data }: { data: Summary }) {
-  return <section className="panel table-panel">
-    <h2>Paparan per wilayah</h2>
-    <table><thead><tr><th>Wilayah</th><th>Porsi jarak tempuh</th><th>Porsi paparan</th><th>Hotspot (km)</th></tr></thead>
-      <tbody>{data.by_kecamatan.map(area =>
-        <tr key={area.kec}><td>{area.kec}</td><td>{format(area.vk_pct, 2)}%</td>
-          <td>{format(area.rk_pct, 2)}%</td><td>{format(area.hot_km, 2)}</td></tr>)}</tbody>
-    </table>
-  </section>
-}
-
-function Dashboard({ data, roads }: { data: Summary; roads: Road[] }) {
-  const [role, setRole] = useState('Dishub')
-  const [selected, setSelected] = useState<Corridor>()
-  const list = useRef<HTMLDialogElement>(null)
-  const mapPanel = useRef<HTMLElement>(null)
-  const info = useRef<HTMLDialogElement>(null)
-
-  function selectStreet(street: Corridor) {
-    list.current?.close()
-    setSelected(street)
-    if (window.innerWidth <= 850) mapPanel.current?.scrollIntoView({ block: 'center' })
+function Page({ roads, data, bpjs }: { roads: Road[]; data: Summary; bpjs: boolean }) {
+  switch (current.path) {
+    case '/peta': return <Explorer roads={roads} data={data} />
+    case '/koridor': return <Corridors data={data} />
+    case '/pemantauan': return <Monitoring data={data} />
+    case '/simulasi': return <Scenarios data={data} />
+    case '/uji-rute': return <RouteTest roads={roads} />
+    case '/metodologi': return <Method />
+    default: return <Overview data={data} roads={roads} bpjs={bpjs} />
   }
-
-  return <>
-    <div className="row heading">
-      <div>
-        <h1>Dasbor K3</h1>
-        <div className="context"><MapPin size={15} />Kota Banda Aceh<i />
-          <button onClick={() => info.current?.showModal()}>Simulasi model <CircleHelp size={14} /></button>
-        </div>
-      </div>
-      <label className="role"><Building2 size={17} />
-        <select aria-label="Lihat sebagai" value={role} onChange={event => setRole(event.target.value)}>
-          <option>Dishub</option><option>BPJS Ketenagakerjaan</option>
-        </select><ChevronDown size={16} /></label>
-    </div>
-    <Metrics data={data} />
-    {role === 'Dishub' ? <div className="main-grid">
-      <section className="panel map-panel" ref={mapPanel}>
-        <div className="row panel-title"><h2>Peta paparan risiko</h2>
-          <span>{format(data.hotspot_len_pct, 1)}% jaringan di hotspot</span>
-        </div>
-        <RoadMap roads={roads} street={selected?.name} />
-        {selected && <div className="selection row"><div><strong>{selected.name}</strong>
-          <p>{format(selected.risk_km)} km-bahaya · {format(selected.hot_km, 2)} km hotspot</p></div>
-          <button aria-label="Hapus pilihan koridor" onClick={() => setSelected(undefined)}><X size={18} /></button>
-        </div>}
-      </section>
-      <section className="panel ranking">
-        <h2>Prioritas koridor</h2><p>Paparan risiko dalam km-bahaya</p>
-        <ol>{data.top_roads.slice(0, 5).map((road, index) =>
-          <li key={road.name}>
-            <button onClick={() => selectStreet(road)} aria-pressed={selected === road}>
-              <span className="rank">{index + 1}</span>
-              <span className="bar-area">
-                <span className="row"><span>{road.name.replace('Jalan ', 'Jl. ')}</span><b>{format(road.risk_km)}</b></span>
-                <span className="track"><span style={{width: 100 * road.risk_km / data.top_roads[0].risk_km + '%'}} /></span>
-              </span>
-            </button>
-          </li>)}</ol>
-        <button className="all" onClick={() => list.current?.showModal()}>Lihat semua koridor <ArrowRight size={16} /></button>
-      </section>
-    </div> : <Districts data={data} />}
-    <Monitoring data={data} />
-    <dialog ref={list} aria-label="Semua koridor prioritas">
-      <div className="row"><h2>Prioritas inspeksi koridor</h2>
-        <button aria-label="Tutup" onClick={() => list.current?.close()}><X /></button></div>
-      <p>Pilih koridor untuk melihat lokasinya di peta.</p>
-      {data.top_roads.map((road, index) => <button className="road-link" key={road.name} onClick={() => selectStreet(road)}>
-        <span>{index + 1}. {road.name}</span><b>{format(road.risk_km)} km-bahaya</b><ChevronRight size={16} />
-      </button>)}
-    </dialog>
-    <dialog ref={info} aria-label="Tentang simulasi">
-      <div className="row"><h2>Simulasi Banda Aceh</h2>
-        <button aria-label="Tutup" onClick={() => info.current?.close()}><X /></button></div>
-      <p>Model SAFERA menggabungkan bahaya relatif ruas jalan (H) dengan simulasi 18.000 perjalanan. Hotspot menandai klaster risiko menurut analisis Getis-Ord Gi*.</p>
-      <p>Satuan km-bahaya mengalikan jarak perjalanan dengan indeks bahaya ruas. Angka penurunan menunjukkan hasil skenario model. Dampak pada kecelakaan nyata masih perlu diukur saat uji lapangan.</p>
-    </dialog>
-  </>
-}
-
-function Results({ result }: { result: Comparison }) {
-  const reduction = result.reductionPct
-  return <>
-    <div className="row"><h2>Perbandingan rute</h2><span className="ok"><CheckCircle2 size={15} /> API aktif</span></div>
-    <table className="comparison">
-      <thead><tr><th>Metrik</th><th>Tercepat</th><th>SAFERA</th></tr></thead>
-      <tbody>{[
-        ['Waktu (menit)', result.fastest.seconds / 60, result.alternative.seconds / 60],
-        ['Jarak (km)', result.fastest.km, result.alternative.km],
-        ['Hotspot (km)', result.fastest.hotKm, result.alternative.hotKm],
-        ['Indeks paparan', result.fastest.risk, result.alternative.risk],
-      ].map(([label, a, b], index) => <tr key={label}>
-        <td>{label}</td><td>{format(Number(a), index === 3 ? 3 : 2)}</td>
-        <td>{format(Number(b), index === 3 ? 3 : 2)}</td></tr>)}</tbody>
-    </table>
-    {(!result.fastest.complete || !result.alternative.complete) && <p>Data hotspot sebagian ruas belum tersedia.</p>}
-    <div className="decision">
-      <b>Rute bawaan · {result.selected === 'fastest' ? 'Tercepat' : 'SAFERA'}</b>
-      <p>{reduction == null ? 'Persentase paparan tidak tersedia.' :
-        'Paparan rute SAFERA ' + format(Math.abs(reduction), 1) + '% ' + (reduction >= 0 ? 'lebih rendah' : 'lebih tinggi') + '.'}
-        {' '}Waktu tempuh SAFERA bertambah {format(result.delay)} detik ({format(result.extraPct, 2)}%). {result.reason}</p>
-    </div>
-  </>
-}
-
-function RouteTest({ roads }: { roads: Road[] }) {
-  const [result, setResult] = useState<Comparison>()
-  const [state, setState] = useState('idle')
-  async function run() {
-    setState('loading')
-    setResult(undefined)
-    try {
-      setResult(await request<Comparison>('demo/routes', 'POST'))
-      setState('done')
-    } catch { setState('error') }
-  }
-  return <>
-    <div className="heading">
-      <h1>Uji rekomendasi rute</h1>
-      <div className="context"><MapPin size={15} />Kota Banda Aceh<i />Simulasi model</div>
-    </div>
-    <div className="main-grid test">
-      <section className="panel map-panel">
-        <div className="panel-title"><h2>{result ? 'Peta dua rute' : 'Jaringan jalan Banda Aceh'}</h2></div>
-        <RoadMap roads={roads} result={result} />
-      </section>
-      <section className="panel runner" aria-live="polite">
-        {result ? <Results result={result} /> : <>
-          <h2>Contoh perjalanan</h2>
-          <p>Gunakan satu perjalanan dari penelitian SAFERA untuk membandingkan rute tercepat dengan alternatif yang memperhitungkan bahaya jalan.</p>
-          <p>API menghitung waktu, jarak, dan indeks paparan untuk kedua rute. Batas tambahan waktu untuk pemilihan otomatis adalah 3%.</p>
-        </>}
-        {state === 'error' && <p role="alert">Perhitungan gagal. Periksa koneksi ke API dan coba lagi.</p>}
-        <button className="primary" disabled={state === 'loading'} onClick={run}>
-          {result ? <RotateCcw size={17} /> : <Play size={17} />}
-          {state === 'loading' ? 'Menghitung rute…' : state === 'error' ? 'Coba lagi' : result ? 'Jalankan ulang' : 'Jalankan contoh dari paper'}
-        </button>
-        <small>Graf dua arah. Estimasi waktu mengikuti model penelitian.</small>
-      </section>
-    </div>
-    <a className="back" href="/"><ArrowLeft size={16} /> Kembali ke dasbor</a>
-  </>
 }
 
 let initialData: Promise<[Road[], Summary]> | undefined
@@ -213,18 +68,51 @@ let initialData: Promise<[Road[], Summary]> | undefined
 export default function App() {
   const [data, setData] = useState<[Road[], Summary]>()
   const [failed, setFailed] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [role, setRole] = useState(() => sessionStorage.getItem('safera-view') || 'Dishub')
+
   useEffect(() => {
-    initialData ??= Promise.all([request<Road[]>('v1/roads'), request<Summary>('v1/dashboard/summary')])
+    document.title = 'SAFERA · ' + current.title
+    initialData ??= Promise.all([
+      needsMap ? request<Road[]>('v1/roads') : Promise.resolve([]),
+      request<Summary>('v1/dashboard/summary'),
+    ])
     initialData.then(setData).catch(() => setFailed(true))
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', escape)
+    return () => window.removeEventListener('keydown', escape)
   }, [])
-  return <>
-    <Header />
-    <main className="wrap">
+
+  return <div className={open ? 'shell open' : 'shell'}>
+    {open && <button className="scrim" aria-label="Tutup navigasi" onClick={() => setOpen(false)} />}
+    <Navigation onClose={() => setOpen(false)} />
+    <header>
+      <button className="mobile" aria-label="Buka menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
+      <strong className="mobile">SAFERA</strong>
+      <div className="city"><MapPin size={17} />Kota Banda Aceh</div>
+      <a className="model" href="/metodologi">Data simulasi</a>
+      <label className="role"><Building2 size={18} />
+        <select aria-label="Tampilan ringkasan" value={role} onChange={event => {
+          sessionStorage.setItem('safera-view', event.target.value)
+          setRole(event.target.value)
+          if (current.path !== '/') location.assign('/')
+        }}>
+          <option>Dishub</option><option value="BPJS">BPJS Ketenagakerjaan</option>
+        </select><ChevronDown size={15} />
+      </label>
+    </header>
+    <main>
+      <div className="heading">
+        <small className="mobile">Kota Banda Aceh · Data simulasi</small>
+        <h1>{current.title}</h1>
+        <p>{current.subtitle}</p>
+      </div>
       {failed ? <section className="panel message" role="alert">Data SAFERA gagal dimuat. Pastikan API sudah berjalan.
         <button className="primary" onClick={() => location.reload()}>Coba lagi</button></section>
-        : !data ? <p className="message">Memuat jaringan jalan…</p>
-        : testing ? <RouteTest roads={data[0]} /> : <Dashboard roads={data[0]} data={data[1]} />}
+        : !data ? <p className="message">Memuat data simulasi…</p>
+        : <Page data={data[1]} roads={data[0]} bpjs={role === 'BPJS'} />}
     </main>
-  </>
+  </div>
 }
-
