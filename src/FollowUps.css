@@ -1,0 +1,110 @@
+.corridors.main-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(355px, 1fr);
+  align-items: start;
+}
+.corridor-info .corridor-map-link { min-height: 44px; margin-top: -10px }
+.corridors .road-link b { white-space: nowrap }
+.list-status { display: block; color: #00665d; font-size: 12px; margin-top: 3px; font-weight: 650 }
+.overview.with-corridor, .explorer.with-corridor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 36%);
+  align-items: start;
+  gap: 18px;
+}
+.with-corridor .map-panel {
+  min-width: 0;
+  grid-area: 1 / 1;
+  position: sticky;
+  top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  overflow: hidden;
+}
+.with-corridor .map-panel .map { min-height: clamp(380px, 60vh, 620px) }
+.with-corridor .road-detail { margin: 0 }
+.with-corridor .corridor-info { position: static; grid-area: 1 / 2 }
+.with-corridor .return-overview { min-height: 44px; margin-top: -10px; margin-bottom: 8px }
+.with-corridor .filters { flex-wrap: wrap }
+.with-corridor .search { min-width: 160px }
+.with-corridor .filters select { max-width: 100% }
+.with-corridor .panel-title { flex-wrap: wrap }
+.with-corridor .detail strong { color: #223f49 }
+
+.follow-ups {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  color: #182838;
+}
+.follow-ups h3, .follow-ups h4 { margin: 0; line-height: 1.4 }
+.follow-ups h3 { font-size: 17px; letter-spacing: -.35px }
+.follow-ups h4 { font-size: 15px }
+.follow-ups p { color: #4a6071; overflow-wrap: anywhere }
+.follow-ups .follow-scope { font-size: 12px; margin: 4px 0 17px }
+.follow-ups [role=status] { color: #00655b; font-weight: 650; margin: 12px 0 }
+.follow-ups [role=alert] { margin: 12px 0; color: #a22222; font-weight: 600 }
+.follow-ups article { padding-top: 3px }
+.follow-status { display: block; margin: 5px 0 16px; font-size: 13px; color: #00655b; font-weight: 700 }
+.follow-ups article strong { display: block; font-weight: 650; color: #203844 }
+.follow-ups .follow-notes { margin: 12px 0; white-space: pre-wrap; color: #334959 }
+.with-corridor .detail:has(+ .follow-ups) dl { border-bottom: 0; margin-bottom: 0; padding-bottom: 4px }
+.follow-ups label { display: block; margin-top: 14px; font-size: 13px; font-weight: 650 }
+.follow-ups :is(select, input, textarea) {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.45;
+  color: inherit;
+  border-radius: 8px;
+  border: 1px solid #98acb6;
+  padding: 10px;
+  background: white;
+}
+.follow-ups textarea { resize: vertical }
+.follow-ups textarea::placeholder { color: #566b79 }
+.follow-ups :is(select, input, textarea):hover { border-color: var(--teal) }
+.follow-ups .follow-actions { display: flex; gap: 10px; margin-top: 16px; align-items: stretch }
+.follow-ups button {
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 44px;
+  min-width: 44px;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+.follow-ups .add-action { width: 100%; margin-top: 12px }
+.follow-ups .follow-actions .primary { margin: 0; width: auto; flex: 1 }
+.follow-ups .secondary { border: 1px solid #bbcad1; color: #20454c; flex-grow: 1 }
+.follow-ups form .secondary { flex-grow: 0 }
+.follow-ups .secondary:hover { background: #eef7f6; border-color: var(--teal) }
+.follow-ups .remove-action { color: #ab2d28; border: 1px solid #e5cac8 }
+.follow-ups .remove-action:hover { background: #fff0ed }
+.follow-ups button:active { filter: brightness(.9) }
+.follow-history { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 4px }
+.follow-history summary { cursor: pointer; padding: 13px 0; font-weight: 700; font-size: 14px; color: var(--teal) }
+.follow-history summary:hover { text-decoration: underline }
+.follow-history article + article { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px }
+.follow-ups dialog { width: min(420px, 92vw); border-radius: 14px }
+.follow-ups dialog p { margin: 15px 0; font-size: 14px }
+.follow-ups dialog::backdrop { background: #0d252f82 }
+.follow-ups .danger { flex: 1; color: white; background: #af2d27 }
+.follow-ups .danger:hover { background: #8f211a }
+@media (max-width: 900px) {
+  .corridors.main-grid, .overview.with-corridor, .explorer.with-corridor { grid-template-columns: minmax(0, 1fr) }
+  .with-corridor .map-panel { position: static }
+  .with-corridor .corridor-info { grid-area: 2 / 1 }
+  .with-corridor .map-panel .map { min-height: 335px }
+}
+@media (max-width: 680px) {
+  .follow-ups :is(select, input, textarea) { font-size: 16px }
+  .follow-ups .follow-actions { gap: 8px }
+  .follow-ups dialog { padding: 18px }
+  .corridors .road-link { gap: 7px; padding-inline: 10px }
+}

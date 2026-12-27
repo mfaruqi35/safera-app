@@ -1,0 +1,92 @@
+.login {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  min-height: 100svh;
+  margin: 0;
+  max-width: none;
+  padding: 0;
+  background: white;
+}
+.login-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(34px, 4.6vw, 88px) clamp(34px, 4.5vw, 90px) 16px;
+  color: white;
+  background: #064b47;
+}
+.login-cover img {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  mask-image: linear-gradient(transparent, black 39%, black 78%, transparent);
+}
+.login-brand { display: flex; align-items: center; gap: 11px; font-size: 25px; font-weight: 820 }
+.login-brand svg { color: #9aefd2 }
+.login-intro { margin: clamp(42px, 8vh, 110px) 0 180px }
+.login-intro p {
+  color: white;
+  font-size: clamp(34px, 3.2vw, 64px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+.login-intro span { display: block; max-width: 38ch; margin-top: 20px; line-height: 1.6; color: #dcf4ee; font-size: clamp(16px, 1.28vw, 21px) }
+.login-cover a { margin-top: auto; color: #daf5ef; min-height: 44px; font-size: 12px }
+.login a:hover { text-decoration: underline }
+.login-cover a:focus-visible { outline-color: white }
+.login section { place-self: center; width: min(80%, 554px); padding: 52px 0 }
+.login h1 { font-size: clamp(33px, 2.9vw, 46px); font-weight: 800 }
+.login section p { margin: 12px 0 38px; font-size: 16px; color: #4b6271 }
+.login section p[role=alert] { margin: 18px 0 0; color: #9a3022 }
+.login section button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  gap: 22px;
+  border: 1px solid #cbdad9;
+  border-radius: 14px;
+  padding: 25px 24px;
+  color: var(--teal);
+}
+.login section button + button { margin-top: 16px }
+.login section button:hover, .login section button:focus-visible { border-color: var(--teal); background: #f2faf7 }
+.login section button:active { background: #e2f4ee }
+.login section span { font-size: 14px; line-height: 1.6; color: #4b6271 }
+.login section strong { display: block; font-size: 19px; color: #162f3c; line-height: 1.35; margin-bottom: 6px }
+.login section a { display: flex; justify-content: start; border-top: 1px solid var(--line); margin-top: 38px; padding: 24px 0 12px; font-weight: 700; font-size: 15px; color: var(--teal); gap: 12px }
+@media (max-width: 1000px) {
+  .login section { width: 87% }
+  .login section button { gap: 16px; padding: 21px 18px }
+}
+@media (max-width: 780px) {
+  .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr }
+  .login-cover { padding: 25px 7% 3px }
+  .login-brand { font-size: 20px; gap: 6px }
+  .login-brand svg { width: 27px; height: 27px }
+  .login-intro { margin: 24px 0 0 }
+  .login-intro p { font-size: 28px }
+  .login-intro span { display: none }
+  .login-cover img { height: 100%; width: 76%; left: auto; right: -12%; mask-image: linear-gradient(95deg, transparent 14%, black 90%) }
+  .login section { width: min(86%, 520px); align-self: start; padding: 34px 0 18px }
+  .login h1 { font-size: 28px }
+  .login section p { font-size: 14px; margin: 8px 0 24px }
+  .login section strong { font-size: 16px }
+  .login section span { font-size: 13px }
+  .login section button { padding: 18px 15px; gap: 12px }
+  .login section button svg { width: 21px }
+  .login section a { margin-top: 24px; padding-top: 18px }
+}
+@media (max-width: 380px) {
+  .login section button { grid-template-columns: 1fr auto }
+  .login section button svg:first-child { display: none }
+}

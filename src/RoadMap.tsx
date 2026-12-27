@@ -22,6 +22,7 @@ function Heat({ roads }: { roads: Road[] }) {
 
 type Props = {
   roads: Road[]
+  aggregateOnly?: boolean
   context?: Road[]
   region?: Road[]
   street?: string
@@ -132,7 +133,7 @@ function Focus({ roads, street, result, context, region }: Props) {
 }
 
 
-export default function RoadMap({ roads, mode = 'risk', street, result, onSelect, context, region }: Props) {
+export default function RoadMap({ roads, mode = 'risk', street, result, onSelect, context, region, aggregateOnly }: Props) {
   const [simple, setSimple] = useState(() => sessionStorage.getItem('safera-basemap') !== 'full')
   const map = useRef<L.Map>(null)
   function chooseBase(value: boolean) {
@@ -149,7 +150,7 @@ export default function RoadMap({ roads, mode = 'risk', street, result, onSelect
   const noHot = mode === 'hot' && !roads.some(r => r.properties.hot)
   const noTraffic = (mode === 'risk' || mode === 'travel') && !roads.some(r => r.properties[field[mode]] > 0)
   const showRoads = roads.length > 0 && !noTraffic
-  const heat = showRoads && !result && !street && mode === 'risk' && zoom < 14
+  const heat = showRoads && !result && !street && mode === 'risk' && (aggregateOnly || zoom < 14)
   const detailed = Boolean(street) || zoom >= 15
   const [expanded, setExpanded] = useState(false)
   const [reset, setReset] = useState(0)

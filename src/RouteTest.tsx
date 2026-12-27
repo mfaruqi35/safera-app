@@ -47,14 +47,13 @@ export default function RouteTest({ roads }: { roads: Road[] }) {
       </section>
       <section className="panel runner" aria-live="polite">
         {result ? <Results result={result} /> : <>
-          <h2>Contoh perjalanan</h2>
-          <p>Gunakan satu contoh perjalanan di Banda Aceh untuk membandingkan rute tercepat dengan alternatif yang memperhitungkan bahaya jalan.</p>
-          <p>API menghitung waktu, jarak, dan indeks paparan untuk kedua rute. Batas tambahan waktu untuk pemilihan otomatis adalah 3%.</p>
+          <h2>Contoh perjalanan di Banda Aceh</h2>
+          <p>Batas tambahan waktu untuk rekomendasi otomatis sebesar 3%.</p>
         </>}
         {state === 'error' && <p role="alert">Perhitungan gagal. Periksa koneksi ke API dan coba lagi.</p>}
         <button className="primary" disabled={state === 'loading'} onClick={run}>
           {result ? <RotateCcw size={17} /> : <Play size={17} />}
-          {state === 'loading' ? 'Menghitung rute…' : state === 'error' ? 'Coba lagi' : result ? 'Jalankan ulang' : 'Jalankan contoh dari paper'}
+          {state === 'loading' ? 'Menghitung rute…' : state === 'error' ? 'Coba lagi' : result ? 'Jalankan ulang' : 'Bandingkan rute'}
         </button>
         <small>Simulasi graf dua arah dengan λ = 2, tanpa penalti jalan permukiman.</small>
       </section>
