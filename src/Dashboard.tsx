@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, ChevronRight, MapPinned, Route, TriangleAlert, ChartPie, MapPin, ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronRight, MapPinned, Route, TriangleAlert, ChartPie, MapPin } from 'lucide-react'
 import { format, type Summary, type Road, type Corridor } from './data'
 import { RegionFilter } from './RegionFilter'
 import { useRegion } from './useRegion'
 import RoadMap from './RoadMap'
+import FollowUps from './FollowUps'
+import { useFollowUps, type FollowUpStore } from './useFollowUps'
 
-export function Monitoring({ data }: { data: Summary }) {
+export function Monitoring({ data, showExposure }: { data: Summary; showExposure: boolean }) {
   const indicators = [
     ['Perjalanan dengan rute SAFERA', '0% sebelum penerapan', '≥ 70%'],
     ['Porsi jarak tempuh di zona rawan', format(data.hotspot_riderkm_pct, 1) + '% (simulasi)', '≤ 25%'],
@@ -14,13 +16,37 @@ export function Monitoring({ data }: { data: Summary }) {
     ['Laporan kejadian nyaris celaka ditindaklanjuti dalam 14 hari', 'Belum diukur', '≥ 80%'],
     ['Kecelakaan yang melibatkan pengemudi daring', 'Belum diukur', 'Turun ≥ 15%'],
   ]
-  return <section className="panel table-panel">
+  const targets = <section className="panel table-panel">
     <h2>Target keselamatan</h2>
     <table><thead><tr><th>Indikator</th><th>Kondisi awal</th><th>Target bulan ke-24</th></tr></thead>
       <tbody>{indicators.map(([name, baseline, target]) =>
         <tr key={name}><td>{name}</td><td>{baseline}</td><td>{target}</td></tr>)}</tbody>
     </table>
   </section>
+  return showExposure ? <div className="monitoring">{targets}<AreaExposure data={data} /></div> : targets
+}
+
+function AreaExposure({ data, map = false }: { data: Summary; map?: boolean }) {
+  const areas = data.by_kecamatan.filter(area => area.kec !== 'Luar batas')
+    .sort((a,b) => b.rk_pct - a.rk_pct)
+  return <section className="panel area-exposure">
+    <h2>Paparan per kecamatan</h2>
+    <p>Porsi dari total paparan risiko di wilayah studi.</p>
+    {areas.length ? <AreaBars sorted={areas} topic={topics[1]} /> : <p>Data kecamatan belum tersedia.</p>}
+    <a className="link" href={map ? '/pemantauan' : '/paparan'}>
+      {map ? 'Lihat target K3' : 'Lihat peta paparan'} <ArrowRight size={16} />
+    </a>
+  </section>
+}
+
+export function Exposure({ data, roads }: { data: Summary; roads: Road[] }) {
+  return <div className="monitoring">
+    <section className="panel map-panel">
+      <h2 className="panel-title">Konsentrasi paparan risiko</h2>
+      <RoadMap roads={roads} aggregateOnly />
+    </section>
+    <AreaExposure data={data} map />
+  </div>
 }
 
 const topics = [
@@ -42,19 +68,23 @@ function areaValue(area: Area, topic: Topic) {
 
 function AreaChart({ areas, topic }: { areas: Area[]; topic: Topic }) {
   const sorted = [...areas].sort((a, b) => b[topic.field] - a[topic.field])
-  const max = sorted[0][topic.field] || 1
   return <details className="area-chart panel">
-    <summary>Bandingkan wilayah menurut paper · {topic.comparison}</summary>
+    <summary>Perbandingan wilayah · {topic.comparison}</summary>
     <p>Angka asli penelitian menggunakan batas gampong yang bisa berbeda dari filter peta.</p>
-    {sorted.map(area =>
+    <AreaBars sorted={sorted} topic={topic} />
+  </details>
+}
+
+function AreaBars({ sorted, topic }: { sorted: Area[]; topic: Topic }) {
+  const max = sorted[0]?.[topic.field] || 1
+  return sorted.map(area =>
       <div key={area.kec} className="paper-area">
         {area.kec}
         <span className="bar" aria-hidden="true">
           <span style={{ width: 100 * area[topic.field] / max + '%' }} />
         </span>
         <b>{areaValue(area, topic)}</b>
-      </div>)}
-  </details>
+      </div>)
 }
 
 function summarize(all: Road[], selected: Road[], name: string): Area {
@@ -70,8 +100,8 @@ function summarize(all: Road[], selected: Road[], name: string): Area {
   }
 }
 
-function Highlight({ data, area, topic, bpjs }: {
-  data: Summary; area?: Area; topic: Topic; bpjs: boolean
+function Highlight({ data, area, topic }: {
+  data: Summary; area?: Area; topic: Topic
 }) {
   const content = {
     hot: {
@@ -80,22 +110,19 @@ function Highlight({ data, area, topic, bpjs }: {
       note: area
         ? 'Total panjang jalan yang dianalisis di wilayah ini adalah ' + format(area.km, 2) + ' km.'
         : 'Dari setiap 100 km jalan yang dianalisis, ' + format(data.hotspot_len_pct) + ' km masuk zona rawan.',
-      explanation: 'Zona rawan adalah kumpulan ruas dengan risiko tinggi yang letaknya berdekatan.',
     },
     risk: {
       title: area ? 'Porsi paparan risiko' : 'Paparan risiko di zona rawan',
       value: format(data.hotspot_risk_pct, 1) + '%',
       note: area
-        ? 'Persentase ini dihitung dari total paparan risiko pengemudi di semua wilayah.'
+        ? 'Dari total paparan risiko di seluruh wilayah studi.'
         : 'Zona rawan mencakup ' + format(data.hotspot_len_pct) + '% panjang jalan, tetapi menyumbang ' + format(data.hotspot_risk_pct, 1) + '% dari total paparan risiko.',
-      explanation: 'Paparan risiko menggabungkan tingkat bahaya jalan dan jarak yang ditempuh pengemudi.',
     },
     travel: {
       title: area ? 'Porsi jarak tempuh' : 'Jarak tempuh di zona rawan',
       value: format(data.hotspot_riderkm_pct, 1) + '%',
-      note: area ? 'Persentase ini dihitung dari total jarak tempuh pengemudi di semua wilayah.'
+      note: area ? 'Dari total jarak tempuh di seluruh wilayah studi.'
         : 'Dari setiap 100 km perjalanan pengemudi, sekitar ' + format(data.hotspot_riderkm_pct, 1) + ' km dilalui di zona rawan.',
-      explanation: 'Jarak tempuh menjumlahkan perjalanan semua pengemudi. Ruas yang dilalui berkali-kali dihitung setiap kali dilewati.',
     },
   }[topic.id]
 
@@ -106,21 +133,18 @@ function Highlight({ data, area, topic, bpjs }: {
       <strong>{area ? areaValue(area, topic) : content.value}</strong>
       <p>{content.note}</p>
     </div>
-    <details>
-      <summary>Bagaimana membacanya? <ChevronDown size={16} /></summary>
-      <p>{content.explanation}</p>
-      <p>Di seluruh wilayah studi, {format(data.hotspot_ways)} dari {format(data.total)} ruas masuk zona rawan.</p>
-      <a href="/metodologi">Baca metodologi <ArrowRight size={15} /></a>
-    </details>
-    <a className="primary" href={bpjs ? '/pemantauan' : '/koridor'}>
-      {bpjs ? 'Lihat semua target K3' : 'Lihat semua jalan prioritas'} <ArrowRight size={16} />
+    <a className="primary" href="/koridor">
+      Lihat semua jalan prioritas <ArrowRight size={16} />
     </a>
   </section>
 }
 
-export function Overview({ data, roads, bpjs }: { data: Summary; roads: Road[]; bpjs: boolean }) {
+export function Overview({ data, roads }: { data: Summary; roads: Road[] }) {
+  const [selected, setSelected] = useState<Road>()
+  const corridor = data.top_roads.find(road => road.name === selected?.properties.name)
+  const store = useFollowUps()
   const params = new URLSearchParams(location.search)
-  const defaultTopic = bpjs ? topics[1] : topics[0]
+  const defaultTopic = topics[0]
   const [topic, setTopic] = useState<Topic>(() =>
     topics.find(item => item.id === params.get('topik')) ?? defaultTopic)
   const region = useRegion(roads)
@@ -139,19 +163,23 @@ export function Overview({ data, roads, bpjs }: { data: Summary; roads: Road[]; 
     <div className="overview-controls">
       <div role="group" aria-label="Topik ringkasan" className="topic-picker">
         {topics.map(item => <button key={item.id} aria-pressed={item === topic}
-          onClick={() => setTopic(item)}>
+          onClick={() => { setSelected(undefined); setTopic(item) }}>
           <item.icon size={17} />{item.label}
         </button>)}
       </div>
-      <RegionFilter region={region} />
+      <RegionFilter region={region} onChange={() => setSelected(undefined)} />
     </div>
-    <div className="panel overview">
-      <Highlight data={data} area={area} topic={topic} bpjs={bpjs} />
+    <div className={corridor ? 'overview with-corridor' : 'panel overview'}>
+      {corridor ? <section className="panel corridor-info">
+        <button className="link return-overview" onClick={() => setSelected(undefined)}>Kembali ke ringkasan</button>
+        <CorridorInfo road={corridor} rank={data.top_roads.indexOf(corridor)+1} />
+        <FollowUps key={corridor.name} corridor={corridor.name} store={store} />
+      </section> : <Highlight data={data} area={area} topic={topic} />}
       <section className="map-panel">
-        <div className="row panel-title"><h2>{topic.mapTitle}</h2>
-          <a href={mapUrl}>Jelajahi peta <ArrowRight size={16} /></a>
+        <div className="row panel-title"><h2>{corridor?.name ?? topic.mapTitle}</h2>
+          <a href={mapUrl + (corridor ? '&jalan=' + encodeURIComponent(corridor.name) : '')}>Jelajahi peta <ArrowRight size={16} /></a>
         </div>
-        <RoadMap roads={region.roads} mode={topic.id} context={roads} />
+        <RoadMap roads={region.roads} mode={topic.id} context={roads} street={corridor?.name} onSelect={setSelected} />
       </section>
     </div>
     <AreaChart areas={data.by_kecamatan} topic={topic} />
@@ -167,29 +195,41 @@ export function CorridorInfo({ road, rank }: { road: Corridor; rank: number }) {
       <dt>Skor paparan</dt><dd>{format(road.risk_km)} km-bahaya</dd>
       <dt>Panjang zona rawan</dt><dd>{format(road.hot_km, 2)} km</dd>
     </dl>
-    <p>Skor menggabungkan tingkat bahaya jalan dengan total jarak tempuh pengemudi. Peringkat ini membantu Dishub memilih lokasi inspeksi.</p>
   </div>
 }
 
+function CorridorList({ data, road, onSelect, store }: {
+  data: Summary; road: Corridor; onSelect: (road: Corridor) => void; store: FollowUpStore
+}) {
+  return <section className="panel" aria-label="Peringkat koridor">
+    {data.top_roads.map((item,i) => {
+      const latest = store.items.find(record => record.corridor === item.name)
+      return <button key={item.name} className="road-link" aria-pressed={item === road}
+        onClick={() => onSelect(item)}>
+        <span className="rank">{i+1}</span>
+        <span>{item.name}{latest && <small className="list-status">{latest.status}</small>}</span>
+        <b>{format(item.pct, 1)}%</b><ChevronRight size={16} />
+      </button>
+    })}
+  </section>
+}
+
 export function Corridors({ data }: { data: Summary }) {
+  const store = useFollowUps()
   const roads = data.top_roads
   const index = Number(new URLSearchParams(location.search).get('peringkat')) - 1
   const [road, setRoad] = useState(roads[index] ?? roads[0])
+  if (!road) return <p className="message">Belum ada koridor prioritas.</p>
   return <div className="main-grid corridors">
-    <section className="panel">
-      {roads.map((item,i) => <button key={item.name} className="road-link" aria-pressed={item === road}
-        onClick={() => {
-          setRoad(item)
-          history.replaceState(null,'','?peringkat=' + (i + 1))
-          if (window.innerWidth < 901) document.querySelector('.corridor-info')?.scrollIntoView({block:'center'})
-        }}>
-        <span className="rank">{i+1}</span>{item.name}
-        <b>{format(item.pct, 1)}%</b><ChevronRight size={16} />
-      </button>)}
-    </section>
+    <CorridorList data={data} store={store} road={road} onSelect={item => {
+      setRoad(item)
+      history.replaceState(null,'','?peringkat=' + (roads.indexOf(item) + 1))
+      if (window.innerWidth < 901) document.querySelector('.corridor-info')?.scrollIntoView({block:'start'})
+    }} />
     <section className="panel corridor-info">
       <CorridorInfo road={road} rank={roads.indexOf(road)+1} />
-      <a className="primary" href={'/peta?jalan=' + encodeURIComponent(road.name)}><MapPinned size={17} />Lihat di peta</a>
+      <a className="link corridor-map-link" href={'/peta?jalan=' + encodeURIComponent(road.name)}><MapPinned size={17} />Lihat di peta</a>
+      <FollowUps key={road.name} corridor={road.name} store={store} />
     </section>
   </div>
 }

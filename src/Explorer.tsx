@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, Search, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { type Road, type Summary, format } from './data'
 import { CorridorInfo } from './Dashboard'
+import FollowUps from './FollowUps'
+import { useFollowUps } from './useFollowUps'
 import { RegionFilter } from './RegionFilter'
 import { useRegion } from './useRegion'
 import RoadMap, { type Mode } from './RoadMap'
 
 const modes = [
-  { id: 'risk', label: 'Konsentrasi risiko', hint: 'Warna pekat menunjukkan konsentrasi paparan tinggi. Ketuk area berwarna untuk melihat ruas dengan intensitas risiko tertinggi.' },
-  { id: 'hazard', label: 'Bahaya jalan', hint: 'Ruas diurutkan menurut indeks bahaya (H) dari karakteristik jalan. Nilai mendekati 1 berarti bahaya relatif lebih tinggi.' },
-  { id: 'travel', label: 'Paparan pengemudi', hint: 'Ruas diurutkan menurut total kilometer yang ditempuh pengemudi dalam 18.000 perjalanan simulasi.' },
-  { id: 'hot', label: 'Zona rawan', hint: 'Garis merah menunjukkan ruas dalam klaster risiko tinggi yang diidentifikasi dengan Getis-Ord Gi*.' },
+  { id: 'risk', label: 'Konsentrasi risiko' },
+  { id: 'hazard', label: 'Bahaya jalan' },
+  { id: 'travel', label: 'Paparan pengemudi' },
+  { id: 'hot', label: 'Zona rawan' },
 ] as const
 
 const classes: Record<string,string> = {
@@ -40,9 +42,9 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
   const filtered = useMemo(() => category ? scoped.filter(r => roadClass(r) === category) : scoped, [category,scoped])
   const names = useMemo(() => Array.from(new Set(filtered.flatMap(r => r.properties.name ? [r.properties.name] : []))).sort(), [filtered])
   const matches = query.trim() && query !== street ? names.filter(name => normalize(name).includes(normalize(query))).slice(0,6) : []
-  const active = modes.find(item => item.id === mode)!
-  const corridor = region.code ? undefined : data.top_roads.find(r => r.name === street)
   const detail = selected?.properties
+  const corridor = data.top_roads.find(r => r.name === (detail ? detail.name : street))
+  const store = useFollowUps()
 
   useEffect(() => {
     const url = new URL(location.href)
@@ -65,7 +67,7 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
         onClick={() => { setMode(item.id); setSelected(undefined) }}>{item.label}</button>)}
     </div>
     <RegionFilter region={region} onChange={() => { setCategory(''); focus('') }} />
-    <div className="main-grid explorer">
+    <div className={corridor ? 'explorer with-corridor' : 'explorer'}>
       <section className="panel map-panel">
         <div className="filters">
           <div className="search">
@@ -92,9 +94,7 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
         </div>
         <RoadMap context={roads} region={scoped} roads={filtered} mode={mode} street={street} onSelect={setSelected}/>
       </section>
-      <section className="panel guide">
-        <h2>{active.label}</h2>
-        <p>{street && mode === 'risk' ? 'Warna menunjukkan peringkat intensitas risiko tiap ruas jalan yang dipilih.' : active.hint}</p>
+      {(detail || corridor) && <section className="panel road-detail">
         {detail ? <div className="detail">
           <small>Ruas terpilih</small>
           <h2>{detail.name || 'Ruas tanpa nama'}</h2>
@@ -106,15 +106,11 @@ export default function Explorer({ roads, data }: {roads: Road[]; data: Summary}
             <dt>Intensitas risiko</dt><dd>{format(detail.risk,2)}</dd>
             <dt>Zona rawan</dt><dd>{detail.hot ? 'Ya' : 'Tidak'}</dd>
           </dl>
+          {corridor && <p>Skor paparan koridor <strong>{format(corridor.risk_km)} km-bahaya</strong></p>}
           <button className="link" onClick={() => setSelected(undefined)}>Tutup detail</button>
-        </div> : corridor ? <CorridorInfo road={corridor} rank={data.top_roads.indexOf(corridor)+1} /> :
-          <div className="detail">
-            <h2>{street || 'Cara membaca peta'}</h2>
-            <p>{street ? 'Pilih garis jalan untuk melihat data tiap ruas.' : 'Perbesar peta untuk melihat lebih banyak ruas. Pilih garis jalan untuk melihat rinciannya.'}</p>
-            {mode !== 'hot' && <p>Persentase pada legenda menunjukkan peringkat ruas dalam pilihan wilayah dan kelas jalan. Merah menandai kelompok 10% teratas.</p>}
-          </div>}
-        <a className="link" href="/metodologi">Cara menghitung risiko <ArrowRight size={15} /></a>
-      </section>
+        </div> : corridor && <CorridorInfo road={corridor} rank={data.top_roads.indexOf(corridor)+1} />}
+        {corridor && <FollowUps key={corridor.name} corridor={corridor.name} store={store} />}
+      </section>}
     </div>
   </>
 }
