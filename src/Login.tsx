@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, ChartColumn, Landmark, Route, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ChartColumn, Landmark, Route, ShieldCheck, Smartphone } from 'lucide-react'
 import { accounts, signIn, type Role } from './accounts'
 import streets from './assets/banda-aceh.svg'
 import './Login.css'
@@ -41,6 +41,7 @@ export default function Login({ destination }: { destination: (role: Role) => st
       })}
       {failed && <p role="alert">Browser memblokir penyimpanan sesi. Izinkan penyimpanan situs lalu coba lagi.</p>}
       <a href="/uji-rute"><Route size={22} /> Uji SAFERA API</a>
+      <a href="/prototipe-mitra" className="login-prototype-link"><Smartphone size={22} /> Prototipe mitra ojol</a>
     </section>
   </main>
 }

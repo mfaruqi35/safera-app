@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeftRight, ArrowUpRight, BookOpen, ChartColumn, ClipboardCheck, FlaskConical,
+  ArrowLeftRight, BookOpen, ChartColumn, ClipboardCheck, FlaskConical,
   Landmark, LayoutDashboard, ListOrdered, Map, MapPin, Menu, Route, ShieldCheck, Smartphone, X,
   type LucideIcon,
 } from 'lucide-react'
@@ -9,6 +9,7 @@ import { Overview, Monitoring, Corridors, Exposure } from './Dashboard'
 import { Sources, Scenarios } from './Research'
 import { accounts, activeRole, switchAccount, type Role } from './accounts'
 import Login from './Login'
+import MitraDemo from './MitraDemo'
 import Explorer from './Explorer'
 import RouteTest from './RouteTest'
 import './App.css'
@@ -25,7 +26,7 @@ type Section = {
 
 const sections: Section[] = [
   { path: '/', icon: LayoutDashboard, label: 'Ringkasan', title: 'Ringkasan keselamatan jalan',
-    access: 'Dishub', map: true, subtitle: 'Hasil simulasi 18.000 perjalanan ojol.' },
+    access: 'Dishub', map: true, subtitle: 'Peta risiko mengacu pada simulasi 18.000 perjalanan ojol.' },
   { path: '/peta', icon: Map, label: 'Peta risiko', title: 'Peta risiko', access: 'Dishub', map: true },
   { path: '/koridor', icon: ListOrdered, label: 'Prioritas koridor', title: 'Prioritas koridor',
     access: 'Dishub', subtitle: '15 koridor dengan paparan risiko terbesar dalam simulasi.' },
@@ -37,9 +38,9 @@ const sections: Section[] = [
   { path: '/uji-rute', icon: Route, label: 'Uji SAFERA API', title: 'Uji rekomendasi rute', access: 'public', map: true },
   { path: '/metodologi', icon: BookOpen, label: 'Sumber data', title: 'Sumber data', access: 'public' },
 ]
-const figma = import.meta.env.VITE_FIGMA_URL
 const role = activeRole()
 const path = location.pathname.replace(/\/$/, '') || '/'
+const isMitraDemo = path === '/prototipe-mitra'
 const current = sections.find(item => item.path === path)
 
 function canView(section: Section, account: Role | null) {
@@ -70,9 +71,7 @@ function Navigation({ onClose }: { onClose: () => void }) {
     <nav aria-label="Menu utama">
       {role && <><h2>Dasbor K3</h2>{items(false)}</>}
       <h2>Alat & referensi</h2>{items(true)}
-      {role === 'Dishub' && <a href={figma || '/api/demo/mitra'} target="_blank" rel="noreferrer">
-        <Smartphone size={19} />{figma ? 'Prototipe Figma' : 'Mockup mitra'}<ArrowUpRight size={15} />
-      </a>}
+      <a href="/prototipe-mitra"><Smartphone size={19} />Prototipe mitra</a>
     </nav>
   </aside>
 }
@@ -161,10 +160,11 @@ function Dashboard({ section }: { section: Section }) {
 export default function App() {
   const allowed = current && canView(current, role)
   useEffect(() => {
-    if (role && !allowed && path !== '/login') location.replace(accounts[role].home)
-    document.title = 'SAFERA · ' + (allowed ? current.title : 'Pilih akun demo')
+    if (role && !allowed && path !== '/login' && !isMitraDemo) location.replace(accounts[role].home)
+    document.title = 'SAFERA · ' + (isMitraDemo ? 'Prototipe mitra' : allowed ? current.title : 'Pilih akun demo')
   }, [allowed])
 
+  if (isMitraDemo) return <MitraDemo />
   if (current && allowed) return <Dashboard section={current} />
   if (role && path !== '/login') return null
   return <Login destination={destination} />

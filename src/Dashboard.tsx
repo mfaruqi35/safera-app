@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, ChevronRight, MapPinned, Route, TriangleAlert, ChartPie, MapPin } from 'lucide-react'
+import { ArrowRight, ChevronRight, MapPinned, Route, TriangleAlert, ChartPie, MapPin, Flag } from 'lucide-react'
 import { format, type Summary, type Road, type Corridor } from './data'
 import { RegionFilter } from './RegionFilter'
 import { useRegion } from './useRegion'
 import RoadMap from './RoadMap'
 import FollowUps from './FollowUps'
 import { useFollowUps, type FollowUpStore } from './useFollowUps'
+import NearMissPanel from './NearMissPanel'
 
 export function Monitoring({ data, showExposure }: { data: Summary; showExposure: boolean }) {
   const indicators = [
@@ -145,30 +146,41 @@ export function Overview({ data, roads }: { data: Summary; roads: Road[] }) {
   const store = useFollowUps()
   const params = new URLSearchParams(location.search)
   const defaultTopic = topics[0]
-  const [topic, setTopic] = useState<Topic>(() =>
-    topics.find(item => item.id === params.get('topik')) ?? defaultTopic)
+  const [topic, setTopic] = useState<Topic | 'near-miss'>(() => params.get('topik') === 'near-miss'
+    ? 'near-miss' : topics.find(item => item.id === params.get('topik')) ?? defaultTopic)
+  const topicId = topic === 'near-miss' ? topic : topic.id
   const region = useRegion(roads)
   const area = useMemo(() => region.code ? summarize(roads, region.roads, region.name) : undefined,
     [roads, region.code, region.roads, region.name])
-  const mapUrl = '/peta?mode=' + topic.id + (region.code ? '&wilayah=' + region.code : '')
+  const mapUrl = '/peta?mode=' + topicId + (region.code ? '&wilayah=' + region.code : '')
 
   useEffect(() => {
     const url = new URL(location.href)
-    if (topic === defaultTopic) url.searchParams.delete('topik')
-    else url.searchParams.set('topik', topic.id)
+    if (topicId === defaultTopic.id) url.searchParams.delete('topik')
+    else url.searchParams.set('topik', topicId)
+    if (topicId !== 'near-miss') url.searchParams.delete('lokasi')
     history.replaceState(null, '', url)
-  }, [topic, defaultTopic])
+  }, [topicId, defaultTopic])
 
-  return <>
-    <div className="overview-controls">
+  const controls = <div className="overview-controls">
       <div role="group" aria-label="Topik ringkasan" className="topic-picker">
         {topics.map(item => <button key={item.id} aria-pressed={item === topic}
           onClick={() => { setSelected(undefined); setTopic(item) }}>
           <item.icon size={17} />{item.label}
         </button>)}
+        <button aria-pressed={topic === 'near-miss'} onClick={() => { setSelected(undefined); setTopic('near-miss') }}>
+          <Flag size={17} />Near-miss
+        </button>
       </div>
       <RegionFilter region={region} onChange={() => setSelected(undefined)} />
     </div>
+  if (topic === 'near-miss') return <>
+    {controls}
+    <NearMissPanel key={region.code} region={region} roads={roads} store={store} />
+  </>
+
+  return <>
+    {controls}
     <div className={corridor ? 'overview with-corridor' : 'panel overview'}>
       {corridor ? <section className="panel corridor-info">
         <button className="link return-overview" onClick={() => setSelected(undefined)}>Kembali ke ringkasan</button>

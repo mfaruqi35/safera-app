@@ -64,6 +64,7 @@
 .login section span { font-size: 14px; line-height: 1.6; color: #4b6271 }
 .login section strong { display: block; font-size: 19px; color: #162f3c; line-height: 1.35; margin-bottom: 6px }
 .login section a { display: flex; justify-content: start; border-top: 1px solid var(--line); margin-top: 38px; padding: 24px 0 12px; font-weight: 700; font-size: 15px; color: var(--teal); gap: 12px }
+.login section a.login-prototype-link { margin-top: 0; padding-top: 12px; min-height: 44px; border-top: 0 }
 @media (max-width: 1000px) {
   .login section { width: 87% }
   .login section button { gap: 16px; padding: 21px 18px }
