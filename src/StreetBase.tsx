@@ -90,8 +90,8 @@ function StreetNames({ roads, street }: { roads: Road[]; street?: string }) {
   return null
 }
 
-export default function StreetBase({ roads, context, street }: {
-  roads: Road[]; context?: Road[]; street?: string
+export default function StreetBase({ roads, context, street, showNames = true }: {
+  roads: Road[]; context?: Road[]; street?: string; showNames?: boolean
 }) {
   const map = useMap()
   useEffect(() => {
@@ -102,6 +102,6 @@ export default function StreetBase({ roads, context, street }: {
   return <>
     {context && context !== roads && <Network roads={context} muted />}
     <Network roads={roads} muted={false} />
-    <StreetNames roads={roads} street={street} />
+    {showNames && <StreetNames roads={roads} street={street} />}
   </>
 }
