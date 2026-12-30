@@ -96,8 +96,8 @@ export default function StreetBase({ roads, context, street, showNames = true }:
   const map = useMap()
   useEffect(() => {
     const credit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    map.attributionControl.addAttribution(credit)
-    return () => { map.attributionControl.removeAttribution(credit) }
+    map.attributionControl?.addAttribution(credit)
+    return () => { map.attributionControl?.removeAttribution(credit) }
   }, [map])
   return <>
     {context && context !== roads && <Network roads={context} muted />}

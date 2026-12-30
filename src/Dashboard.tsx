@@ -140,7 +140,7 @@ function Highlight({ data, area, topic }: {
   </section>
 }
 
-export function Overview({ data, roads }: { data: Summary; roads: Road[] }) {
+export function AreaAnalysis({ data, roads }: { data: Summary; roads: Road[] }) {
   const [selected, setSelected] = useState<Road>()
   const corridor = data.top_roads.find(road => road.name === selected?.properties.name)
   const store = useFollowUps()
@@ -156,13 +156,13 @@ export function Overview({ data, roads }: { data: Summary; roads: Road[] }) {
 
   useEffect(() => {
     const url = new URL(location.href)
-    if (topicId === defaultTopic.id) url.searchParams.delete('topik')
-    else url.searchParams.set('topik', topicId)
+    url.searchParams.set('topik', topicId)
     if (topicId !== 'near-miss') url.searchParams.delete('lokasi')
     history.replaceState(null, '', url)
-  }, [topicId, defaultTopic])
+  }, [topicId])
 
   const controls = <div className="overview-controls">
+      <a className="link back-summary" href={region.code ? '/?wilayah=' + region.code : '/'}>Kembali ke ringkasan</a>
       <div role="group" aria-label="Topik ringkasan" className="topic-picker">
         {topics.map(item => <button key={item.id} aria-pressed={item === topic}
           onClick={() => { setSelected(undefined); setTopic(item) }}>

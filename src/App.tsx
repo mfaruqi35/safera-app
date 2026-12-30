@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeftRight, BookOpen, ChartColumn, ClipboardCheck, FlaskConical,
+  ArrowLeftRight, ArrowUpRight, BookOpen, ChartColumn, ChevronRight, ClipboardCheck, FlaskConical,
   Landmark, LayoutDashboard, ListOrdered, Map, MapPin, Menu, Route, ShieldCheck, Smartphone, X,
   type LucideIcon,
 } from 'lucide-react'
 import { request, type Road, type Summary } from './data'
-import { Overview, Monitoring, Corridors, Exposure } from './Dashboard'
+import { AreaAnalysis, Monitoring, Corridors, Exposure } from './Dashboard'
 import { Sources, Scenarios } from './Research'
 import { accounts, activeRole, switchAccount, type Role } from './accounts'
 import Login from './Login'
@@ -13,6 +13,9 @@ import MitraDemo from './MitraDemo'
 import Explorer from './Explorer'
 import RouteTest from './RouteTest'
 import './App.css'
+import './Overview.css'
+
+const Overview = lazy(() => import('./Overview'))
 
 type Section = {
   path: string
@@ -42,6 +45,8 @@ const role = activeRole()
 const path = location.pathname.replace(/\/$/, '') || '/'
 const isMitraDemo = path === '/prototipe-mitra'
 const current = sections.find(item => item.path === path)
+const topic = new URLSearchParams(location.search).get('topik')
+const summary = path === '/' && !topic
 
 function canView(section: Section, account: Role | null) {
   return section.access === 'public' || (account && (section.access === 'shared' || section.access === account))
@@ -57,22 +62,34 @@ window.addEventListener('pageshow', event => {
 })
 
 function Navigation({ onClose }: { onClose: () => void }) {
-  function items(tools: boolean) {
+  function items(tools: boolean, extra = false) {
     return sections.filter(item => canView(item, role) && (item.access === 'public') === tools)
-      .map(({ path, icon: Icon, label }) =>
-        <a key={path} href={path} aria-current={current?.path === path ? 'page' : undefined}>
-          <Icon size={19} />{label}
-        </a>)
+      .filter(item => !summary || extra === ['/simulasi', '/metodologi'].includes(item.path))
+      .map(({ path, icon, label }) => {
+        const Icon = summary && path === '/pemantauan' ? ChartColumn : icon
+        return <a key={path} href={path} aria-current={current?.path === path && !topic ? 'page' : undefined}>
+          <Icon size={20} />{summary && path === '/koridor' ? 'Koridor prioritas' : label}
+          {summary && path === '/uji-rute' && <ArrowUpRight size={16} />}
+        </a>
+      })
   }
+  const partner = <a href="/prototipe-mitra"><Smartphone size={19} />Prototipe mitra</a>
   return <aside>
-    <div className="brand"><ShieldCheck size={33} strokeWidth={2.4} />SAFERA
+    <div className="brand"><ShieldCheck size={summary ? 39 : 33} strokeWidth={2.4} />SAFERA
       <button className="mobile" aria-label="Tutup menu" onClick={onClose}><X /></button>
     </div>
     <nav aria-label="Menu utama">
       {role && <><h2>Dasbor K3</h2>{items(false)}</>}
-      <h2>Alat & referensi</h2>{items(true)}
-      <a href="/prototipe-mitra"><Smartphone size={19} />Prototipe mitra</a>
+      {!summary && <h2>Alat & referensi</h2>}{items(true)}
+      {summary ? <details className="extra-menu">
+        <summary>Lainnya</summary>
+        <a href="/?topik=hot"><Map size={19} />Analisis wilayah</a>
+        {items(false, true)}{items(true, true)}{partner}
+      </details> : partner}
     </nav>
+    {summary && <div className="study-area">
+      <strong><MapPin size={16} />Wilayah studi</strong>Banda Aceh dan sekitarnya
+    </div>}
   </aside>
 }
 
@@ -85,7 +102,11 @@ function Page({ roads, data, section }: { roads: Road[]; data: Summary; section:
     case '/simulasi': return <Scenarios data={data} />
     case '/uji-rute': return <RouteTest roads={roads} />
     case '/metodologi': return <Sources />
-    default: return <Overview data={data} roads={roads} />
+    default: return summary
+      ? <Suspense fallback={<p className="message" role="status">Memuat ringkasan…</p>}>
+          <Overview data={data} roads={roads} />
+        </Suspense>
+      : <AreaAnalysis data={data} roads={roads} />
   }
 }
 
@@ -125,14 +146,16 @@ function Dashboard({ section }: { section: Section }) {
     }
   }, [open])
 
-  return <div className={open ? 'shell open' : 'shell'}>
+  return <div className={`shell${open ? ' open' : ''}${summary ? ' summary-shell' : ''}`}>
     {open && <button className="scrim" aria-label="Tutup navigasi" onClick={() => setOpen(false)} />}
     <Navigation onClose={() => setOpen(false)} />
     <header inert={open}>
       <button ref={menuButton} className="mobile" aria-label="Buka menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
       <strong className="mobile">SAFERA</strong>
-      <div className="city"><MapPin size={17} />Banda Aceh dan sekitarnya</div>
-      <a className="model" href="/metodologi">Data simulasi</a>
+      {summary ? <div className="summary-crumb">Dasbor K3 <ChevronRight size={16} /><b>Ringkasan</b></div> : <>
+        <div className="city"><MapPin size={17} />Banda Aceh dan sekitarnya</div>
+        <a className="model" href="/metodologi">Data simulasi</a>
+      </>}
       {role ? <>
         <div className="role">
           <Institution size={21} />
@@ -144,11 +167,11 @@ function Dashboard({ section }: { section: Section }) {
       </> : <a className="account-action" href="/login">Pilih akun demo</a>}
     </header>
     <main inert={open}>
-      <div className="heading">
+      {!summary && <div className="heading">
         <small className="mobile">Banda Aceh dan sekitarnya · Data simulasi</small>
-        <h1>{section.title}</h1>
+        <h1>{topic === 'near-miss' && path === '/' ? 'Tinjauan lokasi' : section.title}</h1>
         {section.subtitle && <p>{section.subtitle}</p>}
-      </div>
+      </div>}
       {failed ? <section className="panel message" role="alert">Data SAFERA gagal dimuat. Pastikan API sudah berjalan.
         <button className="primary" onClick={() => location.reload()}>Coba lagi</button></section>
         : !data ? <p className="message" role="status">Memuat data simulasi…</p>
