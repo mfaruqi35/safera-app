@@ -2,7 +2,7 @@ import { latLng, type LatLngTuple } from 'leaflet'
 import { activeRole } from './accounts'
 
 export const r6 = { radius: 100, days: 30, minimum: 3 }
-export const categories = ['Hampir tertabrak', 'Hampir terjatuh', 'Hampir bertabrakan'] as const
+export const categories = ['Hampir tertabrak', 'Hampir terjatuh', 'Hampir bertabrakan', 'Jalan berlubang', 'Lampu jalan mati', 'Parkir di bahu jalan', 'Lainnya'] as const
 export type Category = typeof categories[number]
 export type RouteId = 'fastest' | 'alternative'
 export type Site = {

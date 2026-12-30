@@ -63,8 +63,6 @@
 .login section button:active { background: #e2f4ee }
 .login section span { font-size: 14px; line-height: 1.6; color: #4b6271 }
 .login section strong { display: block; font-size: 19px; color: #162f3c; line-height: 1.35; margin-bottom: 6px }
-.login section a { display: flex; justify-content: start; border-top: 1px solid var(--line); margin-top: 38px; padding: 24px 0 12px; font-weight: 700; font-size: 15px; color: var(--teal); gap: 12px }
-.login section a.login-prototype-link { margin-top: 0; padding-top: 12px; min-height: 44px; border-top: 0 }
 @media (max-width: 1000px) {
   .login section { width: 87% }
   .login section button { gap: 16px; padding: 21px 18px }
@@ -85,9 +83,27 @@
   .login section span { font-size: 13px }
   .login section button { padding: 18px 15px; gap: 12px }
   .login section button svg { width: 21px }
-  .login section a { margin-top: 24px; padding-top: 18px }
 }
 @media (max-width: 380px) {
   .login section button { grid-template-columns: 1fr auto }
   .login section button svg:first-child { display: none }
+}
+.login-tools {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  border-top:1px solid var(--line); margin-top:32px; padding-top:16px; gap:4px 14px;
+}
+.login-tools a {min-height:44px;color:var(--teal);font-weight:700;font-size:14px}
+.login section button svg:first-child {background:#e7f6ef;padding:10px;width:46px;height:46px;border-radius:14px}
+.login section button {gap:16px}
+@media(max-width:780px){
+ .login-tools {margin-top:18px;padding-top:10px;display:grid;gap:0}
+ .login section button {gap:10px}
+ .login section button svg:first-child{width:34px;height:34px;padding:6px;border-radius:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .login button,.login button svg:last-child {transition:transform .2s ease,background-color .2s,border-color .2s}
+ .login button:hover svg:last-child {transform:translateX(4px)}
+ .login button:active{transform:scale(.99)}
+ .login-cover img {animation:reveal-roads .7s ease-out}
+ @keyframes reveal-roads{from{opacity:.25;transform:scale(1.04)}}
 }

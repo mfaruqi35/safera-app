@@ -29,3 +29,4 @@ dialog::backdrop { background: #13233377 }
 dialog p { margin: 12px 0 }
 :focus-visible { outline: 3px solid #2894ce; outline-offset: 3px }
 
+.partner-loading {min-height:100dvh;display:grid;place-items:center;background:#101e24;color:#c1f86b;font-weight:700}

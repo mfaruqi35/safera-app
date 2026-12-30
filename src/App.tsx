@@ -5,16 +5,21 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { request, type Road, type Summary } from './data'
-import { AreaAnalysis, Monitoring, Corridors, Exposure } from './Dashboard'
-import { Sources, Scenarios } from './Research'
 import { accounts, activeRole, switchAccount, type Role } from './accounts'
-import Login from './Login'
-import MitraDemo from './MitraDemo'
-import Explorer from './Explorer'
-import RouteTest from './RouteTest'
 import './App.css'
 import './Overview.css'
+import Login from './Login'
 
+const MitraDemo = lazy(() => import('./MitraDemo'))
+const Explorer = lazy(() => import('./Explorer'))
+const RouteTest = lazy(() => import('./RouteTest'))
+
+const AreaAnalysis = lazy(() => import('./Dashboard').then(m => ({default:m.AreaAnalysis})))
+const Monitoring = lazy(() => import('./Dashboard').then(m => ({default:m.Monitoring})))
+const Corridors = lazy(() => import('./Dashboard').then(m => ({default:m.Corridors})))
+const Exposure = lazy(() => import('./Dashboard').then(m => ({default:m.Exposure})))
+const Sources = lazy(() => import('./Research').then(m => ({default:m.Sources})))
+const Scenarios = lazy(() => import('./Research').then(m => ({default:m.Scenarios})))
 const Overview = lazy(() => import('./Overview'))
 
 type Section = {
@@ -73,7 +78,8 @@ function Navigation({ onClose }: { onClose: () => void }) {
         </a>
       })
   }
-  const partner = <a href="/prototipe-mitra"><Smartphone size={19} />Prototipe mitra</a>
+  const partner = <a href="/prototipe-mitra"><Smartphone size={19} />Demo ANTAR</a>
+  const docs = <a href="http://127.0.0.1:8017/docs"><BookOpen size={19} />Dokumentasi API</a>
   return <aside>
     <div className="brand"><ShieldCheck size={summary ? 39 : 33} strokeWidth={2.4} />SAFERA
       <button className="mobile" aria-label="Tutup menu" onClick={onClose}><X /></button>
@@ -84,8 +90,8 @@ function Navigation({ onClose }: { onClose: () => void }) {
       {summary ? <details className="extra-menu">
         <summary>Lainnya</summary>
         <a href="/?topik=hot"><Map size={19} />Analisis wilayah</a>
-        {items(false, true)}{items(true, true)}{partner}
-      </details> : partner}
+        {items(false, true)}{items(true, true)}{partner}{docs}
+      </details> : <>{partner}{docs}</>}
     </nav>
     {summary && <div className="study-area">
       <strong><MapPin size={16} />Wilayah studi</strong>Banda Aceh dan sekitarnya
@@ -100,7 +106,6 @@ function Page({ roads, data, section }: { roads: Road[]; data: Summary; section:
     case '/pemantauan': return <Monitoring data={data} showExposure={role === 'BPJS'} />
     case '/paparan': return <Exposure data={data} roads={roads} />
     case '/simulasi': return <Scenarios data={data} />
-    case '/uji-rute': return <RouteTest roads={roads} />
     case '/metodologi': return <Sources />
     default: return summary
       ? <Suspense fallback={<p className="message" role="status">Memuat ringkasan…</p>}>
@@ -110,10 +115,10 @@ function Page({ roads, data, section }: { roads: Road[]; data: Summary; section:
   }
 }
 
-let initialData: Promise<[Road[], Summary]> | undefined
+let initialData: Promise<[Road[], Summary | undefined]> | undefined
 
 function Dashboard({ section }: { section: Section }) {
-  const [data, setData] = useState<[Road[], Summary]>()
+  const [data, setData] = useState<[Road[], Summary | undefined]>()
   const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
@@ -122,7 +127,7 @@ function Dashboard({ section }: { section: Section }) {
   useEffect(() => {
     initialData ??= Promise.all([
       section.map ? request<Road[]>('v1/roads') : Promise.resolve([]),
-      request<Summary>('v1/dashboard/summary'),
+      section.path === '/uji-rute' ? Promise.resolve(undefined) : request<Summary>('v1/dashboard/summary'),
     ])
     initialData.then(setData).catch(() => setFailed(true))
   }, [section])
@@ -175,7 +180,9 @@ function Dashboard({ section }: { section: Section }) {
       {failed ? <section className="panel message" role="alert">Data SAFERA gagal dimuat. Pastikan API sudah berjalan.
         <button className="primary" onClick={() => location.reload()}>Coba lagi</button></section>
         : !data ? <p className="message" role="status">Memuat data simulasi…</p>
-        : <Page section={section} data={data[1]} roads={data[0]} />}
+        : <Suspense fallback={<p className="message" role="status">Memuat tampilan…</p>}>
+            {data[1] ? <Page section={section} data={data[1]} roads={data[0]} /> : <RouteTest roads={data[0]} />}
+          </Suspense>}
     </main>
   </div>
 }
@@ -187,7 +194,7 @@ export default function App() {
     document.title = 'SAFERA · ' + (isMitraDemo ? 'Prototipe mitra' : allowed ? current.title : 'Pilih akun demo')
   }, [allowed])
 
-  if (isMitraDemo) return <MitraDemo />
+  if (isMitraDemo) return <Suspense fallback={<div className="partner-loading" role="status">Memuat ANTAR…</div>}><MitraDemo /></Suspense>
   if (current && allowed) return <Dashboard section={current} />
   if (role && path !== '/login') return null
   return <Login destination={destination} />
