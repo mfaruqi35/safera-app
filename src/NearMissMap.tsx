@@ -4,6 +4,7 @@ import { Circle, CircleMarker, MapContainer, Marker, Tooltip, useMap, ZoomContro
 import { Crosshair } from 'lucide-react'
 import type { Road } from './data'
 import { r6, type inspectSite, type Site } from './nearMiss'
+import { useNeon } from './useNeon'
 import StreetBase from './StreetBase'
 
 function centerView(map: L.Map, site: Site) {
@@ -35,6 +36,7 @@ export default function NearMissMap({ roads, context, result, onOpen }: {
   onOpen: () => void
 }) {
   const { site, matches, flagged } = result
+  const neon = useNeon()
   const map = useRef<L.Map>(null)
   const renderer = useMemo(() => L.canvas(), [])
   // Multiple trips on the same demo route share an incident point.
@@ -46,7 +48,7 @@ export default function NearMissMap({ roads, context, result, onOpen }: {
       <StreetBase roads={roads} context={context} showNames={false} />
       <Focus site={site} />
       <Circle center={site.center} radius={r6.radius} interactive={false}
-        pathOptions={{ color: flagged ? '#a94610' : '#00776c', weight: 2, dashArray: '6 5', fillOpacity: .08 }}>
+        pathOptions={{ color: flagged ? (neon ? '#ff986b' : '#a94610') : (neon ? '#c1f86b' : '#00776c'), weight: 2, dashArray: '6 5', fillOpacity: .08 }}>
         <Tooltip permanent direction="bottom" offset={[0, 26]} className="incident-street">
           {site.name.replace(/^Jalan /, 'Jl. ')}
         </Tooltip>

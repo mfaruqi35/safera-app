@@ -35,25 +35,43 @@ function Roads({ roads, mode = 'risk', street, onSelect, zoom }: Props & {zoom:n
   const map = useMap()
   const all = Boolean(street) || zoom >= 15 || (mode === 'hot' && !roads.some(r => r.properties.hot))
   const width = street ? 4 : Math.max(0.95, Math.min(4, 1.35 + (zoom - 13.25) * 0.65))
-  useEffect(() => {
+  const levels = useMemo(() => {
     const key = field[mode]
-    const chosen = street ? roads.filter(r => r.properties.name === street) : roads
+    if (mode === 'hot') return null
     const ranked = [...roads].sort((a,b) => b.properties[key] - a.properties[key])
-    const ranks = new Map(ranked.map((r,i) => [r.properties.way, i]))
     const topCount = Math.max(1, Math.round(roads.length * .1))
     const middleCount = Math.round(roads.length * .25)
-    const group = L.featureGroup().addTo(map)
-    for (const road of chosen) {
+    return new Map(ranked.map((road, i) => [road, i < topCount ? 2 : i < middleCount ? 1 : 0]))
+  }, [mode, roads])
+  const candidates = useMemo(() => roads
+    .filter(road => !street || road.properties.name === street)
+    .filter(road => all || (mode === 'hot' ? road.properties.hot : levels?.get(road) === 2))
+    .map(road => {
+      const bounds = L.latLngBounds([])
+      for (const [lon, lat] of road.geometry.coordinates) bounds.extend([lat, lon])
+      return { road, bounds }
+    }), [roads, street, all, mode, levels])
+
+  useEffect(() => {
+    const group = L.layerGroup().addTo(map)
+    const visible = new Map<Road, L.Polyline>()
+    function add(road: Road) {
       const props = road.properties
-      const rank = ranks.get(props.way)!
-      const level = rank < topCount ? 2 : rank < middleCount ? 1 : 0
-      if (!all && (mode === 'hot' ? !props.hot : level < 2)) continue
+      const level = levels?.get(road) ?? 0
       const color = mode === 'hot' ? (props.hot ? colors[2] : '#637e95') : colors[level]
       const background = !street && (mode === 'hot' ? !props.hot : level === 0)
-      const line = L.geoJSON(road, {
-        style: { color, weight: background ? width * 0.55 : width, opacity: background ? 0.45 : 0.88 },
+      const coordinates = road.geometry.coordinates.map(([lon, lat]): L.LatLngTuple => [lat, lon])
+      const line = L.polyline(coordinates, {
+        color, weight: background ? width * 0.55 : width, opacity: background ? 0.45 : 0.88,
       }).addTo(group)
+      visible.set(road, line)
+      if (props.name) {
+        const label = document.createElement('strong')
+        label.textContent = props.name
+        line.bindTooltip(label, { sticky: true, direction: 'top' })
+      }
       line.on('click', event => {
+        line.closeTooltip()
         onSelect?.(road)
         const content = document.createElement('div')
         const title = document.createElement('strong')
@@ -63,8 +81,23 @@ function Roads({ roads, mode = 'risk', street, onSelect, zoom }: Props & {zoom:n
         L.popup().setLatLng(event.latlng).setContent(content).openOn(map)
       })
     }
-    return () => { map.closePopup(); group.remove() }
-  }, [map, roads, mode, street, all, onSelect, width])
+    // Only create interactive paths near the viewport at street-level zoom.
+    function draw() {
+      const bounds = map.getBounds().pad(0.25)
+      for (const { road, bounds: roadArea } of candidates) {
+        const path = visible.get(road)
+        if (bounds.intersects(roadArea)) {
+          if (!path) add(road)
+        } else if (path) {
+          group.removeLayer(path)
+          visible.delete(road)
+        }
+      }
+    }
+    draw()
+    map.on('moveend', draw)
+    return () => { map.off('moveend', draw); map.closePopup(); group.remove() }
+  }, [map, candidates, mode, street, levels, onSelect, width])
   return null
 }
 
@@ -109,22 +142,25 @@ function Focus({ roads, street, result, context, region }: Props) {
     if (result) {
       const coords = (route: Comparison['fastest']) =>
         route.path.map(([lon, lat]): L.LatLngTuple => [lat, lon])
-      L.polyline(coords(result.fastest), { color: '#343956', weight: 5, dashArray: '8 8' }).addTo(layer)
+      const renderer = L.svg().addTo(map)
+      layer.once('remove', () => renderer.remove())
+      L.polyline(coords(result.fastest), { renderer, className: 'route-fast', weight: 5, dashArray: '8 8' }).addTo(layer)
       const path = coords(result.alternative)
-      L.polyline(path, { color: '#008878', weight: 5 }).addTo(layer)
+      L.polyline(path, { renderer, className: 'route-safe', weight: 5 }).addTo(layer)
       for (const index of [0, path.length - 1]) {
         const name = index === 0 ? 'Asal' : 'Tujuan'
-        L.circleMarker(path[index], { radius: 7, color: 'white', fillOpacity: 1, fillColor: '#172742' })
+        L.circleMarker(path[index], { renderer, radius: 7, color: 'white', fillOpacity: 1, fillColor: '#172742' })
           .bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -6] }).addTo(layer)
       }
     }
     function fit() {
       map.invalidateSize()
       const bounds = focusBounds ?? layer.getBounds()
-      if (bounds.isValid()) map.fitBounds(bounds, { padding: local && !street ? [16, 26] : [40, 48], maxZoom: 17.5, animate: false })
+      if (bounds.isValid()) map.fitBounds(bounds, {
+        padding: result ? [38, 83] : local && !street ? [16, 26] : [40, 48], maxZoom: 17.5, animate: false,
+      })
       else map.setView(center, map.getSize().x < 520 ? 12.5 : 13.25, { animate: false })
     }
-    fit()
     const observer = new ResizeObserver(fit)
     observer.observe(map.getContainer())
     return () => { observer.disconnect(); layer.remove() }
@@ -165,7 +201,7 @@ export default function RoadMap({ roads, mode = 'risk', street, result, onSelect
   return <div className={simple ? 'map roads-only' : 'map'} ref={container}>
     <MapContainer ref={map} center={center} zoom={13.25} zoomSnap={0.25} renderer={renderer} minZoom={11} maxZoom={18}
       scrollWheelZoom maxBounds={[[5.40, 95.15], [5.70, 95.50]]}>
-      {simple ? <StreetBase roads={roads} context={context} street={street} /> :
+      {simple ? <StreetBase roads={roads} context={context} street={street} showNames={!result} /> :
         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />}
 

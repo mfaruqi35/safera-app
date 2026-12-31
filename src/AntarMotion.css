@@ -1,0 +1,116 @@
+/* Page 4 frames share a fixed design space, including under viewport zoom. */
+.antar-art .motion-sheet,
+.antar-art .motion-path,
+.antar-art .motion-banner,
+.antar-art .motion-identity {
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .antar .antar-art {
+    &[data-motion] {
+      --travel: cubic-bezier(0.22, 0.74, 0.22, 1);
+      animation-timing-function: var(--travel);
+      > div {
+        animation-duration: inherit;
+      }
+    }
+    &[data-motion='launch'] {
+      animation-name: open-antar;
+      transform-origin: 84.6% 49.3%;
+    }
+    &:is(
+      [data-motion='identity'],
+      [data-motion='welcome'],
+      [data-motion='navigate'],
+      [data-motion='sheet'],
+      [data-motion='signal'],
+      [data-motion='warning'],
+      [data-motion='evaluate']
+    ) {
+      animation-name: antar-blend;
+    }
+    &[data-motion='identity'] .motion-identity {
+      transform-origin: 195px 362px;
+      animation: grow-mark 0.56s var(--travel);
+    }
+    &[data-motion='welcome'] .motion-identity {
+      transform-origin: 195px 280px;
+      animation: lift-mark 0.54s var(--travel);
+    }
+    &[data-motion='sheet'] .motion-sheet,
+    &[data-motion='navigate'] .motion-sheet {
+      animation: bring-sheet 0.29s var(--travel);
+    }
+    /* Both route illustrations move in sync so the user sees one path. */
+    &[data-motion='navigate'] .motion-path {
+      animation: follow-path 0.3s var(--travel);
+    }
+    &[data-exit='navigate'] .motion-path {
+      animation: carry-path 0.3s cubic-bezier(0.22, 0.74, 0.22, 1) both;
+      animation-play-state: running;
+    }
+    &[data-motion='signal'] .motion-banner,
+    &[data-motion='navigate'] .motion-banner {
+      animation: drop-banner 0.3s var(--travel);
+    }
+    &[data-motion='warning'] .motion-banner {
+      animation: drop-banner 0.46s var(--travel);
+    }
+    &[data-motion='evaluate'] .antar-progress {
+      transform-origin: left;
+      animation: measure-road 0.5s var(--travel);
+    }
+  }
+}
+
+@keyframes open-antar {
+  from {
+    opacity: 0.35;
+    transform: scale(0.14);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes grow-mark {
+  from {
+    transform: scale(0.7);
+  }
+}
+@keyframes lift-mark {
+  from {
+    transform: translateY(82px) scale(0.95);
+  }
+}
+@keyframes bring-sheet {
+  from {
+    transform: translateY(28px);
+  }
+}
+@keyframes follow-path {
+  from {
+    transform: translateY(-89px);
+  }
+}
+@keyframes carry-path {
+  to {
+    transform: translateY(89px);
+  }
+}
+@keyframes drop-banner {
+  from {
+    transform: translateY(-16px);
+  }
+}
+@keyframes measure-road {
+  from {
+    transform: scaleX(0.256);
+  }
+}
+.antar .phone[data-paused] .antar-art,
+.antar .phone[data-paused] .antar-art *,
+.antar .phone[data-paused] .antar-hit::after {
+  animation-play-state: paused !important;
+}

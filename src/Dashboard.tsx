@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, ChevronRight, MapPinned, Route, TriangleAlert, ChartPie, MapPin, Flag } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronRight, MapPinned, Route, TriangleAlert, ChartPie, MapPin, Flag } from 'lucide-react'
 import { format, type Summary, type Road, type Corridor } from './data'
 import { RegionFilter } from './RegionFilter'
 import { useRegion } from './useRegion'
@@ -17,14 +17,30 @@ export function Monitoring({ data, showExposure }: { data: Summary; showExposure
     ['Laporan kejadian nyaris celaka ditindaklanjuti dalam 14 hari', 'Belum diukur', '≥ 80%'],
     ['Kecelakaan yang melibatkan pengemudi daring', 'Belum diukur', 'Turun ≥ 15%'],
   ]
-  const targets = <section className="panel table-panel">
+  const targets = <section className="panel table-panel targets">
     <h2>Target keselamatan</h2>
     <table><thead><tr><th>Indikator</th><th>Kondisi awal</th><th>Target bulan ke-24</th></tr></thead>
       <tbody>{indicators.map(([name, baseline, target]) =>
         <tr key={name}><td>{name}</td><td>{baseline}</td><td>{target}</td></tr>)}</tbody>
     </table>
   </section>
-  return showExposure ? <div className="monitoring">{targets}<AreaExposure data={data} /></div> : targets
+  const delta = data.hotspot_riderkm_pct - 25
+  return <>
+    <section className="risk-target panel">
+      <div>
+        <h2>Jarak tempuh di zona rawan</h2>
+        <strong>{format(data.hotspot_riderkm_pct, 1)}%</strong>
+        <p>{delta > 0 ? format(delta, 1) + ' poin persentase di atas target bulan ke-24.' : 'Simulasi berada dalam batas target bulan ke-24.'}</p>
+      </div>
+      <div className="target-scale">
+        <div className="row"><span>Kondisi awal · simulasi</span><b>{format(data.hotspot_riderkm_pct, 1)}%</b></div>
+        <div className="track"><div style={{width:data.hotspot_riderkm_pct+'%'}} /></div>
+        <div className="row"><span>Target bulan ke-24</span><b>≤ 25%</b></div>
+        <div className="track"><div style={{width:'25%'}} /></div>
+      </div>
+    </section>
+    {showExposure ? <div className="monitoring">{targets}<AreaExposure data={data} /></div> : targets}
+  </>
 }
 
 function AreaExposure({ data, map = false }: { data: Summary; map?: boolean }) {
@@ -131,7 +147,7 @@ function Highlight({ data, area, topic }: {
     <div aria-live="polite" aria-atomic="true">
       <span className="scope"><MapPin size={15} />{area?.kec ?? 'Seluruh wilayah studi'}</span>
       <h2>{content.title}</h2>
-      <strong>{area ? areaValue(area, topic) : content.value}</strong>
+      <strong key={topic.id + area?.kec}>{area ? areaValue(area, topic) : content.value}</strong>
       <p>{content.note}</p>
     </div>
     <a className="primary" href="/koridor">
@@ -162,7 +178,6 @@ export function AreaAnalysis({ data, roads }: { data: Summary; roads: Road[] }) 
   }, [topicId])
 
   const controls = <div className="overview-controls">
-      <a className="link back-summary" href={region.code ? '/?wilayah=' + region.code : '/'}>Kembali ke ringkasan</a>
       <div role="group" aria-label="Topik ringkasan" className="topic-picker">
         {topics.map(item => <button key={item.id} aria-pressed={item === topic}
           onClick={() => { setSelected(undefined); setTopic(item) }}>
@@ -172,6 +187,7 @@ export function AreaAnalysis({ data, roads }: { data: Summary; roads: Road[] }) 
           <Flag size={17} />Near-miss
         </button>
       </div>
+      <a className="link back-summary" href={region.code ? '/?wilayah=' + region.code : '/'}><ArrowLeft size={16} />Kembali ke ringkasan</a>
       <RegionFilter region={region} onChange={() => setSelected(undefined)} />
     </div>
   if (topic === 'near-miss') return <>
@@ -199,7 +215,7 @@ export function AreaAnalysis({ data, roads }: { data: Summary; roads: Road[] }) 
 }
 
 export function CorridorInfo({ road, rank }: { road: Corridor; rank: number }) {
-  return <div className="detail">
+  return <div className="detail" key={road.name}>
     <small>Peringkat {rank} dari 15 koridor</small>
     <h2>{road.name}</h2>
     <p>Koridor ini menyumbang {format(road.pct, 1)}% dari total paparan risiko pengemudi dalam simulasi.</p>
@@ -214,12 +230,15 @@ function CorridorList({ data, road, onSelect, store }: {
   data: Summary; road: Corridor; onSelect: (road: Corridor) => void; store: FollowUpStore
 }) {
   return <section className="panel" aria-label="Peringkat koridor">
+    <div className="row corridor-labels"><span>Koridor</span><span>Porsi paparan</span></div>
     {data.top_roads.map((item,i) => {
       const latest = store.items.find(record => record.corridor === item.name)
       return <button key={item.name} className="road-link" aria-pressed={item === road}
         onClick={() => onSelect(item)}>
         <span className="rank">{i+1}</span>
-        <span>{item.name}{latest && <small className="list-status">{latest.status}</small>}</span>
+        <span className="road-name">{item.name}
+          <span className="bar" aria-hidden="true"><span style={{width: 100 * item.risk_km / (data.top_roads[0].risk_km || 1) + '%'}} /></span>
+          {latest && <small className="list-status">{latest.status}</small>}</span>
         <b>{format(item.pct, 1)}%</b><ChevronRight size={16} />
       </button>
     })}

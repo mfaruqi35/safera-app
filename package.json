@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "concurrently -k \"vite preview\" \"pnpm run api\"",
-    "api": ".\\.venv\\Scripts\\python.exe -m uvicorn api:app --port 8017"
+    "api": "node run-api.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
@@ -16,7 +16,8 @@
     "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-leaflet": "^5.0.0"
+    "react-leaflet": "^5.0.0",
+    "swagger-ui-dist": "^5.36.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

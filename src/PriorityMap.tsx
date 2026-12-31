@@ -3,7 +3,7 @@ import { LocateFixed } from 'lucide-react'
 import L from 'leaflet'
 import { MapContainer, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
-import type { Road } from './data'
+import { format, type Road } from './data'
 import type { PriorityRoad } from './corridorSummary'
 import StreetBase from './StreetBase'
 
@@ -29,7 +29,7 @@ function Corridors({ roads, ranked, selected, hovered, onHover, onSelect }: Prop
     const groups = shown.map(road => {
       const layer = L.geoJSON(road.segments, {
         style: feature => ({
-          color: feature?.properties.hot ? '#da5146' : '#007d73',
+          className: feature?.properties.hot ? 'priority-route hot' : 'priority-route',
           opacity: 1, weight,
         }),
       }).addTo(lines)
@@ -49,18 +49,22 @@ function Corridors({ roads, ranked, selected, hovered, onHover, onSelect }: Prop
         })
       })
       const center = layer.getBounds().getCenter()
-      points.sort((a, b) => center.distanceTo(a) - center.distanceTo(b))
-      return { road, points, layer, events }
+      const ordered = points.map(point => ({point, distance: center.distanceTo(point)}))
+        .sort((a, b) => a.distance - b.distance).map(item => item.point)
+      return { road, points: ordered, layer, events }
     }).sort((a, b) => a.road.length - b.road.length)
     const pins = new Map<PriorityRoad, L.Marker>()
+    let previous: PriorityRoad | undefined
     highlight.current = active => {
       for (const { road, layer } of groups) {
+        if (road !== active && road !== previous) continue
         const lit = road === active
         layer.setStyle({ weight: lit ? weight + 2 : weight })
         const pin = pins.get(road)
         pin?.getElement()?.classList.toggle('is-highlighted', lit)
         pin?.setZIndexOffset(lit ? 500 : 0)
       }
+      previous = active
     }
     const bounds = lines.getBounds()
     if (!bounds.isValid()) {
@@ -81,11 +85,16 @@ function Corridors({ roads, ranked, selected, hovered, onHover, onSelect }: Prop
         const inside = (p: L.Point) => p.x >= 18 && p.y >= 18 && p.x < size.x - 18 && p.y < size.y - 18
           && (p.x > 72 || p.y > 138)
         const fits = (p: L.Point) => inside(p) && used.every(other => p.distanceTo(other) > 39)
-        const positions = points.map(p => map.latLngToContainerPoint(p))
-        let position = positions.find(fits)
+        let position: L.Point | undefined
+        let anchor: L.Point | undefined
+        for (const point of points) {
+          const pixel = map.latLngToContainerPoint(point)
+          if (!inside(pixel)) continue
+          anchor ??= pixel
+          if (fits(pixel)) { position = pixel; break }
+        }
+        if (!anchor) continue
         if (!position) {
-          const anchor = positions.find(inside)
-          if (!anchor) continue
           for (let radius = 24; !position && radius <= 120; radius += 12) {
             position = [0, 1, 2, 3, 4, 5, 6, 7].map(i => {
               const angle = i * Math.PI / 4
@@ -94,23 +103,38 @@ function Corridors({ roads, ranked, selected, hovered, onHover, onSelect }: Prop
           }
           if (!position) continue
           L.polyline([map.containerPointToLatLng(anchor), map.containerPointToLatLng(position)],
-            { color: '#005e55', weight: 1, interactive: false }).addTo(markers)
+            { className: 'priority-route', weight: 1, interactive: false }).addTo(markers)
         }
         used.push(position)
         const diameter = ranked.length > 5 ? 31 : 36
-        const icon = L.divIcon({ html: String(road.rank), className: 'priority-pin', iconSize: [diameter, diameter] })
-        const label = document.createElement('span')
-        label.textContent = road.name
+        const number = document.createElement('span')
+        number.textContent = String(road.rank)
+        const icon = L.divIcon({ html: number, className: 'priority-pin', iconSize: [diameter, diameter] })
+        const label = document.createElement('div')
+        const name = document.createElement('strong')
+        name.textContent = road.name
+        label.append(name, format(road.hotLength / 1000, 2) + ' km di zona rawan')
+        // Leave room for zoom controls at the upper left of the map.
+        const left = position.y < 255 ? 56 : 6
+        const tooltipWidth = Math.min(218, size.x - left - 6)
+        const x = Math.max(left + tooltipWidth / 2, Math.min(size.x - 6 - tooltipWidth / 2, position.x))
+        label.style.maxWidth = tooltipWidth - 24 + 'px'
+        const above = position.y > 106
         const pin = L.marker(map.containerPointToLatLng(position), { icon })
-          .bindTooltip(label, { direction: 'top', offset: [0, -16] })
-          .on(events).addTo(markers)
+          .bindTooltip(label, { direction: above ? 'top' : 'bottom', offset: [x - position.x, above ? -17 : 17] })
+          .on(events)
+          .on('keydown', event => {
+            if (event.originalEvent.key === 'Enter' || event.originalEvent.key === ' ') {
+              L.DomEvent.stop(event.originalEvent)
+              onSelect(road)
+            }
+          }).addTo(markers)
         pin.getElement()?.setAttribute('aria-label', 'Peringkat ' + road.rank + ' · ' + road.name)
         pins.set(road, pin)
       }
     }
     resetView.current = fit
-    fit()
-    labelRoads()
+    // The observer performs the initial fit as well as subsequent resizes.
     map.on('moveend', labelRoads)
     const observer = new ResizeObserver(fit)
     observer.observe(map.getContainer())
@@ -131,7 +155,8 @@ function Corridors({ roads, ranked, selected, hovered, onHover, onSelect }: Prop
 }
 
 export default function PriorityMap(props: Props) {
-  const renderer = useMemo(() => L.canvas({ tolerance: 4 }), [])
+  // SVG paths pick up theme colors and hover transitions directly from CSS.
+  const renderer = useMemo(() => L.svg({ padding: 0.2 }), [])
   return <div className="priority-map">
     <MapContainer center={[5.55, 95.32]} zoom={13} minZoom={10} maxZoom={19}
       attributionControl={false} zoomSnap={0.1} scrollWheelZoom renderer={renderer}>

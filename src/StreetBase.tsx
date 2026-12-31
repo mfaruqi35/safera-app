@@ -10,26 +10,46 @@ function priority(road: Road) {
   return type === 'residential' || type === 'unclassified' ? 1 : 0
 }
 
-function line(road: Road) {
-  return road.geometry.coordinates.map(([lon, lat]): L.LatLngTuple => [lat, lon])
-}
-
-// Batch non-interactive streets by class so Leaflet only redraws a few paths.
+// Project the basemap once. Leaflet positions the SVG, so zooming a corridor
+// never has to recalculate coordinates for the entire road network.
 function Network({ roads, muted }: { roads: Road[]; muted: boolean }) {
   const map = useMap()
   useEffect(() => {
-    const network = L.layerGroup().addTo(map)
-    const groups: L.LatLngTuple[][][] = [[], [], [], []]
-    for (const road of roads) groups[priority(road)].push(line(road))
-    const lines = groups.map((paths, i) => L.polyline(paths, {
-      pane: 'tilePane', interactive: false,
-      color: muted ? '#e0e7eb' : ['#dce4e8', '#cbd7de', '#aabec9', '#96afbd'][i],
-      opacity: 1, smoothFactor: 0.65,
-    }).addTo(network))
-    if (muted) lines.forEach(path => path.bringToBack())
+    if (!roads.length) return
+    const bounds = L.latLngBounds([])
+    for (const road of roads) {
+      for (const [lon, lat] of road.geometry.coordinates) bounds.extend([lat, lon])
+    }
+    const extent = bounds.pad(.01)
+    const origin = map.project(extent.getNorthWest(), 19)
+    const size = map.project(extent.getSouthEast(), 19).subtract(origin)
+    const groups: string[][] = [[], [], [], []]
+    for (const road of roads) {
+      const points = road.geometry.coordinates.map(([lon, lat]) => {
+        const pixel = map.project([lat, lon], 19)
+        return Math.round(pixel.x - origin.x) + ',' + Math.round(pixel.y - origin.y)
+      })
+      groups[priority(road)].push('M' + points.join(' '))
+    }
+    const ns = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(ns, 'svg')
+    svg.setAttribute('viewBox', '0 0 ' + Math.max(size.x, 1) + ' ' + Math.max(size.y, 1))
+    svg.setAttribute('preserveAspectRatio', 'none')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    const paths = groups.map((lines, i) => {
+      const path = document.createElementNS(ns, 'path')
+      path.setAttribute('d', lines.join(''))
+      path.setAttribute('vector-effect', 'non-scaling-stroke')
+      path.classList.add(muted ? 'street-muted' : 'street-level-' + i)
+      svg.appendChild(path)
+      return path
+    })
+    const network = L.svgOverlay(svg, extent, { pane: 'tilePane', zIndex: muted ? 0 : 1 }).addTo(map)
     function sizeLines() {
       const scale = Math.min(2.8, Math.max(0.65, Math.pow(1.3, map.getZoom() - 13)))
-      lines.forEach((path, i) => path.setStyle({ weight: [0.65, 0.85, 1.5, 2.15][i] * scale }))
+      paths.forEach((path, i) => path.setAttribute('stroke-width', String([0.65, 0.85, 1.5, 2.15][i] * scale)))
     }
     sizeLines()
     map.on('zoomend', sizeLines)
