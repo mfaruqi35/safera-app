@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SAFERA · Dokumentasi API</title>
+  <link rel="icon" href="/api/docs/safera-neon.svg"/>
+  <link rel="stylesheet" href="/api/docs/swagger-ui.css"/>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;background:#f6faf9;color:#163537;font-family:system-ui,sans-serif}
+    header {background:#064b47;color:white}
+    header div,.swagger-ui .wrapper {max-width:1100px;margin:auto;padding:0 24px}
+    header div {display:flex;align-items:center;gap:18px;min-height:70px}
+    header b {display:flex;align-items:center;gap:11px;font-size:21px}
+    header a {color:#cdf9ed;font-size:14px;margin-left:auto;text-decoration:none}
+    header a:hover {text-decoration:underline}
+    .swagger-ui .info {margin:30px 0}
+    .swagger-ui .info .title {font-size:32px;color:#123936}
+    .swagger-ui .info p {max-width:85ch;line-height:1.65}
+    .swagger-ui .opblock-tag {font-size:19px;color:#123936}
+    .swagger-ui .opblock {box-shadow:none;border-radius:10px}
+    .swagger-ui .opblock.opblock-post {border-color:#65b6a7;background:#e9f7f3}
+    .swagger-ui .opblock.opblock-post .opblock-summary-method {background:#00766c}
+    .swagger-ui .opblock.opblock-get .opblock-summary-method {background:#245e97}
+    .swagger-ui .opblock .opblock-summary {padding:10px}
+    .swagger-ui .opblock .opblock-summary-path {font-size:14px}
+    .swagger-ui .btn.execute {background:#00766c;border-color:#00766c}
+    .swagger-ui .opblock-body,.swagger-ui .responses-wrapper,.swagger-ui .model-container {overflow:auto}
+    @media(max-width:620px){
+      header div,.swagger-ui .wrapper {padding:0 12px}
+      .swagger-ui .info .title {font-size:24px}
+      .swagger-ui .opblock .opblock-summary {padding:6px}
+      .swagger-ui .opblock .opblock-summary-path {font-size:12px;max-width:100%;overflow-wrap:anywhere}
+      .swagger-ui .opblock .opblock-summary-method {min-width:50px;font-size:12px}
+      .swagger-ui .opblock-summary-control {flex-wrap:wrap;gap:5px;min-width:0}
+      .swagger-ui .opblock .opblock-summary-description {flex:1 0 100%;padding:5px 0}
+      .swagger-ui .opblock .opblock-section-header,.swagger-ui .opblock-body {padding:5px}
+      .swagger-ui .responses-inner {padding:8px}
+      .swagger-ui .response-col_links,.swagger-ui .response-col_links + td {display:none}
+      .swagger-ui .responses-table {table-layout:fixed}
+      .swagger-ui .response-col_status {width:50px}
+      .swagger-ui .model-box,.swagger-ui pre {max-width:100%;overflow:auto}
+    }
+  </style>
+</head>
+<body>
+<header><div><b><img src="/api/docs/safera-neon.svg" width="34" height="34" alt=""/>SAFERA</b><a href="/uji-rute">Uji rute di peta ↗</a></div></header>
+<div id="swagger-ui"></div>
+<script src="/api/docs/swagger-ui-bundle.js"></script>
+<script>
+  SwaggerUIBundle({url:'/api/openapi.json',dom_id:'#swagger-ui',deepLinking:true,
+    validatorUrl:null,defaultModelsExpandDepth:-1,displayRequestDuration:true,
+    syntaxHighlight:false,showExtensions:false,docExpansion:'list'})
+</script>
+</body></html>

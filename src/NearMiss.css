@@ -1,4 +1,4 @@
-.incidents { --ink-muted: #506474 }
+.incidents { --ink-muted: var(--dim) }
 .incident-selector {
   display: grid;
   gap: 6px;
@@ -13,9 +13,9 @@
   min-height: 44px;
   padding: 8px 10px;
   text-overflow: ellipsis;
-  color: #182838;
-  border: 1px solid #98acb6;
-  border-radius: 8px;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--dim) 43%, var(--card));
+  border-radius: 13px;
   font-size: 14px;
   font-weight: 700;
 }
@@ -23,11 +23,11 @@
 .incident-map { --radius-color: var(--teal) }
 .incident-map .incident-street {
   background: transparent;
-  color: #243e52;
+  color: var(--ink);
   border: 0;
-  font: 750 12px/1.4 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  font: 750 12px/1.4 Inter, system-ui, sans-serif;
   box-shadow: none;
-  text-shadow: 0 0 2px white, 0 0 5px white, 0 0 6px white;
+  text-shadow: 0 0 2px var(--base), 0 0 5px var(--base), 0 0 6px var(--base);
 }
 .incident-map .incident-street::before { display: none }
 .incident-map:has(.inspection-pin) { --radius-color: #a94610 }
@@ -36,8 +36,8 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  background: white;
-  color: #233d49;
+  background: var(--card);
+  color: var(--ink);
 }
 .incident-center {
   position: absolute;
@@ -45,9 +45,9 @@
   right: 16px;
   top: 16px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 14px;
 }
-.incident-center:hover, .incident-map .leaflet-control-zoom a:hover { background: #e7f5f1 }
+.incident-center:hover, .incident-map .leaflet-control-zoom a:hover { background: var(--soft) }
 .incident-map .legend .incident-dot::before {
   width: 10px;
   height: 10px;
@@ -64,7 +64,7 @@
   place-items: center;
   background: #a94610;
   color: white;
-  border-radius: 9px;
+  border-radius: 14px;
   font-weight: 750;
   font-size: 13px;
 }
@@ -87,7 +87,7 @@
   align-items: center;
   gap: 7px;
   margin-top: 12px;
-  color: #92400e;
+  color: var(--orange);
   font-size: 14px;
 }
 .incident-info .incident-action { color: var(--teal); font-weight: 700; margin-top: 4px }
@@ -103,7 +103,7 @@
 .incident-log p, .incident-info .incident-note { font-size: 12px; margin-top: 3px }
 .incident-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; border-top: 1px solid var(--line) }
 .incident-info .link { min-height: 44px }
-.incident-info > [role=alert] { color: #a22222 }
+.incident-info > [role=alert] { color: var(--danger) }
 .mitra-screen .mitra-warning[role=alert] { color: #754405 }
 .incident-info > dialog { max-width: 430px }
 .incident-info > dialog p { margin: 14px 0 }
@@ -111,7 +111,7 @@
 .incident-info > dialog .primary { margin: 0; width: auto }
 .incidents :is(button,a,.inspection-pin):active { filter: brightness(.9) }
 .overview-controls .topic-picker button { min-height: 44px }
-.overview-controls .topic-picker button:active { background: #d6e9e6 }
+.overview-controls .topic-picker button:active { background: var(--soft) }
 @media (max-width: 680px) {
   .incident-selector { padding: 12px }
   .incident-selector select { font-size: 16px }
@@ -120,3 +120,11 @@
   .overview-controls .topic-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .overview-controls .topic-picker button { flex-direction: row; gap: 6px }
 }
+.incident-status strong { display:block; color:var(--accent); letter-spacing:-.04em }
+.incident-status:has(b) strong { color:var(--orange) }
+.report-meter { display:flex; gap:5px; margin:12px 0 }
+.report-meter span { flex:1; height:5px; border-radius:8px; background:var(--stroke) }
+.report-meter [data-filled=true] { background:var(--accent) }
+.incident-status:has(b) .report-meter [data-filled=true] { background:var(--orange) }
+.incident-log li + li { border-top:1px solid var(--line) }
+[data-theme=neon] .incident-map:has(.inspection-pin) { --radius-color:var(--orange) }

@@ -19,7 +19,7 @@ async function isRunning(url, matches) {
 
 const [hasWebsite, hasApi] = await Promise.all([
   isRunning(website, async response => (await response.text()).includes('<title>SAFERA')),
-  isRunning(api, async response => (await response.json()).info?.title === 'SAFERA'),
+  isRunning(api, async response => (await response.json()).info?.title === 'SAFERA API'),
 ])
 
 const commands = []

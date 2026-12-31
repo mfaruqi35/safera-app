@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, ClipboardCheck, MapPin, Search, TriangleAlert, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ClipboardCheck, MapPin, Search, TriangleAlert, X } from 'lucide-react'
 import { format, type Road, type Summary } from './data'
 import { useRegion, type Region } from './useRegion'
 import { RegionFilter } from './RegionFilter'
@@ -20,7 +20,7 @@ function searchName(value: string) {
 }
 
 function percent(value: number | null, digits = 1) {
-  if (value === null) return '—'
+  if (value === null) return 'N/A'
   if (value > 0 && value < 0.05) return '<0,1%'
   if (value > 99.95 && value < 100) return '>99,9%'
   return format(value, digits) + '%'
@@ -54,12 +54,9 @@ function ReportNotice({ region, items }: { region: Region; items: FollowUp[] }) 
     : flagged ? pending.length + ' lokasi perlu ditinjau' : 'Laporan nyaris celaka'
   const url = '/?topik=near-miss&lokasi=' + site.id + (region.code ? '&wilayah=' + region.code : '')
   return <section className={'report-notice' + (managed ? ' managed' : '')}>
-    <span><Icon size={23} /></span>
-    <div>
-      <h2>{title}</h2>
-      <p>{short(site.name)} &nbsp;·&nbsp; {matches.length} laporan nyaris celaka dalam radius {r6.radius} m selama {r6.days} hari terakhir.</p>
-    </div>
-    <a href={url}>{managed ? 'Lihat tindakan' : 'Tinjau lokasi'} <ArrowRight size={17} /></a>
+    <h2><Icon size={18} />{title}</h2>
+    <p>{matches.length} laporan dalam radius {r6.radius} m selama {r6.days} hari terakhir.</p>
+    <a href={url}>{managed ? 'Lihat tindakan di' : 'Tinjau'} {short(site.name)} <ArrowRight size={17} /></a>
   </section>
 }
 
@@ -101,7 +98,9 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
     setPage(Math.floor(results.indexOf(road) / pageSize))
     setSelected(road)
     setHovered(undefined)
-    if (window.innerWidth < 851) document.querySelector('.priority-panel')?.scrollIntoView({ block: 'start' })
+    if (window.innerWidth <= 850) document.querySelector('.priority-panel')?.scrollIntoView({
+      block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
   }, [results])
   function changePage(index: number) {
     setPage(index)
@@ -115,23 +114,25 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
   const items = region.code ? store.items.filter(item => stats.byName.has(item.corridor)) : store.items
   const scope = region.name ?? 'Banda Aceh dan sekitarnya'
   const indicators = [
-    ['Ruas rawan (hotspot)', format(stats.hot) + ' ruas', 'dari ' + format(region.roads.length) + ' ruas yang diteliti'],
-    ['Panjang zona rawan', format(stats.km, 1) + ' km', percent(stats.lengthPct, region.code ? 1 : 0) + ' dari panjang jaringan jalan'],
-    ['Paparan risiko di zona rawan', percent(stats.riskPct), 'dari total paparan risiko pengemudi'],
-    ['Jarak tempuh di zona rawan', percent(stats.travelPct), 'dari total jarak tempuh pengemudi'],
+    ['Ruas rawan', format(stats.hot), 'Dari ' + format(region.roads.length) + ' ruas yang diteliti'],
+    ['Panjang zona rawan', format(stats.km, 1) + ' km', percent(stats.lengthPct, region.code ? 1 : 0) + ' dari jaringan jalan'],
+    ['Paparan di zona rawan', percent(stats.riskPct), 'Dari total paparan risiko'],
+    ['Jarak di zona rawan', percent(stats.travelPct), 'Dari total jarak tempuh'],
   ]
-  return <>
+  return <div className="road-overview">
     <div className="summary-heading">
       <div>
-        <div className="summary-title"><h1>Keselamatan jalan</h1><a className="model" href="/metodologi">Data simulasi</a></div>
+        <div className="summary-title">
+          <h1>Keselamatan jalan</h1>
+          <a className="study-link" href="/metodologi">Data simulasi <ArrowUpRight size={14} /></a>
+        </div>
         <p>{scope} &nbsp;·&nbsp; {region.code ? (region.partial ? 'Cakupan sebagian Aceh Besar' : 'Menurut titik tengah ruas') : '18.000 perjalanan simulasi'}</p>
       </div>
       <RegionFilter region={region} onChange={() => search('')} />
     </div>
-    <ReportNotice region={region} items={items} />
-    <section className="panel indicators" aria-label="Indikator keselamatan" aria-live="polite">
-      {indicators.map(([label, value, note]) => <div key={label}>
-        <h2>{label}</h2><strong>{value}</strong><p>{note}</p>
+    <section className="indicators" aria-label="Indikator keselamatan" aria-live="polite">
+      {indicators.map(([label, value, note]) => <div className="panel" key={label}>
+        <h2>{label}</h2><strong key={region.code}>{value}</strong><p>{note}</p>
       </div>)}
     </section>
     <div className="priority-grid">
@@ -141,7 +142,10 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
             <div><h2>{short(selected.name)}</h2>
               <p>{format(selected.hotLength / 1000, 2)} km zona rawan dari {format(selected.length / 1000, 2)} km panjang koridor</p>
             </div>
-            <button className="link" onClick={() => changePage(page)}><ArrowLeft size={16} />Semua koridor</button>
+            <div className="row">
+              <button className="link" onClick={() => changePage(page)}><ArrowLeft size={16} />Semua koridor</button>
+              <a className="link" href="#tindak-lanjut">Tindak lanjut</a>
+            </div>
           </> : <><h2>Peta koridor prioritas</h2><span>{scope}</span></>}
         </div>
         <PriorityMap roads={region.roads} context={roads} ranked={mapped} selected={selected}
@@ -163,7 +167,7 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
               <option value={0}>Semua</option>
             </select>
           </div>
-          <p>Porsi dari total paparan risiko di wilayah ini</p>
+          <p>Porsi paparan risiko di wilayah ini</p>
           <div className="search">
             <Search size={16} />
             <input type="search" value={query} aria-label="Cari semua nama jalan"
@@ -175,8 +179,8 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
             {query && <button aria-label="Hapus pencarian" onClick={() => search('')}><X size={16} /></button>}
           </div>
         </div>
-        {!results.length && <p role="status">{term ? 'Nama jalan tidak ditemukan di wilayah ini.'
-          : 'Belum ada koridor bernama dengan paparan tercatat di wilayah ini.'}</p>}
+        {!results.length && <p role="status">{term ? 'Jalan tidak ditemukan. Coba nama lain atau ubah wilayah.'
+          : 'Belum ada paparan yang tercatat di koridor bernama. Pilih wilayah lain untuk membandingkan.'}</p>}
         {rows.map(road => <button key={road.name} className="priority-row" aria-pressed={selected === road}
           data-highlight={hovered === road} onMouseEnter={() => setHovered(road)} onMouseLeave={() => setHovered(undefined)}
           onFocus={() => setHovered(road)} onBlur={() => setHovered(undefined)}
@@ -196,8 +200,9 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
         </div> : results.length > 0 && (term || results.length < limit) &&
           <p role="status">{results.length} koridor ditemukan</p>}
       </section>
+      <ReportNotice region={region} items={items} />
     </div>
-    {selected && <section className="panel corridor-info summary-detail">
+    {selected && <section id="tindak-lanjut" tabIndex={-1} className="panel corridor-info summary-detail">
       <div className="row"><h2>{selected.name}</h2>
         <a className="link" href={'/peta?jalan=' + encodeURIComponent(selected.name) + '&wilayah=' + region.code}>Lihat di peta <ArrowRight size={16} /></a>
       </div>
@@ -205,8 +210,8 @@ export default function Overview({ roads, data }: { roads: Road[]; data: Summary
     </section>}
     {store.error ? <p role="alert">{store.error}</p> : <Progress items={items} />}
     <footer className="summary-foot">
-      <span>Sumber data &nbsp;·&nbsp; Simulasi SAFERA &nbsp;/&nbsp; Jaringan jalan © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+      <span>Simulasi SAFERA &nbsp;/&nbsp; Jaringan jalan © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
       <span>Laporan dan tindak lanjut merupakan contoh.</span>
     </footer>
-  </>
+  </div>
 }
