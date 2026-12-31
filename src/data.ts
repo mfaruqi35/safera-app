@@ -56,8 +56,24 @@ export function format(value: number, digits = 0) {
   })
 }
 
+// The API may be asleep when the static login page opens.
+let warming: Promise<void> | undefined
+export function warmApi() {
+  warming ??= fetch('/api/v1/dashboard/summary', { signal: AbortSignal.timeout(60000) })
+    .then(() => undefined)
+    .catch(() => undefined)
+}
+
 export async function request<T>(path: string, method = 'GET'): Promise<T> {
-  const response = await fetch('/api/' + path, { method, signal: AbortSignal.timeout(20000) })
+  const signal = AbortSignal.timeout(90000)
+  const send = () => fetch('/api/' + path, { method, signal })
+  let response = await send()
+  // The demo POST only calculates a route. Never replay a write.
+  const safeToRepeat = method === 'GET' || (method === 'POST' && path === 'demo/routes')
+  if (safeToRepeat && [502, 503, 504].includes(response.status)) {
+    await new Promise(resolve => setTimeout(resolve, 2000))
+    response = await send()
+  }
   if (!response.ok) throw new Error('Gagal memuat data')
   return response.json()
 }

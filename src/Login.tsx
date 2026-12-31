@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { warmApi } from './data'
 import { ArrowRight, BookOpen, ChartColumn, Landmark, Route, Smartphone } from 'lucide-react'
 import { accounts, signIn, type Role } from './accounts'
 import SaferaBrand from './SaferaBrand'
@@ -8,6 +9,7 @@ import './Login.css'
 
 export default function Login({ destination }: { destination: (role: Role) => string }) {
   const [failed, setFailed] = useState(false)
+  useEffect(warmApi, [])
 
   function enter(role: Role) {
     try {

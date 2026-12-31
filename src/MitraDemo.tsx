@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { accounts, activeRole } from './accounts'
 import { request, type Comparison } from './data'
+import ServerWait from './ServerWait'
 import { categories, saveReport, sites, type RouteId } from './nearMiss'
 import { routeLabels } from './AntarRoute'
 import layout from './antar.json'
@@ -589,7 +590,7 @@ export default function MitraDemo() {
           Uji SAFERA API <ArrowUpRight size={14} />
         </a>
         <a
-          href="https://www.figma.com/design/5W3nHHOFfjAY3onq2haacz/Untitled?node-id=78-12"
+          href="https://www.figma.com/proto/5W3nHHOFfjAY3onq2haacz/Untitled?node-id=78-13&scaling=scale-down&starting-point-node-id=78%3A13"
           target="_blank"
           rel="noreferrer"
         >
@@ -606,7 +607,7 @@ export default function MitraDemo() {
   if (!data)
     return (
       <main className="antar" role="status">
-        {legacyDashboard ? 'Membuka dasbor SAFERA…' : error || 'Memuat rute SAFERA…'}
+        {legacyDashboard ? 'Membuka dasbor SAFERA…' : error || <ServerWait label="Memuat rute SAFERA…" />}
         {error && dashboardButton}
         {error && (
           <button

@@ -12,6 +12,7 @@ import './App.css'
 import './Shell.css'
 import './Overview.css'
 import Login from './Login'
+import ServerWait from './ServerWait'
 
 const MitraDemo = lazy(() => import('./MitraDemo'))
 const Explorer = lazy(() => import('./Explorer'))
@@ -107,9 +108,9 @@ function Navigation({ onClose }: { onClose: () => void }) {
   </aside>
 }
 
-function Loading({ label }: { label: string }) {
+function Loading({ label }: { label?: string }) {
   return <div className="loading-view" role="status">
-    <span>{label}</span>
+    {label ? <span>{label}</span> : <ServerWait label="Memuat data simulasi…" />}
     <div aria-hidden="true"><i /><i /><i /></div>
   </div>
 }
@@ -197,9 +198,9 @@ function Dashboard({ section }: { section: Section }) {
         <h1>{analysis ? sectionName : section.title}</h1>
         {!analysis && section.subtitle && <p>{section.subtitle}</p>}
       </div>}
-      {failed ? <section className="panel message" role="alert">Data SAFERA gagal dimuat. Pastikan API sudah berjalan.
+      {failed ? <section className="panel message" role="alert">Data SAFERA belum bisa dimuat. Periksa koneksi lalu coba lagi.
         <button className="primary" onClick={() => location.reload()}>Coba lagi</button></section>
-        : !data ? <Loading label="Memuat data simulasi…" />
+        : !data ? <Loading />
         : <Suspense fallback={<Loading label="Memuat tampilan…" />}>
             {data[1] ? <Page section={section} data={data[1]} roads={data[0]} /> : <RouteTest roads={data[0]} />}
           </Suspense>}

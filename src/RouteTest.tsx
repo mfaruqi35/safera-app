@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ServerWait from './ServerWait'
 import {
   ArrowLeft,
   BookOpen,
@@ -182,6 +183,7 @@ export default function RouteTest({ roads }: { roads: Road[] }) {
           ) : (
             <Scenario />
           )}
+          {loading && <ServerWait label="" />}
           {state === 'error' && (
             <p role="alert">
               Perhitungan gagal. Periksa koneksi ke API dan coba lagi.

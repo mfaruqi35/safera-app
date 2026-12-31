@@ -35,9 +35,22 @@ def api_schema():
 @app.get("/api/docs", include_in_schema=False)
 @app.get("/docs", include_in_schema=False)
 def documentation():
-    if not (SWAGGER / "swagger-ui-bundle.js").exists():
-        return HTMLResponse("Jalankan pnpm install untuk memasang Swagger UI.", status_code=503)
-    return FileResponse(ROOT / "docs.html")
+    page = ROOT / "docs.html"
+    if all((SWAGGER / name).is_file() for name in ("swagger-ui-bundle.js", "swagger-ui.css")):
+        return FileResponse(page)
+
+    # The Python service can deploy separately from the Vite build on Render.
+    html = page.read_text(encoding="utf-8")
+    for name, digest in {
+        "swagger-ui.css": "z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc",
+        "swagger-ui-bundle.js": "fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+",
+    }.items():
+        html = html.replace(
+            f'"/api/docs/{name}"',
+            f'"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/{name}" '
+            f'integrity="sha384-{digest}" crossorigin="anonymous"',
+        )
+    return HTMLResponse(html)
 
 
 @app.get("/api/docs/safera-neon.svg", include_in_schema=False)
