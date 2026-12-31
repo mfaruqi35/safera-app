@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, ChartColumn, Landmark, Route, ShieldCheck, Smartphone } from 'lucide-react'
+import { ArrowRight, BookOpen, ChartColumn, Landmark, Route, Smartphone } from 'lucide-react'
 import { accounts, signIn, type Role } from './accounts'
-import streets from './assets/banda-aceh.svg'
+import SaferaBrand from './SaferaBrand'
+import { ThemeToggle } from './ThemeToggle'
+import LoginMap from './LoginMap'
 import './Login.css'
 
 export default function Login({ destination }: { destination: (role: Role) => string }) {
@@ -15,36 +17,62 @@ export default function Login({ destination }: { destination: (role: Role) => st
     }
   }
 
-  return <main className="login">
-    <div className="login-cover">
-      <img src={streets} width="900" height="820" fetchPriority="high" alt="" />
-      <div className="login-brand"><ShieldCheck size={36} />SAFERA</div>
+  return (
+    <main className="login">
+      <SaferaBrand />
+      <div className="login-theme">
+        <ThemeToggle />
+      </div>
       <div className="login-intro">
-        <p>Keselamatan jalan<br />di Banda Aceh</p>
-        <span>Pantau ruas rawan dan bandingkan risiko perjalanan pengemudi ojek online.</span>
+        <h1>
+          Keselamatan jalan <span>di Banda Aceh</span>
+        </h1>
+        <p>Pantau ruas rawan dan bandingkan risiko perjalanan pengemudi ojek online.</p>
+        <div className="login-illustration">
+          <LoginMap />
+        </div>
       </div>
-      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-        © OpenStreetMap contributors
-      </a>
-    </div>
-    <section aria-labelledby="login-title">
-      <h1 id="login-title">Pilih akun demo</h1>
-      <p>Jelajahi dasbor tiap instansi tanpa kata sandi.</p>
-      {(['Dishub', 'BPJS'] as const).map(role => {
-        const account = accounts[role]
-        const Icon = role === 'Dishub' ? Landmark : ChartColumn
-        return <button type="button" key={role} onClick={() => enter(role)}>
-          <Icon size={28} aria-hidden="true" />
-          <span><strong>{account.name}</strong>{account.description}</span>
-          <ArrowRight size={22} aria-hidden="true" />
-        </button>
-      })}
-      {failed && <p role="alert">Browser memblokir penyimpanan sesi. Izinkan penyimpanan situs lalu coba lagi.</p>}
+      <section className="login-panel" aria-labelledby="login-title">
+        <h2 id="login-title">Pilih akun demo</h2>
+        <p>Jelajahi dasbor tiap instansi tanpa kata sandi.</p>
+        {(['Dishub', 'BPJS'] as const).map((role) => {
+          const account = accounts[role]
+          const Icon = role === 'Dishub' ? Landmark : ChartColumn
+          return (
+            <button type="button" key={role} onClick={() => enter(role)}>
+              <Icon size={27} aria-hidden="true" />
+              <span>
+                <strong>{account.name}</strong>
+                {account.description}
+              </span>
+              <ArrowRight size={21} aria-hidden="true" />
+            </button>
+          )
+        })}
+        {failed && (
+          <p role="alert">Browser memblokir penyimpanan sesi. Izinkan penyimpanan situs lalu coba lagi.</p>
+        )}
+      </section>
       <div className="login-tools">
-        <a href="/prototipe-mitra"><Smartphone size={19} />Demo ANTAR</a>
-        <a href="/uji-rute"><Route size={19} />Uji SAFERA API</a>
-        <a href="http://127.0.0.1:8017/docs"><BookOpen size={19} />Dokumentasi API</a>
+        <a href="/prototipe-mitra">
+          <Smartphone size={18} aria-hidden="true" />
+          Demo ANTAR
+        </a>
+        <a href="/uji-rute">
+          <Route size={18} aria-hidden="true" />
+          Uji SAFERA API
+        </a>
+        <a href="http://127.0.0.1:8017/docs">
+          <BookOpen size={18} aria-hidden="true" />
+          Dokumentasi API
+        </a>
       </div>
-    </section>
-  </main>
+      <div className="login-caption">
+        Ilustrasi rute
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+          Data studi © OpenStreetMap contributors
+        </a>
+      </div>
+    </main>
+  )
 }

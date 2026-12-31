@@ -1,12 +1,15 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeftRight, ArrowUpRight, BookOpen, ChartColumn, ChevronRight, ClipboardCheck, FlaskConical,
-  Landmark, LayoutDashboard, ListOrdered, Map, MapPin, Menu, Route, ShieldCheck, Smartphone, X,
+  ArrowLeftRight, ArrowUpRight, BookOpen, CodeXml, Layers3, ChartColumn, ChevronRight, ClipboardCheck, FlaskConical,
+  Landmark, LayoutDashboard, ListOrdered, Map, MapPin, Menu, Route, Smartphone, X,
   type LucideIcon,
 } from 'lucide-react'
 import { request, type Road, type Summary } from './data'
 import { accounts, activeRole, switchAccount, type Role } from './accounts'
+import SaferaBrand from './SaferaBrand'
+import { ThemeToggle } from './ThemeToggle'
 import './App.css'
+import './Shell.css'
 import './Overview.css'
 import Login from './Login'
 
@@ -51,7 +54,8 @@ const path = location.pathname.replace(/\/$/, '') || '/'
 const isMitraDemo = path === '/prototipe-mitra'
 const current = sections.find(item => item.path === path)
 const topic = new URLSearchParams(location.search).get('topik')
-const summary = path === '/' && !topic
+const analysis = path === '/' && Boolean(topic)
+const summary = path === '/' && !analysis
 
 function canView(section: Section, account: Role | null) {
   return section.access === 'public' || (account && (section.access === 'shared' || section.access === account))
@@ -67,36 +71,42 @@ window.addEventListener('pageshow', event => {
 })
 
 function Navigation({ onClose }: { onClose: () => void }) {
-  function items(tools: boolean, extra = false) {
+  function links(tools: boolean) {
     return sections.filter(item => canView(item, role) && (item.access === 'public') === tools)
-      .filter(item => !summary || extra === ['/simulasi', '/metodologi'].includes(item.path))
-      .map(({ path, icon, label }) => {
-        const Icon = summary && path === '/pemantauan' ? ChartColumn : icon
-        return <a key={path} href={path} aria-current={current?.path === path && !topic ? 'page' : undefined}>
-          <Icon size={20} />{summary && path === '/koridor' ? 'Koridor prioritas' : label}
-          {summary && path === '/uji-rute' && <ArrowUpRight size={16} />}
-        </a>
-      })
+      .map(({ path, icon: Icon, label }) =>
+        <a key={path} href={path} aria-current={current?.path === path && !analysis ? 'page' : undefined}>
+          <Icon size={19} />{label}
+        </a>)
   }
-  const partner = <a href="/prototipe-mitra"><Smartphone size={19} />Demo ANTAR</a>
-  const docs = <a href="http://127.0.0.1:8017/docs"><BookOpen size={19} />Dokumentasi API</a>
-  return <aside>
-    <div className="brand"><ShieldCheck size={summary ? 39 : 33} strokeWidth={2.4} />SAFERA
+  return <aside id="site-menu">
+    <div className="brand">
+      <a href={role ? accounts[role].home : '/'}><SaferaBrand /></a>
       <button className="mobile" aria-label="Tutup menu" onClick={onClose}><X /></button>
     </div>
     <nav aria-label="Menu utama">
-      {role && <><h2>Dasbor K3</h2>{items(false)}</>}
-      {!summary && <h2>Alat & referensi</h2>}{items(true)}
-      {summary ? <details className="extra-menu">
-        <summary>Lainnya</summary>
-        <a href="/?topik=hot"><Map size={19} />Analisis wilayah</a>
-        {items(false, true)}{items(true, true)}{partner}{docs}
-      </details> : <>{partner}{docs}</>}
+      {role && <>
+        <h2>Dasbor K3</h2>
+        {links(false)}
+        {role === 'Dishub' && <a href="/?topik=hot" aria-current={analysis ? 'page' : undefined}>
+          <Layers3 size={19} />Analisis wilayah
+        </a>}
+      </>}
+      <h2>Alat & referensi</h2>
+      {links(true)}
+      <a href="/prototipe-mitra"><Smartphone size={19} />Demo ANTAR<ArrowUpRight size={15} /></a>
+      <a href="http://127.0.0.1:8017/docs"><CodeXml size={19} />Dokumentasi API<ArrowUpRight size={15} /></a>
     </nav>
-    {summary && <div className="study-area">
-      <strong><MapPin size={16} />Wilayah studi</strong>Banda Aceh dan sekitarnya
-    </div>}
+    <div className="study-area">
+      <MapPin size={19} /><div><strong>Banda Aceh</strong>dan sekitarnya</div>
+    </div>
   </aside>
+}
+
+function Loading({ label }: { label: string }) {
+  return <div className="loading-view" role="status">
+    <span>{label}</span>
+    <div aria-hidden="true"><i /><i /><i /></div>
+  </div>
 }
 
 function Page({ roads, data, section }: { roads: Road[]; data: Summary; section: Section }) {
@@ -108,7 +118,7 @@ function Page({ roads, data, section }: { roads: Road[]; data: Summary; section:
     case '/simulasi': return <Scenarios data={data} />
     case '/metodologi': return <Sources />
     default: return summary
-      ? <Suspense fallback={<p className="message" role="status">Memuat ringkasan…</p>}>
+      ? <Suspense fallback={<Loading label="Memuat ringkasan…" />}>
           <Overview data={data} roads={roads} />
         </Suspense>
       : <AreaAnalysis data={data} roads={roads} />
@@ -122,6 +132,7 @@ function Dashboard({ section }: { section: Section }) {
   const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const sectionName = analysis ? 'Analisis wilayah' : section.label
   const Institution = role === 'BPJS' ? ChartColumn : Landmark
 
   useEffect(() => {
@@ -135,6 +146,8 @@ function Dashboard({ section }: { section: Section }) {
   useEffect(() => {
     if (!open) return
     const trigger = menuButton.current
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     document.querySelector<HTMLButtonElement>('.brand button')?.focus()
     function escape(event: KeyboardEvent) {
       if (event.key === 'Escape') setOpen(false)
@@ -147,40 +160,42 @@ function Dashboard({ section }: { section: Section }) {
     return () => {
       window.removeEventListener('keydown', escape)
       window.removeEventListener('resize', resize)
-      trigger?.focus()
+      document.body.style.overflow = overflow
+      trigger?.focus({ preventScroll: true })
     }
   }, [open])
 
-  return <div className={`shell${open ? ' open' : ''}${summary ? ' summary-shell' : ''}`}>
-    {open && <button className="scrim" aria-label="Tutup navigasi" onClick={() => setOpen(false)} />}
+  return <div className={`shell${open ? ' open' : ''}`}>
+    {open && <button tabIndex={-1} className="scrim" aria-label="Tutup navigasi" onClick={() => setOpen(false)} />}
     <Navigation onClose={() => setOpen(false)} />
     <header inert={open}>
-      <button ref={menuButton} className="mobile" aria-label="Buka menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
-      <strong className="mobile">SAFERA</strong>
-      {summary ? <div className="summary-crumb">Dasbor K3 <ChevronRight size={16} /><b>Ringkasan</b></div> : <>
-        <div className="city"><MapPin size={17} />Banda Aceh dan sekitarnya</div>
-        <a className="model" href="/metodologi">Data simulasi</a>
-      </>}
+      <button ref={menuButton} className="mobile" aria-label="Buka menu" aria-controls="site-menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
+      <strong className="mobile"><SaferaBrand /></strong>
+      <div className="crumb">
+        {section.access === 'public' ? 'Alat & referensi' : 'Dasbor K3'} <ChevronRight size={15} />
+        <b>{sectionName}</b>
+      </div>
+      <ThemeToggle />
       {role ? <>
         <div className="role">
           <Institution size={21} />
           <div>{accounts[role].name}<small>{accounts[role].access}</small></div>
         </div>
         <button className="account-action" onClick={switchAccount} aria-label="Ganti akun demo">
-          <ArrowLeftRight size={17} /> <span>Ganti akun<span className="demo-label"> demo</span></span>
+          <ArrowLeftRight size={17} /> <span>Ganti akun</span>
         </button>
       </> : <a className="account-action" href="/login">Pilih akun demo</a>}
     </header>
     <main inert={open}>
       {!summary && <div className="heading">
-        <small className="mobile">Banda Aceh dan sekitarnya · Data simulasi</small>
-        <h1>{topic === 'near-miss' && path === '/' ? 'Tinjauan lokasi' : section.title}</h1>
-        {section.subtitle && <p>{section.subtitle}</p>}
+        <a className="study-link" href="/metodologi">Banda Aceh · Data simulasi <ArrowUpRight size={14} /></a>
+        <h1>{analysis ? sectionName : section.title}</h1>
+        {!analysis && section.subtitle && <p>{section.subtitle}</p>}
       </div>}
       {failed ? <section className="panel message" role="alert">Data SAFERA gagal dimuat. Pastikan API sudah berjalan.
         <button className="primary" onClick={() => location.reload()}>Coba lagi</button></section>
-        : !data ? <p className="message" role="status">Memuat data simulasi…</p>
-        : <Suspense fallback={<p className="message" role="status">Memuat tampilan…</p>}>
+        : !data ? <Loading label="Memuat data simulasi…" />
+        : <Suspense fallback={<Loading label="Memuat tampilan…" />}>
             {data[1] ? <Page section={section} data={data[1]} roads={data[0]} /> : <RouteTest roads={data[0]} />}
           </Suspense>}
     </main>
@@ -191,7 +206,7 @@ export default function App() {
   const allowed = current && canView(current, role)
   useEffect(() => {
     if (role && !allowed && path !== '/login' && !isMitraDemo) location.replace(accounts[role].home)
-    document.title = 'SAFERA · ' + (isMitraDemo ? 'Prototipe mitra' : allowed ? current.title : 'Pilih akun demo')
+    document.title = 'SAFERA · ' + (isMitraDemo ? 'Prototipe mitra' : allowed ? analysis ? 'Analisis wilayah' : current.title : 'Pilih akun demo')
   }, [allowed])
 
   if (isMitraDemo) return <Suspense fallback={<div className="partner-loading" role="status">Memuat ANTAR…</div>}><MitraDemo /></Suspense>

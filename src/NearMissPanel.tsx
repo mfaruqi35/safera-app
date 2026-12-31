@@ -93,7 +93,10 @@ export default function NearMissPanel({ region, roads, store }: Props) {
       </button>}
       <h2 tabIndex={-1} ref={heading}>{detail ? site.name : 'Kejadian nyaris celaka'}</h2>
       <div className="incident-status" role="status" aria-atomic="true">
-        <strong>{matches.length} laporan</strong>
+        <strong key={site.id + matches.length}>{matches.length} laporan</strong>
+        <div className="report-meter" aria-hidden="true">
+          {Array.from({length:r6.minimum}, (_,i) => <span key={i} data-filled={i < matches.length} />)}
+        </div>
         <p>Dalam radius {r6.radius} meter selama {r6.days} hari terakhir.</p>
         {flagged ? <b><Flag size={16} />Perlu inspeksi · R6 terpenuhi</b> :
           <p>Aturan R6 menandai lokasi untuk inspeksi mulai dari {r6.minimum} laporan.</p>}

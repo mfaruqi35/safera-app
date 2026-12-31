@@ -1,13 +1,75 @@
-@import '@fontsource-variable/plus-jakarta-sans/index.css';
+@font-face {
+  font-family: Inter;
+  src: url('./assets/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
-  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
-  color: #182838;
-  background: #f5f8fa;
-  --muted: #617385;
-  --teal: #00776c;
-  --line: #dfe7eb;
+  --base: #f2f7f6;
+  --card: #fff;
+  --soft: #dcf6ed;
+  --accent: #006c5d;
+  --on-accent: white;
+  --ink: #072e2c;
+  --dim: #526f70;
+  --stroke: #d6e6e3;
+  --orange: #be401b;
+  --danger: #ac322e;
+  --canvas: #e2eeeb;
+  --shadow: 0 10px 38px #113b3510, 0 2px 6px #113b3505;
+  --glass: color-mix(in srgb, var(--card) 86%, transparent);
+  --ease: cubic-bezier(.22,.74,.22,1);
+  --line: var(--stroke);
+  --teal: var(--accent);
+  --muted: var(--dim);
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
   font-synthesis: none;
+  color: var(--ink);
+  background: var(--base);
+  accent-color: var(--accent);
+}
+:root[data-theme="neon"] {
+  color-scheme: dark;
+  --base: #09161b;
+  --card: #11252c;
+  --soft: #253f33;
+  --accent: #c1f86b;
+  --on-accent: #11251f;
+  --ink: #f4faf8;
+  --dim: #b0c3c9;
+  --stroke: #30464c;
+  --orange: #ff986b;
+  --danger: #ff9789;
+  --canvas: #101e24;
+  --shadow: 0 10px 38px #010e122b;
+}
+.safera-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  line-height: 1.22;
+  letter-spacing: normal;
+  font-weight: 700;
+  color: #092f2e;
+}
+[data-theme="neon"] .safera-brand { color: var(--ink) }
+.safera-brand img { display: block; flex: none }
+.theme-toggle {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--card);
+  color: var(--accent);
+  border: 1px solid var(--stroke);
+}
+.theme-toggle:hover { background: var(--soft) }
+@media (prefers-reduced-motion:no-preference) {
+  .theme-toggle svg { animation: turn-light .32s var(--ease) }
+  @keyframes turn-light { from { transform:rotate(-50deg) scale(.7); opacity:.3 } }
 }
 * { box-sizing: border-box }
 body, h1, h2, p, ol { margin: 0 }
@@ -21,12 +83,14 @@ h1 { font-size: 30px; letter-spacing: -1.1px; line-height: 1.3 }
 h2 { font-size: 17px; letter-spacing: -.4px; font-weight: 750 }
 p, small { color: var(--muted); font-size: 13px; line-height: 1.65 }
 table { border-collapse: collapse; width: 100%; font-size: 13px; text-align: left; font-variant-numeric: tabular-nums }
-th, td { border-top: 1px solid #e9eef1; padding: 14px 22px }
-th { background: #f8fafb; color: var(--muted); font-weight: 600 }
+th, td { border-top: 1px solid var(--line); padding: 14px 22px }
+th { background: var(--base); color: var(--muted); font-weight: 600 }
 td:last-child { font-weight: 650 }
-dialog { width: min(560px, 92%); max-height: 80dvh; border-radius: 18px; border: 0; padding: 24px; color: inherit }
+dialog { width: min(560px, 92%); max-height: 80dvh; border-radius: 18px; border: 0; padding: 24px; color: inherit; background:var(--card) }
 dialog::backdrop { background: #13233377 }
 dialog p { margin: 12px 0 }
-:focus-visible { outline: 3px solid #2894ce; outline-offset: 3px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 
 .partner-loading {min-height:100dvh;display:grid;place-items:center;background:#101e24;color:#c1f86b;font-weight:700}
+select option { color: var(--ink); background:var(--card) }
+::selection { color: var(--on-accent); background:var(--accent) }

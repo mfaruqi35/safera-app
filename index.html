@@ -3,7 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:," /><title>SAFERA · Banda Aceh</title>
+    <script>
+      if (!location.pathname.startsWith('/prototipe-mitra')) {
+        const icon = document.createElement('link')
+        icon.rel = 'icon'
+        icon.href = matchMedia('(prefers-color-scheme: dark)').matches ? '/safera-neon.svg' : '/safera-emerald.svg'
+        document.head.append(icon)
+        try {
+          const restoreTheme = () => {
+            document.documentElement.dataset.theme = localStorage.getItem('safera.theme') === 'neon' ? 'neon' : 'emerald'
+          }
+          restoreTheme()
+          addEventListener('pageshow', event => { if (event.persisted) restoreTheme() })
+        } catch { /* Use the default theme if storage is unavailable. */ }
+      }
+    </script>
+    <title>SAFERA · Banda Aceh</title>
   </head>
   <body>
     <div id="root"></div>

@@ -4,7 +4,7 @@
 }
 .corridor-info .corridor-map-link { min-height: 44px; margin-top: -10px }
 .corridors .road-link b { white-space: nowrap }
-.list-status { display: block; color: #00665d; font-size: 12px; margin-top: 3px; font-weight: 650 }
+.list-status { display: block; color: var(--accent); font-size: 12px; margin-top: 3px; font-weight: 650 }
 .overview.with-corridor, .explorer.with-corridor {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(350px, 36%);
@@ -17,8 +17,8 @@
   position: sticky;
   top: 16px;
   border: 1px solid var(--line);
-  border-radius: 15px;
-  background: white;
+  border-radius: 21px;
+  background: var(--card);
   overflow: hidden;
 }
 .with-corridor .map-panel .map { min-height: clamp(380px, 60vh, 620px) }
@@ -29,25 +29,25 @@
 .with-corridor .search { min-width: 160px }
 .with-corridor .filters select { max-width: 100% }
 .with-corridor .panel-title { flex-wrap: wrap }
-.with-corridor .detail strong { color: #223f49 }
+.with-corridor .detail strong { color: var(--ink) }
 
 .follow-ups {
   margin-top: 14px;
   border-top: 1px solid var(--line);
   padding-top: 18px;
-  color: #182838;
+  color: var(--ink);
 }
 .follow-ups h3, .follow-ups h4 { margin: 0; line-height: 1.4 }
 .follow-ups h3 { font-size: 17px; letter-spacing: -.35px }
 .follow-ups h4 { font-size: 15px }
-.follow-ups p { color: #4a6071; overflow-wrap: anywhere }
+.follow-ups p { color: var(--dim); overflow-wrap: anywhere }
 .follow-ups .follow-scope { font-size: 12px; margin: 4px 0 17px }
-.follow-ups [role=status] { color: #00655b; font-weight: 650; margin: 12px 0 }
-.follow-ups [role=alert] { margin: 12px 0; color: #a22222; font-weight: 600 }
+.follow-ups [role=status] { color: var(--accent); font-weight: 650; margin: 12px 0 }
+.follow-ups [role=alert] { margin: 12px 0; color: var(--danger); font-weight: 600 }
 .follow-ups article { padding-top: 3px }
-.follow-status { display: block; margin: 5px 0 16px; font-size: 13px; color: #00655b; font-weight: 700 }
-.follow-ups article strong { display: block; font-weight: 650; color: #203844 }
-.follow-ups .follow-notes { margin: 12px 0; white-space: pre-wrap; color: #334959 }
+.follow-status { display: block; margin: 5px 0 16px; font-size: 13px; color: var(--accent); font-weight: 700 }
+.follow-ups article strong { display: block; font-weight: 650; color: var(--ink) }
+.follow-ups .follow-notes { margin: 12px 0; white-space: pre-wrap; color: var(--dim) }
 .with-corridor .detail:has(+ .follow-ups) dl { border-bottom: 0; margin-bottom: 0; padding-bottom: 4px }
 .follow-ups label { display: block; margin-top: 14px; font-size: 13px; font-weight: 650 }
 .follow-ups :is(select, input, textarea) {
@@ -61,17 +61,17 @@
   font-size: 14px;
   line-height: 1.45;
   color: inherit;
-  border-radius: 8px;
-  border: 1px solid #98acb6;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--dim) 43%, var(--card));
   padding: 10px;
-  background: white;
+  background: var(--card);
 }
 .follow-ups textarea { resize: vertical }
-.follow-ups textarea::placeholder { color: #566b79 }
+.follow-ups textarea::placeholder { color: var(--dim) }
 .follow-ups :is(select, input, textarea):hover { border-color: var(--teal) }
 .follow-ups .follow-actions { display: flex; gap: 10px; margin-top: 16px; align-items: stretch }
 .follow-ups button {
-  border-radius: 9px;
+  border-radius: 14px;
   font-size: 13px;
   font-weight: 700;
   min-height: 44px;
@@ -79,13 +79,13 @@
   line-height: 1.4;
   padding: 10px 12px;
 }
-.follow-ups .add-action { width: 100%; margin-top: 12px }
+.follow-ups .add-action { border-radius: 24px; width: 100%; margin-top: 12px }
 .follow-ups .follow-actions .primary { margin: 0; width: auto; flex: 1 }
-.follow-ups .secondary { border: 1px solid #bbcad1; color: #20454c; flex-grow: 1 }
+.follow-ups .secondary { border: 1px solid var(--stroke); color: var(--ink); flex-grow: 1 }
 .follow-ups form .secondary { flex-grow: 0 }
-.follow-ups .secondary:hover { background: #eef7f6; border-color: var(--teal) }
-.follow-ups .remove-action { color: #ab2d28; border: 1px solid #e5cac8 }
-.follow-ups .remove-action:hover { background: #fff0ed }
+.follow-ups .secondary:hover { background: var(--soft); border-color: var(--teal) }
+.follow-ups .remove-action { color: var(--danger); border: 1px solid color-mix(in srgb,var(--danger) 40%,var(--card)) }
+.follow-ups .remove-action:hover { background: color-mix(in srgb,var(--danger) 10%,var(--card)) }
 .follow-ups button:active { filter: brightness(.9) }
 .follow-history { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 4px }
 .follow-history summary { cursor: pointer; padding: 13px 0; font-weight: 700; font-size: 14px; color: var(--teal) }

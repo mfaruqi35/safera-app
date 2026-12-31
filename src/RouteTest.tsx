@@ -3,9 +3,14 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
-  Play,
+  Clock3,
+  LoaderCircle,
+  MapPinCheck,
   RotateCcw,
+  Route,
+  ShieldCheck,
   Smartphone,
+  TriangleAlert,
 } from 'lucide-react'
 import { format, request, type Comparison, type Road } from './data'
 import RoadMap from './RoadMap'
@@ -16,42 +21,110 @@ function travelTime(seconds: number) {
   return Math.floor(value / 60) + ' mnt ' + (value % 60) + ' dtk'
 }
 
-function Results({ result }: { result: Comparison }) {
-  const { fastest, alternative, reductionPct, selected } = result
+function difference(value: number, digits: number) {
+  const sign = value > 0 ? '+' : value < 0 ? '−' : ''
+  return sign + format(Math.abs(value), digits)
+}
+
+function Scenario() {
   return (
     <>
+      <div className="route-scenario">
+        <code>
+          <b>POST</b> /api/demo/routes
+        </code>
+        <h2>Perjalanan di Banda Aceh</h2>
+        <p>
+          Bandingkan rute tercepat dan rute SAFERA untuk perjalanan yang sama.
+        </p>
+      </div>
+      <div className="route-conditions">
+        <h3>Kapan SAFERA memilih rute alternatif?</h3>
+        <ul>
+          <li>
+            <TriangleAlert size={18} />
+            Rute tercepat melewati zona rawan.
+          </li>
+          <li>
+            <ShieldCheck size={18} />
+            Indeks paparan alternatif lebih rendah.
+          </li>
+          <li>
+            <Clock3 size={18} />
+            <span>
+              Tambahan waktu maksimal <b>3%</b>.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </>
+  )
+}
+
+function Results({
+  result,
+  current,
+}: {
+  result: Comparison
+  current: boolean
+}) {
+  const { fastest, alternative, reductionPct, selected, delay, extraPct } =
+    result
+  return (
+    <div className="route-results">
       <div className="row">
         <h2>Perbandingan rute</h2>
-        <span className="ok">
-          <CheckCircle2 size={15} /> API aktif
-        </span>
+        {current && (
+          <span className="route-status">
+            <CheckCircle2 size={15} /> API aktif
+          </span>
+        )}
       </div>
-      <table className="comparison">
+      <p>Rute SAFERA dibanding rute tercepat</p>
+      <dl className="route-changes">
+        <div>
+          <dt>Indeks paparan</dt>
+          <dd className={(reductionPct ?? 0) < 0 ? 'above-limit' : undefined}>
+            {reductionPct == null ? (
+              <small>Belum tersedia</small>
+            ) : (
+              difference(-reductionPct, 1) + '%'
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Waktu tempuh</dt>
+          <dd className={extraPct > 3 ? 'above-limit' : undefined}>
+            {difference(delay, 1)} dtk
+          </dd>
+        </div>
+      </dl>
+      <table aria-label="Perbandingan rute">
         <thead>
           <tr>
-            <th>Metrik</th>
-            <th>Tercepat</th>
-            <th>SAFERA</th>
+            <th scope="col">Metrik</th>
+            <th scope="col">Tercepat</th>
+            <th scope="col">SAFERA</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Waktu tempuh</td>
+            <th scope="row">Waktu tempuh</th>
             <td>{travelTime(fastest.seconds)}</td>
             <td>{travelTime(alternative.seconds)}</td>
           </tr>
           <tr>
-            <td>Jarak</td>
+            <th scope="row">Jarak</th>
             <td>{format(fastest.km, 2)} km</td>
             <td>{format(alternative.km, 2)} km</td>
           </tr>
           <tr>
-            <td>Zona rawan</td>
+            <th scope="row">Zona rawan</th>
             <td>{format(fastest.hotKm, 2)} km</td>
             <td>{format(alternative.hotKm, 2)} km</td>
           </tr>
           <tr>
-            <td>Indeks paparan</td>
+            <th scope="row">Indeks paparan</th>
             <td>{format(fastest.risk, 3)}</td>
             <td>{format(alternative.risk, 3)}</td>
           </tr>
@@ -60,31 +133,30 @@ function Results({ result }: { result: Comparison }) {
       {(!fastest.complete || !alternative.complete) && (
         <p>Data zona rawan sebagian ruas belum tersedia.</p>
       )}
-      <div className="decision">
-        <b>Rute bawaan · {selected === 'fastest' ? 'Tercepat' : 'SAFERA'}</b>
+      <div className="route-decision">
+        <b>
+          <MapPinCheck size={18} />
+          Rute bawaan · {selected === 'fastest' ? 'Tercepat' : 'SAFERA'}
+        </b>
         <p>
-          {reductionPct == null
-            ? 'Persentase paparan tidak tersedia.'
-            : 'Indeks paparan rute SAFERA ' +
-              format(Math.abs(reductionPct), 1) +
-              '% ' +
-              (reductionPct >= 0 ? 'lebih rendah' : 'lebih tinggi') +
-              '.'}{' '}
-          Waktu tempuh bertambah {format(result.delay)} detik (
-          {format(result.extraPct, 2)}%). {result.reason}
+          Selisih waktu {difference(extraPct, 2)}%. {result.reason}
         </p>
       </div>
-      <a className="primary" href={'/prototipe-mitra?rute=' + selected}>
-        <Smartphone size={18} />
-        Coba di ANTAR
-      </a>
-    </>
+    </div>
   )
 }
 
 export default function RouteTest({ roads }: { roads: Road[] }) {
   const [result, setResult] = useState<Comparison>()
-  const [state, setState] = useState('idle')
+  const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>(
+    'idle',
+  )
+  const loading = state === 'loading'
+  const ActionIcon = loading ? LoaderCircle : result ? RotateCcw : Route
+  let action = result ? 'Jalankan ulang' : 'Bandingkan rute'
+  if (state === 'error') action = 'Coba lagi'
+  if (loading) action = result ? 'Menghitung…' : 'Menghitung rute…'
+
   async function run() {
     setState('loading')
     try {
@@ -95,68 +167,64 @@ export default function RouteTest({ roads }: { roads: Road[] }) {
     }
   }
   return (
-    <>
-      <div className="main-grid test">
+    <div className="route-test">
+      <div className="route-layout">
         <section className="panel map-panel">
-          <div className="panel-title">
-            <h2>{result ? 'Peta dua rute' : 'Konsentrasi paparan risiko'}</h2>
+          <div className="panel-title row">
+            <h2>{result ? 'Peta dua rute' : 'Peta paparan risiko'}</h2>
+            <small>{format(roads.length)} ruas jalan</small>
           </div>
           <RoadMap roads={roads} result={result} />
         </section>
-        <section className="panel runner" aria-live="polite">
-          {state === 'done' && result ? (
-            <Results result={result} />
+        <section className="panel route-runner" aria-live="polite">
+          {result ? (
+            <Results result={result} current={state === 'done'} />
           ) : (
-            <>
-              <code>
-                <b>POST</b> /api/demo/routes
-              </code>
-              <h2>Perjalanan di Banda Aceh</h2>
-              <p>
-                Bandingkan rute tercepat dan rute SAFERA dari titik awal ke
-                tujuan yang sama.
-              </p>
-              <p>
-                SAFERA memilih alternatif jika rute tercepat melewati zona
-                rawan, indeks paparan turun, dan waktu tempuh bertambah maksimal{' '}
-                <strong>3%</strong>.
-              </p>
-            </>
+            <Scenario />
           )}
           {state === 'error' && (
             <p role="alert">
               Perhitungan gagal. Periksa koneksi ke API dan coba lagi.
+              {result && ' Peta dan angka masih menampilkan hasil sebelumnya.'}
             </p>
           )}
-          <button
-            className={result && state === 'done' ? 'rerun' : 'primary'}
-            disabled={state === 'loading'}
-            onClick={run}
-          >
-            {result ? <RotateCcw size={17} /> : <Play size={17} />}
-            {state === 'loading'
-              ? 'Menghitung rute…'
-              : state === 'error'
-                ? 'Coba lagi'
-                : result
-                  ? 'Jalankan ulang'
-                  : 'Bandingkan rute'}
-          </button>
-          <small>
-            Simulasi graf dua arah dengan λ = 2, tanpa penalti jalan permukiman.
-          </small>
+          <div className="route-actions">
+            <button
+              className={result ? 'route-repeat' : 'primary'}
+              disabled={loading}
+              onClick={run}
+            >
+              <ActionIcon
+                className={loading ? 'route-spinner' : undefined}
+                size={18}
+              />
+              {action}
+            </button>
+            {result && (
+              <a
+                className="primary"
+                href={'/prototipe-mitra?rute=' + result.selected}
+              >
+                <Smartphone size={18} />
+                Coba di ANTAR
+              </a>
+            )}
+          </div>
         </section>
       </div>
-      <div className="test-links">
+      <div className="route-links">
         <a href="/">
           <ArrowLeft size={16} />
           Kembali ke SAFERA
         </a>
+        <small>
+          Simulasi graf dua arah dengan λ = 2, tanpa penalti jalan permukiman.
+        </small>
         <a href="http://127.0.0.1:8017/docs">
           <BookOpen size={16} />
           Dokumentasi API
         </a>
       </div>
-    </>
+    </div>
   )
 }

@@ -34,6 +34,11 @@ def documentation():
     return FileResponse(ROOT / "docs.html")
 
 
+@app.get("/docs/safera-neon.svg", include_in_schema=False)
+def docs_logo():
+    return FileResponse(ROOT / "public" / "safera-neon.svg", media_type="image/svg+xml")
+
+
 @app.get("/docs/swagger-ui.css", include_in_schema=False)
 def docs_style():
     return FileResponse(SWAGGER / "swagger-ui.css")
