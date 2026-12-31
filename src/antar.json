@@ -3020,222 +3020,6 @@
    ],
    "root": 773
   },
-  "1101": {
-   "title": "Neon / 21 K3 • Ringkasan",
-   "links": [
-    [
-     "Tema",
-     1184,
-     18,
-     58,
-     56,
-     2367,
-     0,
-     300
-    ],
-    [
-     "Jl. Teuku Umar",
-     610,
-     455,
-     590,
-     32,
-     1175,
-     0,
-     300
-    ],
-    [
-     "Tinjau laporan Jl. Teuku Umar",
-     615,
-     710,
-     576,
-     52,
-     1175,
-     0,
-     300
-    ]
-   ],
-   "root": 845
-  },
-  "2367": {
-   "title": "Emerald / 21 K3 • Ringkasan",
-   "links": [
-    [
-     "Tema",
-     1184,
-     18,
-     58,
-     56,
-     1101,
-     0,
-     300
-    ],
-    [
-     "Jl. Teuku Umar",
-     610,
-     455,
-     590,
-     32,
-     2441,
-     0,
-     300
-    ],
-    [
-     "Tinjau laporan Jl. Teuku Umar",
-     615,
-     710,
-     576,
-     52,
-     2441,
-     0,
-     300
-    ]
-   ],
-   "root": 915
-  },
-  "1175": {
-   "title": "Neon / 22 K3 • Laporan",
-   "links": [
-    [
-     "Tema",
-     1184,
-     18,
-     58,
-     56,
-     2441,
-     0,
-     300
-    ],
-    [
-     "Kembali",
-     615,
-     710,
-     175,
-     52,
-     1101,
-     0,
-     300
-    ],
-    [
-     "Tandai untuk inspeksi",
-     806,
-     710,
-     385,
-     52,
-     1227,
-     0,
-     300
-    ]
-   ],
-   "root": 938
-  },
-  "2441": {
-   "title": "Emerald / 22 K3 • Laporan",
-   "links": [
-    [
-     "Tema",
-     1184,
-     18,
-     58,
-     56,
-     1175,
-     0,
-     300
-    ],
-    [
-     "Kembali",
-     615,
-     710,
-     175,
-     52,
-     2367,
-     0,
-     300
-    ],
-    [
-     "Tandai untuk inspeksi",
-     806,
-     710,
-     385,
-     52,
-     2493,
-     0,
-     300
-    ]
-   ],
-   "root": 961
-  },
-  "1227": {
-   "title": "Neon / 23 K3 • Inspeksi",
-   "links": [
-    [
-     "Tema",
-     1184,
-     18,
-     58,
-     56,
-     2493,
-     0,
-     300
-    ],
-    [
-     "Kembali",
-     615,
-     710,
-     175,
-     52,
-     1101,
-     0,
-     300
-    ],
-    [
-     "Lihat prioritas koridor",
-     806,
-     710,
-     385,
-     52,
-     1101,
-     0,
-     300
-    ]
-   ],
-   "root": 964
-  },
-  "2493": {
-   "title": "Emerald / 23 K3 • Inspeksi",
-   "links": [
-    [
-     "Tema",
-     1184,
-     18,
-     58,
-     56,
-     1227,
-     0,
-     300
-    ],
-    [
-     "Kembali",
-     615,
-     710,
-     175,
-     52,
-     2367,
-     0,
-     300
-    ],
-    [
-     "Lihat prioritas koridor",
-     806,
-     710,
-     385,
-     52,
-     2367,
-     0,
-     300
-    ]
-   ],
-   "root": 967
-  },
   "2545": {
    "title": "Neon / Peluncuran",
    "links": [
@@ -3250,7 +3034,7 @@
      650
     ]
    ],
-   "root": 976
+   "root": 782
   },
   "2559": {
    "title": "Neon / Identitas",
@@ -3266,7 +3050,7 @@
      550
     ]
    ],
-   "root": 985
+   "root": 791
   },
   "2573": {
    "title": "Neon / Cara kerja",
@@ -3282,7 +3066,7 @@
      300
     ]
    ],
-   "root": 1011
+   "root": 817
   },
   "2600": {
    "title": "Emerald / Peluncuran",
@@ -3298,7 +3082,7 @@
      650
     ]
    ],
-   "root": 1018
+   "root": 824
   },
   "2614": {
    "title": "Emerald / Identitas",
@@ -3314,7 +3098,7 @@
      550
     ]
    ],
-   "root": 1027
+   "root": 833
   },
   "2628": {
    "title": "Emerald / Cara kerja",
@@ -3330,7 +3114,7 @@
      300
     ]
    ],
-   "root": 1053
+   "root": 859
   },
   "2655": {
    "title": "Neon / Selamat datang",
@@ -3346,7 +3130,7 @@
      320
     ]
    ],
-   "root": 1069
+   "root": 875
   },
   "2673": {
    "title": "Emerald / Selamat datang",
@@ -3362,7 +3146,7 @@
      320
     ]
    ],
-   "root": 1085
+   "root": 891
   },
   "2691": {
    "title": "Neon / Laporan • Lainnya",
@@ -3438,7 +3222,7 @@
      300
     ]
    ],
-   "root": 1087
+   "root": 893
   },
   "2731": {
    "title": "Neon / Laporan • Parkir di bahu jalan",
@@ -3514,7 +3298,7 @@
      300
     ]
    ],
-   "root": 1089
+   "root": 895
   },
   "2771": {
    "title": "Neon / Laporan • Lampu jalan mati",
@@ -3590,7 +3374,7 @@
      300
     ]
    ],
-   "root": 1091
+   "root": 897
   },
   "2811": {
    "title": "Neon / Indeks ruas",
@@ -3676,7 +3460,7 @@
      300
     ]
    ],
-   "root": 1094
+   "root": 900
   },
   "2868": {
    "title": "Emerald / Laporan • Lainnya",
@@ -3752,7 +3536,7 @@
      300
     ]
    ],
-   "root": 1096
+   "root": 902
   },
   "2908": {
    "title": "Emerald / Laporan • Parkir di bahu jalan",
@@ -3828,7 +3612,7 @@
      300
     ]
    ],
-   "root": 1098
+   "root": 904
   },
   "2948": {
    "title": "Emerald / Laporan • Lampu jalan mati",
@@ -3904,7 +3688,7 @@
      300
     ]
    ],
-   "root": 1100
+   "root": 906
   },
   "2988": {
    "title": "Emerald / Indeks ruas",
@@ -3990,7 +3774,7 @@
      300
     ]
    ],
-   "root": 1103
+   "root": 909
   },
   "3045": {
    "title": "Neon / 09 Tiba • Transisi",
@@ -4086,7 +3870,7 @@
      300
     ]
    ],
-   "root": 1109
+   "root": 915
   },
   "3096": {
    "title": "Neon / 08 Zona rawan • Sinyal",
@@ -4132,7 +3916,7 @@
      320
     ]
    ],
-   "root": 1115
+   "root": 921
   },
   "3144": {
    "title": "Neon / 20 Tiba lebih cepat • Transisi",
@@ -4228,7 +4012,7 @@
      300
     ]
    ],
-   "root": 1116
+   "root": 922
   },
   "3195": {
    "title": "Neon / 19 Zona rawan cepat • Sinyal",
@@ -4274,7 +4058,7 @@
      320
     ]
    ],
-   "root": 1118
+   "root": 924
   },
   "3243": {
    "title": "Emerald / 09 Tiba • Transisi",
@@ -4370,7 +4154,7 @@
      300
     ]
    ],
-   "root": 1124
+   "root": 930
   },
   "3294": {
    "title": "Emerald / 08 Zona rawan • Sinyal",
@@ -4416,7 +4200,7 @@
      320
     ]
    ],
-   "root": 1126
+   "root": 932
   },
   "3342": {
    "title": "Emerald / 20 Tiba lebih cepat • Transisi",
@@ -4512,7 +4296,7 @@
      300
     ]
    ],
-   "root": 1127
+   "root": 933
   },
   "3393": {
    "title": "Emerald / 19 Zona rawan cepat • Sinyal",
@@ -4558,7 +4342,7 @@
      320
     ]
    ],
-   "root": 1129
+   "root": 935
   }
  },
  "styles": [
@@ -8909,1410 +8693,6 @@
   },
   {
    "inset": "0 0 0 30.08%"
-  },
-  {
-   "background": "#09161b",
-   "borderRadius": "18px"
-  },
-  {
-   "left": "35px",
-   "height": "34px",
-   "width": "34px",
-   "top": "29px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "80px",
-   "color": "#f4faf8",
-   "fontSize": "21px",
-   "top": "32px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "190px",
-   "color": "#b0c3c9",
-   "fontSize": "16px",
-   "top": "36px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "966px",
-   "color": "#b0c3c9",
-   "fontSize": "15px",
-   "top": "36px"
-  },
-  {
-   "left": "1199px",
-   "height": "28px",
-   "width": "28px",
-   "top": "29px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "34px",
-   "color": "#f4faf8",
-   "fontSize": "35px",
-   "top": "100px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#b0c3c9",
-   "fontSize": "16px",
-   "top": "118px"
-  },
-  {
-   "background": "#11252c",
-   "height": "135px",
-   "left": "34px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "53px",
-   "color": "#b0c3c9",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "53px",
-   "color": "#c0f86b",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "53px",
-   "color": "#b0c3c9",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "#11252c",
-   "height": "135px",
-   "left": "340px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "359px",
-   "color": "#b0c3c9",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "359px",
-   "color": "#c0f86b",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "359px",
-   "color": "#b0c3c9",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "#11252c",
-   "height": "135px",
-   "left": "646px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "665px",
-   "color": "#b0c3c9",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "665px",
-   "color": "#c0f86b",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "665px",
-   "color": "#b0c3c9",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "#11252c",
-   "height": "135px",
-   "left": "952px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#b0c3c9",
-   "fontSize": "16px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#ff986b",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#b0c3c9",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "#11252c",
-   "height": "463px",
-   "left": "34px",
-   "borderRadius": "22px",
-   "top": "329px",
-   "width": "539px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "54px",
-   "color": "#f4faf8",
-   "fontSize": "19px",
-   "top": "348px"
-  },
-  {
-   "height": "368px",
-   "left": "82px",
-   "borderRadius": "16px",
-   "top": "393px",
-   "width": "439px"
-  },
-  {
-   "inset": 0,
-   "objectFit": "contain",
-   "borderRadius": "16px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "55px",
-   "color": "#b0c3c9",
-   "fontSize": "12px",
-   "top": "764px"
-  },
-  {
-   "background": "#11252c",
-   "height": "463px",
-   "left": "590px",
-   "borderRadius": "22px",
-   "top": "329px",
-   "width": "630px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "614px",
-   "color": "#f4faf8",
-   "fontSize": "21px",
-   "top": "355px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1115px",
-   "color": "#b0c3c9",
-   "fontSize": "14px",
-   "top": "361px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "395px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1147px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "395px"
-  },
-  {
-   "background": "#2d4349",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "417px",
-   "width": "576px"
-  },
-  {
-   "background": "#c0f86b",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "417px",
-   "width": "576px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "427px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1152px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "427px"
-  },
-  {
-   "background": "#2d4349",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "449px",
-   "width": "576px"
-  },
-  {
-   "background": "#c0f86b",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "449px",
-   "width": "499.694px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#c0f86b",
-   "fontSize": "15px",
-   "top": "459px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1152px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "459px"
-  },
-  {
-   "background": "#2d4349",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "481px",
-   "width": "576px"
-  },
-  {
-   "background": "#ff986b",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "481px",
-   "width": "402.317px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "491px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1153px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "491px"
-  },
-  {
-   "background": "#2d4349",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "513px",
-   "width": "576px"
-  },
-  {
-   "background": "#c0f86b",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "513px",
-   "width": "373.845px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "523px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1150px",
-   "color": "#f4faf8",
-   "fontSize": "15px",
-   "top": "523px"
-  },
-  {
-   "background": "#2d4349",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "545px",
-   "width": "576px"
-  },
-  {
-   "background": "#c0f86b",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "545px",
-   "width": "368.435px"
-  },
-  {
-   "background": "#c0f86b",
-   "height": "52px",
-   "left": "615px",
-   "borderRadius": "26px",
-   "top": "710px",
-   "width": "576px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "787.5px",
-   "color": "#102611",
-   "fontSize": "16px",
-   "top": "726px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "35px",
-   "color": "#b0c3c9",
-   "fontSize": "12px",
-   "top": "808px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#f4faf8",
-   "fontSize": "17px",
-   "top": "562px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#b0c3c9",
-   "fontSize": "13px",
-   "top": "565px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#b0c3c9",
-   "fontSize": "13px",
-   "top": "565px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "591px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "591px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "591px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "615px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "615px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "615px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "639px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "639px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "639px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "663px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "663px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#c0f86b",
-   "fontSize": "14px",
-   "top": "663px"
-  },
-  {
-   "background": "#ecf4f0",
-   "borderRadius": "18px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "80px",
-   "color": "#092f2e",
-   "fontSize": "21px",
-   "top": "32px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "190px",
-   "color": "#4d6968",
-   "fontSize": "16px",
-   "top": "36px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "966px",
-   "color": "#4d6968",
-   "fontSize": "15px",
-   "top": "36px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "34px",
-   "color": "#092f2e",
-   "fontSize": "35px",
-   "top": "100px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#4d6968",
-   "fontSize": "16px",
-   "top": "118px"
-  },
-  {
-   "background": "white",
-   "height": "135px",
-   "left": "34px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "53px",
-   "color": "#4d6968",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "53px",
-   "color": "#006c5c",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "53px",
-   "color": "#4d6968",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "white",
-   "height": "135px",
-   "left": "340px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "359px",
-   "color": "#4d6968",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "359px",
-   "color": "#006c5c",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "359px",
-   "color": "#4d6968",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "white",
-   "height": "135px",
-   "left": "646px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "665px",
-   "color": "#4d6968",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "665px",
-   "color": "#006c5c",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "665px",
-   "color": "#4d6968",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "white",
-   "height": "135px",
-   "left": "952px",
-   "borderRadius": "19px",
-   "top": "175px",
-   "width": "293px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#4d6968",
-   "fontSize": "16px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#bc461e",
-   "fontSize": "31px",
-   "top": "219px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#4d6968",
-   "fontSize": "13px",
-   "top": "276px"
-  },
-  {
-   "background": "white",
-   "height": "463px",
-   "left": "34px",
-   "borderRadius": "22px",
-   "top": "329px",
-   "width": "539px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "54px",
-   "color": "#092f2e",
-   "fontSize": "19px",
-   "top": "348px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "55px",
-   "color": "#4d6968",
-   "fontSize": "12px",
-   "top": "764px"
-  },
-  {
-   "background": "white",
-   "height": "463px",
-   "left": "590px",
-   "borderRadius": "22px",
-   "top": "329px",
-   "width": "630px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "614px",
-   "color": "#092f2e",
-   "fontSize": "21px",
-   "top": "355px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1115px",
-   "color": "#4d6968",
-   "fontSize": "14px",
-   "top": "361px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "395px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1147px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "395px"
-  },
-  {
-   "background": "#d7e6e1",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "417px",
-   "width": "576px"
-  },
-  {
-   "background": "#006c5c",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "417px",
-   "width": "576px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "427px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1152px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "427px"
-  },
-  {
-   "background": "#d7e6e1",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "449px",
-   "width": "576px"
-  },
-  {
-   "background": "#006c5c",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "449px",
-   "width": "499.694px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#006c5c",
-   "fontSize": "15px",
-   "top": "459px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1152px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "459px"
-  },
-  {
-   "background": "#d7e6e1",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "481px",
-   "width": "576px"
-  },
-  {
-   "background": "#bc461e",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "481px",
-   "width": "402.317px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "491px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1153px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "491px"
-  },
-  {
-   "background": "#d7e6e1",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "513px",
-   "width": "576px"
-  },
-  {
-   "background": "#006c5c",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "513px",
-   "width": "373.845px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "523px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "1150px",
-   "color": "#092f2e",
-   "fontSize": "15px",
-   "top": "523px"
-  },
-  {
-   "background": "#d7e6e1",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "545px",
-   "width": "576px"
-  },
-  {
-   "background": "#006c5c",
-   "height": "3px",
-   "left": "615px",
-   "borderRadius": "2.5px",
-   "top": "545px",
-   "width": "368.435px"
-  },
-  {
-   "background": "#006c5c",
-   "height": "52px",
-   "left": "615px",
-   "borderRadius": "26px",
-   "top": "710px",
-   "width": "576px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "787.5px",
-   "fontSize": "16px",
-   "color": "white",
-   "top": "726px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "35px",
-   "color": "#4d6968",
-   "fontSize": "12px",
-   "top": "808px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#092f2e",
-   "fontSize": "17px",
-   "top": "562px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#4d6968",
-   "fontSize": "13px",
-   "top": "565px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#4d6968",
-   "fontSize": "13px",
-   "top": "565px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "591px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "591px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "591px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "615px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "615px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "615px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "639px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "639px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "639px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "615px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "663px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "970px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "663px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "1080px",
-   "color": "#006c5c",
-   "fontSize": "14px",
-   "top": "663px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "949px",
-   "color": "#b0c3c9",
-   "fontSize": "16px",
-   "top": "118px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#b0c3c9",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "617px",
-   "color": "#f4faf8",
-   "fontSize": "25px",
-   "top": "356px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "617px",
-   "color": "#b0c3c9",
-   "fontSize": "16px",
-   "top": "406px"
-  },
-  {
-   "background": "#c0f86b",
-   "left": "617px",
-   "borderRadius": "6px",
-   "height": "12px",
-   "width": "12px",
-   "top": "454px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "648px",
-   "color": "#f4faf8",
-   "fontSize": "16px",
-   "top": "449px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "1118px",
-   "color": "#b0c3c9",
-   "fontSize": "14px",
-   "top": "449px"
-  },
-  {
-   "background": "#c0f86b",
-   "left": "617px",
-   "borderRadius": "6px",
-   "height": "12px",
-   "width": "12px",
-   "top": "505px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "648px",
-   "color": "#f4faf8",
-   "fontSize": "16px",
-   "top": "500px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "1125px",
-   "color": "#b0c3c9",
-   "fontSize": "14px",
-   "top": "500px"
-  },
-  {
-   "background": "#ff986b",
-   "left": "617px",
-   "borderRadius": "6px",
-   "height": "12px",
-   "width": "12px",
-   "top": "556px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "648px",
-   "color": "#f4faf8",
-   "fontSize": "16px",
-   "top": "551px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "1143px",
-   "color": "#b0c3c9",
-   "fontSize": "14px",
-   "top": "551px"
-  },
-  {
-   "background": "#263f32",
-   "height": "66px",
-   "left": "615px",
-   "borderRadius": "15px",
-   "top": "612px",
-   "width": "576px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "633px",
-   "color": "#c0f86b",
-   "fontSize": "17px",
-   "top": "634px"
-  },
-  {
-   "background": "#263f32",
-   "height": "52px",
-   "left": "615px",
-   "borderRadius": "26px",
-   "top": "710px",
-   "width": "175px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "671px",
-   "color": "#c0f86b",
-   "fontSize": "16px",
-   "top": "726px"
-  },
-  {
-   "background": "#c0f86b",
-   "height": "52px",
-   "left": "806px",
-   "borderRadius": "26px",
-   "top": "710px",
-   "width": "385px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "913px",
-   "color": "#102611",
-   "fontSize": "16px",
-   "top": "726px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "949px",
-   "color": "#4d6968",
-   "fontSize": "16px",
-   "top": "118px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "971px",
-   "color": "#4d6968",
-   "fontSize": "15px",
-   "top": "192px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "617px",
-   "color": "#092f2e",
-   "fontSize": "25px",
-   "top": "356px",
-   "letterSpacing": "-0.03em"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "617px",
-   "color": "#4d6968",
-   "fontSize": "16px",
-   "top": "406px"
-  },
-  {
-   "background": "#006c5c",
-   "left": "617px",
-   "borderRadius": "6px",
-   "height": "12px",
-   "width": "12px",
-   "top": "454px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "648px",
-   "color": "#092f2e",
-   "fontSize": "16px",
-   "top": "449px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "1118px",
-   "color": "#4d6968",
-   "fontSize": "14px",
-   "top": "449px"
-  },
-  {
-   "background": "#006c5c",
-   "left": "617px",
-   "borderRadius": "6px",
-   "height": "12px",
-   "width": "12px",
-   "top": "505px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "648px",
-   "color": "#092f2e",
-   "fontSize": "16px",
-   "top": "500px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "1125px",
-   "color": "#4d6968",
-   "fontSize": "14px",
-   "top": "500px"
-  },
-  {
-   "background": "#bc461e",
-   "left": "617px",
-   "borderRadius": "6px",
-   "height": "12px",
-   "width": "12px",
-   "top": "556px"
-  },
-  {
-   "fontWeight": 600,
-   "lineHeight": "1.22",
-   "left": "648px",
-   "color": "#092f2e",
-   "fontSize": "16px",
-   "top": "551px"
-  },
-  {
-   "fontWeight": 500,
-   "lineHeight": "1.22",
-   "left": "1143px",
-   "color": "#4d6968",
-   "fontSize": "14px",
-   "top": "551px"
-  },
-  {
-   "background": "#ddf5eb",
-   "height": "66px",
-   "left": "615px",
-   "borderRadius": "15px",
-   "top": "612px",
-   "width": "576px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "633px",
-   "color": "#006c5c",
-   "fontSize": "17px",
-   "top": "634px"
-  },
-  {
-   "background": "#ddf5eb",
-   "height": "52px",
-   "left": "615px",
-   "borderRadius": "26px",
-   "top": "710px",
-   "width": "175px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "671px",
-   "color": "#006c5c",
-   "fontSize": "16px",
-   "top": "726px"
-  },
-  {
-   "background": "#006c5c",
-   "height": "52px",
-   "left": "806px",
-   "borderRadius": "26px",
-   "top": "710px",
-   "width": "385px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "913px",
-   "fontSize": "16px",
-   "color": "white",
-   "top": "726px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "914px",
-   "color": "#102611",
-   "fontSize": "16px",
-   "top": "726px"
-  },
-  {
-   "fontWeight": 700,
-   "lineHeight": "1.22",
-   "left": "914px",
-   "fontSize": "16px",
-   "color": "white",
-   "top": "726px"
   },
   {
    "background": "#09161b",
@@ -15883,296 +14263,190 @@
   },
   {
    "style": 2,
-   "image": "6a4df9615a7ee5b8.svg"
+   "image": "3961d65a0af6ab41.svg"
   },
   {
-   "style": 540,
+   "style": 1,
    "children": [
     774
    ]
   },
   {
-   "style": 541,
-   "text": "ANTAR"
+   "style": 539
   },
   {
-   "style": 542,
-   "text": "/   Operasional K3"
+   "style": 540
   },
   {
-   "style": 543,
-   "text": "Banda Aceh    /    Simulasi"
+   "style": 541
+  },
+  {
+   "style": 542
   },
   {
    "style": 2,
-   "image": "8a20ef3251789bf7.svg"
+   "image": "39e119354345a8b8.svg"
   },
   {
-   "style": 544,
+   "style": 543,
    "children": [
-    779
+    780
    ]
   },
   {
-   "style": 545,
-   "text": "Paparan risiko pengemudi"
+   "style": 0,
+   "children": [
+    775,
+    776,
+    777,
+    778,
+    779,
+    781,
+    70,
+    71
+   ]
   },
   {
-   "style": 546,
-   "text": "Platform   /   Dishub   /   Disnaker"
+   "style": 544
+  },
+  {
+   "style": 545
+  },
+  {
+   "style": 546
   },
   {
    "style": 547
   },
   {
+   "style": 2,
+   "image": "bba807d66b19592a.svg"
+  },
+  {
    "style": 548,
-   "text": "Ruas hotspot"
+   "children": [
+    787
+   ]
   },
   {
    "style": 549,
-   "text": "806"
+   "text": "ANTAR"
   },
   {
    "style": 550,
-   "text": "91,2 km jaringan jalan"
+   "text": "Risiko lebih rendah. Tetap tepat waktu."
   },
   {
-   "style": 551
+   "style": 0,
+   "children": [
+    775,
+    783,
+    784,
+    785,
+    786,
+    788,
+    789,
+    790
+   ]
+  },
+  {
+   "style": 551,
+   "text": "MODUL SAFERA   /   APLIKASI MITRA"
   },
   {
    "style": 552,
-   "text": "Paparan di hotspot"
+   "text": "Cara kerja SAFERA"
   },
   {
-   "style": 553,
-   "text": "32,1%"
+   "style": 553
   },
   {
    "style": 554,
-   "text": "28,2% km tempuh pengemudi"
+   "text": "01"
   },
   {
-   "style": 555
+   "style": 555,
+   "text": "Kondisi jalan"
   },
   {
    "style": 556,
-   "text": "Penurunan indeks paparan"
+   "text": "SAFERA menilai kondisi jalan, seperti"
   },
   {
    "style": 557,
-   "text": "7,7–14%"
+   "text": "jumlah simpang dan laju kendaraan."
   },
   {
-   "style": 558,
-   "text": "Tambahan waktu 1,5–2,5%"
+   "style": 558
   },
   {
-   "style": 559
+   "style": 559,
+   "text": "02"
   },
   {
    "style": 560,
-   "text": "Rekayasa −10 km/jam"
+   "text": "Seberapa sering dilewati?"
   },
   {
    "style": 561,
-   "text": "−22,6%"
+   "text": "Makin sering kamu lewat jalan rawan,"
   },
   {
    "style": 562,
-   "text": "Indeks kecelakaan fatal · simulasi"
+   "text": "makin besar risikomu."
   },
   {
    "style": 563
   },
   {
    "style": 564,
-   "text": "Peta risiko kerja"
-  },
-  {
-   "style": 566,
-   "image": "9740fdcc3105bad9.png"
+   "text": "03"
   },
   {
    "style": 565,
-   "children": [
-    801
-   ]
+   "text": "Zona rawan"
+  },
+  {
+   "style": 566,
+   "text": "SAFERA menandai area tempat banyak"
   },
   {
    "style": 567,
-   "text": "Merah tua · hotspot Gi*     /     Oranye · ruas berisiko tinggi"
+   "text": "jalan berisiko tinggi saling berdekatan."
   },
   {
    "style": 568
   },
   {
    "style": 569,
-   "text": "Prioritas koridor"
+   "text": "04"
   },
   {
    "style": 570,
-   "text": "km-bahaya"
+   "text": "Cara memilih rute"
   },
   {
    "style": 571,
-   "text": "Jl. Sultan Iskandar Muda"
+   "text": "Jika rute tercepat melewati zona rawan,"
   },
   {
    "style": 572,
-   "text": "2.023"
+   "text": "SAFERA mencari jalur lebih aman"
   },
   {
-   "style": 573
+   "style": 573,
+   "text": "dengan tambahan waktu maksimal 3%."
   },
   {
    "style": 574
   },
   {
    "style": 575,
-   "text": "Jl. Mohammad Daud Beureueh"
+   "text": "Kembali ke beranda"
   },
   {
-   "style": 576,
-   "text": "1.755"
-  },
-  {
-   "style": 577
-  },
-  {
-   "style": 578
-  },
-  {
-   "style": 579,
-   "text": "Jl. Teuku Umar"
-  },
-  {
-   "style": 580,
-   "text": "1.413"
-  },
-  {
-   "style": 581
-  },
-  {
-   "style": 582
-  },
-  {
-   "style": 583,
-   "text": "Jl. Teuku Nyak Arief"
-  },
-  {
-   "style": 584,
-   "text": "1.313"
-  },
-  {
-   "style": 585
-  },
-  {
-   "style": 586
-  },
-  {
-   "style": 587,
-   "text": "Jl. Teuku Muhammad Hasan"
-  },
-  {
-   "style": 588,
-   "text": "1.294"
-  },
-  {
-   "style": 589
-  },
-  {
-   "style": 590
-  },
-  {
-   "style": 591
-  },
-  {
-   "style": 592,
-   "text": "Tinjau laporan Jl. Teuku Umar"
-  },
-  {
-   "style": 593,
-   "text": "Simulasi SAFERA  ·  Lampiran 7 dan 14  ·  Data © OpenStreetMap contributors  ·  Perubahan indeks belum membuktikan penurunan kecelakaan."
-  },
-  {
-   "style": 594,
-   "text": "Pemantauan pengendalian"
-  },
-  {
-   "style": 595,
-   "text": "Target"
-  },
-  {
-   "style": 596,
-   "text": "Simulasi"
-  },
-  {
-   "style": 597,
-   "text": "Perjalanan dengan rute SAFERA"
-  },
-  {
-   "style": 598,
-   "text": "≥ 70%"
-  },
-  {
-   "style": 599,
-   "text": "—"
-  },
-  {
-   "style": 600,
-   "text": "Porsi km di hotspot"
-  },
-  {
-   "style": 601,
-   "text": "≤ 25%"
-  },
-  {
-   "style": 602,
-   "text": "24,8% (λ = 2)"
-  },
-  {
-   "style": 603,
-   "text": "Pengemudi bekerja > 11 jam/hari"
-  },
-  {
-   "style": 604,
-   "text": "< 5%"
-  },
-  {
-   "style": 605,
-   "text": "—"
-  },
-  {
-   "style": 606,
-   "text": "Laporan ditindaklanjuti ≤ 14 hari"
-  },
-  {
-   "style": 607,
-   "text": "≥ 80%"
-  },
-  {
-   "style": 608,
-   "text": "—"
-  },
-  {
-   "style": 539,
+   "style": 67,
    "children": [
-    775,
-    776,
-    777,
-    778,
-    780,
-    781,
-    782,
-    783,
-    784,
-    785,
-    786,
-    787,
-    788,
-    789,
-    790,
-    791,
     792,
     793,
     794,
@@ -16182,6 +14456,7 @@
     798,
     799,
     800,
+    801,
     802,
     803,
     804,
@@ -16196,24 +14471,185 @@
     813,
     814,
     815,
-    816,
-    817,
+    816
+   ]
+  },
+  {
+   "style": 576
+  },
+  {
+   "style": 577
+  },
+  {
+   "style": 578
+  },
+  {
+   "style": 579
+  },
+  {
+   "style": 2,
+   "image": "851afb1d6b6a66dd.svg"
+  },
+  {
+   "style": 543,
+   "children": [
+    822
+   ]
+  },
+  {
+   "style": 0,
+   "children": [
+    775,
     818,
     819,
     820,
     821,
-    822,
     823,
-    824,
+    80,
+    81
+   ]
+  },
+  {
+   "style": 580
+  },
+  {
+   "style": 581
+  },
+  {
+   "style": 582
+  },
+  {
+   "style": 583
+  },
+  {
+   "style": 2,
+   "image": "39162f54ed2bca1c.svg"
+  },
+  {
+   "style": 548,
+   "children": [
+    829
+   ]
+  },
+  {
+   "style": 584,
+   "text": "ANTAR"
+  },
+  {
+   "style": 585,
+   "text": "Risiko lebih rendah. Tetap tepat waktu."
+  },
+  {
+   "style": 0,
+   "children": [
+    775,
     825,
     826,
     827,
     828,
-    829,
     830,
     831,
-    832,
-    833,
+    832
+   ]
+  },
+  {
+   "style": 586,
+   "text": "MODUL SAFERA   /   APLIKASI MITRA"
+  },
+  {
+   "style": 587,
+   "text": "Cara kerja SAFERA"
+  },
+  {
+   "style": 588
+  },
+  {
+   "style": 589,
+   "text": "01"
+  },
+  {
+   "style": 590,
+   "text": "Kondisi jalan"
+  },
+  {
+   "style": 591,
+   "text": "SAFERA menilai kondisi jalan, seperti"
+  },
+  {
+   "style": 592,
+   "text": "jumlah simpang dan laju kendaraan."
+  },
+  {
+   "style": 593
+  },
+  {
+   "style": 594,
+   "text": "02"
+  },
+  {
+   "style": 595,
+   "text": "Seberapa sering dilewati?"
+  },
+  {
+   "style": 596,
+   "text": "Makin sering kamu lewat jalan rawan,"
+  },
+  {
+   "style": 597,
+   "text": "makin besar risikomu."
+  },
+  {
+   "style": 598
+  },
+  {
+   "style": 599,
+   "text": "03"
+  },
+  {
+   "style": 600,
+   "text": "Zona rawan"
+  },
+  {
+   "style": 601,
+   "text": "SAFERA menandai area tempat banyak"
+  },
+  {
+   "style": 602,
+   "text": "jalan berisiko tinggi saling berdekatan."
+  },
+  {
+   "style": 603
+  },
+  {
+   "style": 604,
+   "text": "04"
+  },
+  {
+   "style": 605,
+   "text": "Cara memilih rute"
+  },
+  {
+   "style": 606,
+   "text": "Jika rute tercepat melewati zona rawan,"
+  },
+  {
+   "style": 607,
+   "text": "SAFERA mencari jalur lebih aman"
+  },
+  {
+   "style": 608,
+   "text": "dengan tambahan waktu maksimal 3%."
+  },
+  {
+   "style": 609
+  },
+  {
+   "style": 610,
+   "text": "Kembali ke beranda"
+  },
+  {
+   "style": 109,
+   "children": [
     834,
     835,
     836,
@@ -16224,1187 +14660,65 @@
     841,
     842,
     843,
-    844
-   ]
-  },
-  {
-   "style": 2,
-   "image": "38141e8bab32a191.svg"
-  },
-  {
-   "style": 540,
-   "children": [
-    846
-   ]
-  },
-  {
-   "style": 610,
-   "text": "ANTAR"
-  },
-  {
-   "style": 611,
-   "text": "/   Operasional K3"
-  },
-  {
-   "style": 612,
-   "text": "Banda Aceh    /    Simulasi"
-  },
-  {
-   "style": 2,
-   "image": "4e867f13c600be8c.svg"
-  },
-  {
-   "style": 544,
-   "children": [
-    851
-   ]
-  },
-  {
-   "style": 613,
-   "text": "Paparan risiko pengemudi"
-  },
-  {
-   "style": 614,
-   "text": "Platform   /   Dishub   /   Disnaker"
-  },
-  {
-   "style": 615
-  },
-  {
-   "style": 616,
-   "text": "Ruas hotspot"
-  },
-  {
-   "style": 617,
-   "text": "806"
-  },
-  {
-   "style": 618,
-   "text": "91,2 km jaringan jalan"
-  },
-  {
-   "style": 619
-  },
-  {
-   "style": 620,
-   "text": "Paparan di hotspot"
-  },
-  {
-   "style": 621,
-   "text": "32,1%"
-  },
-  {
-   "style": 622,
-   "text": "28,2% km tempuh pengemudi"
-  },
-  {
-   "style": 623
-  },
-  {
-   "style": 624,
-   "text": "Penurunan indeks paparan"
-  },
-  {
-   "style": 625,
-   "text": "7,7–14%"
-  },
-  {
-   "style": 626,
-   "text": "Tambahan waktu 1,5–2,5%"
-  },
-  {
-   "style": 627
-  },
-  {
-   "style": 628,
-   "text": "Rekayasa −10 km/jam"
-  },
-  {
-   "style": 629,
-   "text": "−22,6%"
-  },
-  {
-   "style": 630,
-   "text": "Indeks kecelakaan fatal · simulasi"
-  },
-  {
-   "style": 631
-  },
-  {
-   "style": 632,
-   "text": "Peta risiko kerja"
-  },
-  {
-   "style": 633,
-   "text": "Merah tua · hotspot Gi*     /     Oranye · ruas berisiko tinggi"
-  },
-  {
-   "style": 634
-  },
-  {
-   "style": 635,
-   "text": "Prioritas koridor"
-  },
-  {
-   "style": 636,
-   "text": "km-bahaya"
-  },
-  {
-   "style": 637,
-   "text": "Jl. Sultan Iskandar Muda"
-  },
-  {
-   "style": 638,
-   "text": "2.023"
-  },
-  {
-   "style": 639
-  },
-  {
-   "style": 640
-  },
-  {
-   "style": 641,
-   "text": "Jl. Mohammad Daud Beureueh"
-  },
-  {
-   "style": 642,
-   "text": "1.755"
-  },
-  {
-   "style": 643
-  },
-  {
-   "style": 644
-  },
-  {
-   "style": 645,
-   "text": "Jl. Teuku Umar"
-  },
-  {
-   "style": 646,
-   "text": "1.413"
-  },
-  {
-   "style": 647
-  },
-  {
-   "style": 648
-  },
-  {
-   "style": 649,
-   "text": "Jl. Teuku Nyak Arief"
-  },
-  {
-   "style": 650,
-   "text": "1.313"
-  },
-  {
-   "style": 651
-  },
-  {
-   "style": 652
-  },
-  {
-   "style": 653,
-   "text": "Jl. Teuku Muhammad Hasan"
-  },
-  {
-   "style": 654,
-   "text": "1.294"
-  },
-  {
-   "style": 655
-  },
-  {
-   "style": 656
-  },
-  {
-   "style": 657
-  },
-  {
-   "style": 658,
-   "text": "Tinjau laporan Jl. Teuku Umar"
-  },
-  {
-   "style": 659,
-   "text": "Simulasi SAFERA  ·  Lampiran 7 dan 14  ·  Data © OpenStreetMap contributors  ·  Perubahan indeks belum membuktikan penurunan kecelakaan."
-  },
-  {
-   "style": 660,
-   "text": "Pemantauan pengendalian"
-  },
-  {
-   "style": 661,
-   "text": "Target"
-  },
-  {
-   "style": 662,
-   "text": "Simulasi"
-  },
-  {
-   "style": 663,
-   "text": "Perjalanan dengan rute SAFERA"
-  },
-  {
-   "style": 664,
-   "text": "≥ 70%"
-  },
-  {
-   "style": 665,
-   "text": "—"
-  },
-  {
-   "style": 666,
-   "text": "Porsi km di hotspot"
-  },
-  {
-   "style": 667,
-   "text": "≤ 25%"
-  },
-  {
-   "style": 668,
-   "text": "24,8% (λ = 2)"
-  },
-  {
-   "style": 669,
-   "text": "Pengemudi bekerja > 11 jam/hari"
-  },
-  {
-   "style": 670,
-   "text": "< 5%"
-  },
-  {
-   "style": 671,
-   "text": "—"
-  },
-  {
-   "style": 672,
-   "text": "Laporan ditindaklanjuti ≤ 14 hari"
-  },
-  {
-   "style": 673,
-   "text": "≥ 80%"
-  },
-  {
-   "style": 674,
-   "text": "—"
-  },
-  {
-   "style": 609,
-   "children": [
+    844,
+    845,
+    846,
     847,
     848,
     849,
     850,
+    851,
     852,
     853,
     854,
     855,
     856,
     857,
-    858,
-    859,
-    860,
-    861,
-    862,
-    863,
-    864,
-    865,
-    866,
-    867,
-    868,
-    869,
-    870,
-    871,
-    872,
-    802,
-    873,
-    874,
-    875,
-    876,
-    877,
-    878,
-    879,
-    880,
-    881,
-    882,
-    883,
-    884,
-    885,
-    886,
-    887,
-    888,
-    889,
-    890,
-    891,
-    892,
-    893,
-    894,
-    895,
-    896,
-    897,
-    898,
-    899,
-    900,
-    901,
-    902,
-    903,
-    904,
-    905,
-    906,
-    907,
-    908,
-    909,
-    910,
-    911,
-    912,
-    913,
-    914
+    858
    ]
   },
   {
-   "style": 675,
-   "text": "11.213 ruas jalan   ·   18.000 perjalanan"
+   "style": 611
   },
   {
-   "style": 554,
-   "text": "Proporsi paparan risiko"
+   "style": 612
   },
   {
-   "style": 676,
-   "text": "Laporan nyaris celaka"
+   "style": 613
   },
   {
-   "style": 561,
-   "text": "3"
+   "style": 614
   },
   {
-   "style": 562,
-   "text": "Radius 100 m dalam 30 hari"
-  },
-  {
-   "style": 677,
-   "text": "Jl. Teuku Umar"
-  },
-  {
-   "style": 678,
-   "text": "Laporan nyaris celaka dalam radius 100 m"
-  },
-  {
-   "style": 679
-  },
-  {
-   "style": 680,
-   "text": "Laporan pertama"
-  },
-  {
-   "style": 681,
-   "text": "21 hari lalu"
-  },
-  {
-   "style": 682
-  },
-  {
-   "style": 683,
-   "text": "Laporan kedua"
-  },
-  {
-   "style": 684,
-   "text": "6 hari lalu"
-  },
-  {
-   "style": 685
-  },
-  {
-   "style": 686,
-   "text": "Laporan terbaru dari mitra"
-  },
-  {
-   "style": 687,
-   "text": "Hari ini"
-  },
-  {
-   "style": 688
-  },
-  {
-   "style": 689,
-   "text": "Ambang tercapai · Usulkan inspeksi Dishub"
-  },
-  {
-   "style": 690
-  },
-  {
-   "style": 691,
-   "text": "Kembali"
-  },
-  {
-   "style": 692
-  },
-  {
-   "style": 693,
-   "text": "Tandai untuk inspeksi"
-  },
-  {
-   "style": 539,
-   "children": [
-    775,
-    776,
-    777,
-    778,
-    780,
-    781,
-    916,
-    783,
-    784,
-    785,
-    786,
-    787,
-    788,
-    789,
-    917,
-    791,
-    792,
-    793,
-    794,
-    795,
-    918,
-    919,
-    920,
-    799,
-    800,
-    802,
-    803,
-    804,
-    921,
-    922,
-    923,
-    924,
-    925,
-    926,
-    927,
-    928,
-    929,
-    930,
-    931,
-    932,
-    933,
-    934,
-    935,
-    936,
-    937,
-    829
-   ]
-  },
-  {
-   "style": 694,
-   "text": "11.213 ruas jalan   ·   18.000 perjalanan"
-  },
-  {
-   "style": 622,
-   "text": "Proporsi paparan risiko"
-  },
-  {
-   "style": 695,
-   "text": "Laporan nyaris celaka"
-  },
-  {
-   "style": 629,
-   "text": "3"
-  },
-  {
-   "style": 630,
-   "text": "Radius 100 m dalam 30 hari"
-  },
-  {
-   "style": 696,
-   "text": "Jl. Teuku Umar"
-  },
-  {
-   "style": 697,
-   "text": "Laporan nyaris celaka dalam radius 100 m"
-  },
-  {
-   "style": 698
-  },
-  {
-   "style": 699,
-   "text": "Laporan pertama"
-  },
-  {
-   "style": 700,
-   "text": "21 hari lalu"
-  },
-  {
-   "style": 701
-  },
-  {
-   "style": 702,
-   "text": "Laporan kedua"
-  },
-  {
-   "style": 703,
-   "text": "6 hari lalu"
-  },
-  {
-   "style": 704
-  },
-  {
-   "style": 705,
-   "text": "Laporan terbaru dari mitra"
-  },
-  {
-   "style": 706,
-   "text": "Hari ini"
-  },
-  {
-   "style": 707
-  },
-  {
-   "style": 708,
-   "text": "Ambang tercapai · Usulkan inspeksi Dishub"
-  },
-  {
-   "style": 709
-  },
-  {
-   "style": 710,
-   "text": "Kembali"
-  },
-  {
-   "style": 711
-  },
-  {
-   "style": 712,
-   "text": "Tandai untuk inspeksi"
-  },
-  {
-   "style": 609,
-   "children": [
-    847,
-    848,
-    849,
-    850,
-    852,
-    853,
-    939,
-    855,
-    856,
-    857,
-    858,
-    859,
-    860,
-    861,
-    940,
-    863,
-    864,
-    865,
-    866,
-    867,
-    941,
-    942,
-    943,
-    871,
-    872,
-    802,
-    873,
-    874,
-    944,
-    945,
-    946,
-    947,
-    948,
-    949,
-    950,
-    951,
-    952,
-    953,
-    954,
-    955,
-    956,
-    957,
-    958,
-    959,
-    960,
-    899
-   ]
-  },
-  {
-   "style": 689,
-   "text": "Lokasi telah ditandai untuk inspeksi"
-  },
-  {
-   "style": 713,
-   "text": "Lihat prioritas koridor"
-  },
-  {
-   "style": 539,
-   "children": [
-    775,
-    776,
-    777,
-    778,
-    780,
-    781,
-    916,
-    783,
-    784,
-    785,
-    786,
-    787,
-    788,
-    789,
-    917,
-    791,
-    792,
-    793,
-    794,
-    795,
-    918,
-    919,
-    920,
-    799,
-    800,
-    802,
-    803,
-    804,
-    921,
-    922,
-    923,
-    924,
-    925,
-    926,
-    927,
-    928,
-    929,
-    930,
-    931,
-    932,
-    962,
-    934,
-    935,
-    936,
-    963,
-    829
-   ]
-  },
-  {
-   "style": 708,
-   "text": "Lokasi telah ditandai untuk inspeksi"
-  },
-  {
-   "style": 714,
-   "text": "Lihat prioritas koridor"
-  },
-  {
-   "style": 609,
-   "children": [
-    847,
-    848,
-    849,
-    850,
-    852,
-    853,
-    939,
-    855,
-    856,
-    857,
-    858,
-    859,
-    860,
-    861,
-    940,
-    863,
-    864,
-    865,
-    866,
-    867,
-    941,
-    942,
-    943,
-    871,
-    872,
-    802,
-    873,
-    874,
-    944,
-    945,
-    946,
-    947,
-    948,
-    949,
-    950,
-    951,
-    952,
-    953,
-    954,
-    955,
-    965,
-    957,
-    958,
-    959,
-    966,
-    899
-   ]
-  },
-  {
-   "style": 2,
-   "image": "3961d65a0af6ab41.svg"
-  },
-  {
-   "style": 1,
-   "children": [
-    968
-   ]
-  },
-  {
-   "style": 715
-  },
-  {
-   "style": 716
-  },
-  {
-   "style": 717
-  },
-  {
-   "style": 718
-  },
-  {
-   "style": 2,
-   "image": "39e119354345a8b8.svg"
-  },
-  {
-   "style": 719,
-   "children": [
-    974
-   ]
-  },
-  {
-   "style": 0,
-   "children": [
-    969,
-    970,
-    971,
-    972,
-    973,
-    975,
-    70,
-    71
-   ]
-  },
-  {
-   "style": 720
-  },
-  {
-   "style": 721
-  },
-  {
-   "style": 722
-  },
-  {
-   "style": 723
-  },
-  {
-   "style": 2,
-   "image": "bba807d66b19592a.svg"
-  },
-  {
-   "style": 724,
-   "children": [
-    981
-   ]
-  },
-  {
-   "style": 725,
-   "text": "ANTAR"
-  },
-  {
-   "style": 726,
-   "text": "Risiko lebih rendah. Tetap tepat waktu."
-  },
-  {
-   "style": 0,
-   "children": [
-    969,
-    977,
-    978,
-    979,
-    980,
-    982,
-    983,
-    984
-   ]
-  },
-  {
-   "style": 727,
-   "text": "MODUL SAFERA   /   APLIKASI MITRA"
-  },
-  {
-   "style": 728,
-   "text": "Cara kerja SAFERA"
-  },
-  {
-   "style": 729
-  },
-  {
-   "style": 730,
-   "text": "01"
-  },
-  {
-   "style": 731,
-   "text": "Kondisi jalan"
-  },
-  {
-   "style": 732,
-   "text": "SAFERA menilai kondisi jalan, seperti"
-  },
-  {
-   "style": 733,
-   "text": "jumlah simpang dan laju kendaraan."
-  },
-  {
-   "style": 734
-  },
-  {
-   "style": 735,
-   "text": "02"
-  },
-  {
-   "style": 736,
-   "text": "Seberapa sering dilewati?"
-  },
-  {
-   "style": 737,
-   "text": "Makin sering kamu lewat jalan rawan,"
-  },
-  {
-   "style": 738,
-   "text": "makin besar risikomu."
-  },
-  {
-   "style": 739
-  },
-  {
-   "style": 740,
-   "text": "03"
-  },
-  {
-   "style": 741,
-   "text": "Zona rawan"
-  },
-  {
-   "style": 742,
-   "text": "SAFERA menandai area tempat banyak"
-  },
-  {
-   "style": 743,
-   "text": "jalan berisiko tinggi saling berdekatan."
-  },
-  {
-   "style": 744
-  },
-  {
-   "style": 745,
-   "text": "04"
-  },
-  {
-   "style": 746,
-   "text": "Cara memilih rute"
-  },
-  {
-   "style": 747,
-   "text": "Jika rute tercepat melewati zona rawan,"
-  },
-  {
-   "style": 748,
-   "text": "SAFERA mencari jalur lebih aman"
-  },
-  {
-   "style": 749,
-   "text": "dengan tambahan waktu maksimal 3%."
-  },
-  {
-   "style": 750
-  },
-  {
-   "style": 751,
-   "text": "Kembali ke beranda"
-  },
-  {
-   "style": 67,
-   "children": [
-    986,
-    987,
-    988,
-    989,
-    990,
-    991,
-    992,
-    993,
-    994,
-    995,
-    996,
-    997,
-    998,
-    999,
-    1000,
-    1001,
-    1002,
-    1003,
-    1004,
-    1005,
-    1006,
-    1007,
-    1008,
-    1009,
-    1010
-   ]
-  },
-  {
-   "style": 752
-  },
-  {
-   "style": 753
-  },
-  {
-   "style": 754
-  },
-  {
-   "style": 755
-  },
-  {
-   "style": 2,
-   "image": "851afb1d6b6a66dd.svg"
-  },
-  {
-   "style": 719,
-   "children": [
-    1016
-   ]
-  },
-  {
-   "style": 0,
-   "children": [
-    969,
-    1012,
-    1013,
-    1014,
-    1015,
-    1017,
-    80,
-    81
-   ]
-  },
-  {
-   "style": 756
-  },
-  {
-   "style": 757
-  },
-  {
-   "style": 758
-  },
-  {
-   "style": 759
-  },
-  {
-   "style": 2,
-   "image": "39162f54ed2bca1c.svg"
-  },
-  {
-   "style": 724,
-   "children": [
-    1023
-   ]
-  },
-  {
-   "style": 760,
-   "text": "ANTAR"
-  },
-  {
-   "style": 761,
-   "text": "Risiko lebih rendah. Tetap tepat waktu."
-  },
-  {
-   "style": 0,
-   "children": [
-    969,
-    1019,
-    1020,
-    1021,
-    1022,
-    1024,
-    1025,
-    1026
-   ]
-  },
-  {
-   "style": 762,
-   "text": "MODUL SAFERA   /   APLIKASI MITRA"
-  },
-  {
-   "style": 763,
-   "text": "Cara kerja SAFERA"
-  },
-  {
-   "style": 764
-  },
-  {
-   "style": 765,
-   "text": "01"
-  },
-  {
-   "style": 766,
-   "text": "Kondisi jalan"
-  },
-  {
-   "style": 767,
-   "text": "SAFERA menilai kondisi jalan, seperti"
-  },
-  {
-   "style": 768,
-   "text": "jumlah simpang dan laju kendaraan."
-  },
-  {
-   "style": 769
-  },
-  {
-   "style": 770,
-   "text": "02"
-  },
-  {
-   "style": 771,
-   "text": "Seberapa sering dilewati?"
-  },
-  {
-   "style": 772,
-   "text": "Makin sering kamu lewat jalan rawan,"
-  },
-  {
-   "style": 773,
-   "text": "makin besar risikomu."
-  },
-  {
-   "style": 774
-  },
-  {
-   "style": 775,
-   "text": "03"
-  },
-  {
-   "style": 776,
-   "text": "Zona rawan"
-  },
-  {
-   "style": 777,
-   "text": "SAFERA menandai area tempat banyak"
-  },
-  {
-   "style": 778,
-   "text": "jalan berisiko tinggi saling berdekatan."
-  },
-  {
-   "style": 779
-  },
-  {
-   "style": 780,
-   "text": "04"
-  },
-  {
-   "style": 781,
-   "text": "Cara memilih rute"
-  },
-  {
-   "style": 782,
-   "text": "Jika rute tercepat melewati zona rawan,"
-  },
-  {
-   "style": 783,
-   "text": "SAFERA mencari jalur lebih aman"
-  },
-  {
-   "style": 784,
-   "text": "dengan tambahan waktu maksimal 3%."
-  },
-  {
-   "style": 785
-  },
-  {
-   "style": 786,
-   "text": "Kembali ke beranda"
-  },
-  {
-   "style": 109,
-   "children": [
-    1028,
-    1029,
-    1030,
-    1031,
-    1032,
-    1033,
-    1034,
-    1035,
-    1036,
-    1037,
-    1038,
-    1039,
-    1040,
-    1041,
-    1042,
-    1043,
-    1044,
-    1045,
-    1046,
-    1047,
-    1048,
-    1049,
-    1050,
-    1051,
-    1052
-   ]
-  },
-  {
-   "style": 787
-  },
-  {
-   "style": 788
-  },
-  {
-   "style": 789
-  },
-  {
-   "style": 790
-  },
-  {
-   "style": 791
+   "style": 615
   },
   {
    "style": 2,
    "image": "81784b76818f9a37.svg"
   },
   {
-   "style": 792,
+   "style": 616,
    "children": [
-    1059
+    865
    ]
   },
   {
-   "style": 793,
+   "style": 617,
    "text": "ANTAR"
   },
   {
-   "style": 794,
+   "style": 618,
    "text": "Keselamatan di setiap perjalanan"
   },
   {
-   "style": 795,
+   "style": 619,
    "text": "APLIKASI MITRA   /   MODUL SAFERA"
   },
   {
-   "style": 796
+   "style": 620
   },
   {
-   "style": 797,
+   "style": 621,
    "text": "Masuk sebagai mitra"
   },
   {
@@ -17412,76 +14726,76 @@
    "image": "664b30089648c689.svg"
   },
   {
-   "style": 798,
+   "style": 622,
    "children": [
-    1066
+    872
    ]
   },
   {
-   "style": 799,
+   "style": 623,
    "text": "Universitas Syiah Kuala"
   },
   {
    "style": 67,
    "children": [
     84,
-    1054,
-    1055,
-    1056,
-    1057,
-    1058,
-    1060,
-    1061,
-    1062,
-    1063,
-    1064,
-    1065,
-    1067,
-    1068
+    860,
+    861,
+    862,
+    863,
+    864,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    873,
+    874
    ]
   },
   {
-   "style": 800
+   "style": 624
   },
   {
-   "style": 801
+   "style": 625
   },
   {
-   "style": 802
+   "style": 626
   },
   {
-   "style": 803
+   "style": 627
   },
   {
-   "style": 804
+   "style": 628
   },
   {
    "style": 2,
    "image": "60bf350b5d12dfdf.svg"
   },
   {
-   "style": 792,
+   "style": 616,
    "children": [
-    1075
+    881
    ]
   },
   {
-   "style": 805,
+   "style": 629,
    "text": "ANTAR"
   },
   {
-   "style": 806,
+   "style": 630,
    "text": "Keselamatan di setiap perjalanan"
   },
   {
-   "style": 807,
+   "style": 631,
    "text": "APLIKASI MITRA   /   MODUL SAFERA"
   },
   {
-   "style": 808
+   "style": 632
   },
   {
-   "style": 809,
+   "style": 633,
    "text": "Masuk sebagai mitra"
   },
   {
@@ -17489,36 +14803,36 @@
    "image": "230cc0c03d9b6e1b.svg"
   },
   {
-   "style": 798,
+   "style": 622,
    "children": [
-    1082
+    888
    ]
   },
   {
-   "style": 810,
+   "style": 634,
    "text": "Universitas Syiah Kuala"
   },
   {
    "style": 109,
    "children": [
     135,
-    1070,
-    1071,
-    1072,
-    1073,
-    1074,
-    1076,
-    1077,
-    1078,
-    1079,
-    1080,
-    1081,
-    1083,
-    1084
+    876,
+    877,
+    878,
+    879,
+    880,
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    889,
+    890
    ]
   },
   {
-   "style": 811,
+   "style": 635,
    "text": "Lainnya"
   },
   {
@@ -17545,14 +14859,14 @@
     647,
     649,
     650,
-    1086,
+    892,
     652,
     653,
     654
    ]
   },
   {
-   "style": 812,
+   "style": 636,
    "text": "Parkir di bahu jalan"
   },
   {
@@ -17579,14 +14893,14 @@
     647,
     649,
     650,
-    1088,
+    894,
     652,
     653,
     654
    ]
   },
   {
-   "style": 813,
+   "style": 637,
    "text": "Lampu jalan mati"
   },
   {
@@ -17613,7 +14927,7 @@
     647,
     649,
     650,
-    1090,
+    896,
     652,
     653,
     654
@@ -17624,7 +14938,7 @@
    "text": "Memeriksa ruas…"
   },
   {
-   "style": 814
+   "style": 638
   },
   {
    "style": 67,
@@ -17653,17 +14967,17 @@
     222,
     223,
     225,
-    1092,
+    898,
     227,
     228,
     229,
-    1093,
+    899,
     231,
     232
    ]
   },
   {
-   "style": 815,
+   "style": 639,
    "text": "Lainnya"
   },
   {
@@ -17690,14 +15004,14 @@
     659,
     661,
     662,
-    1095,
+    901,
     664,
     665,
     666
    ]
   },
   {
-   "style": 816,
+   "style": 640,
    "text": "Parkir di bahu jalan"
   },
   {
@@ -17724,14 +15038,14 @@
     659,
     661,
     662,
-    1097,
+    903,
     664,
     665,
     666
    ]
   },
   {
-   "style": 817,
+   "style": 641,
    "text": "Lampu jalan mati"
   },
   {
@@ -17758,7 +15072,7 @@
     659,
     661,
     662,
-    1099,
+    905,
     664,
     665,
     666
@@ -17769,7 +15083,7 @@
    "text": "Memeriksa ruas…"
   },
   {
-   "style": 818
+   "style": 642
   },
   {
    "style": 109,
@@ -17798,11 +15112,11 @@
     245,
     246,
     248,
-    1101,
+    907,
     250,
     251,
     252,
-    1102,
+    908,
     254,
     255
    ]
@@ -17812,15 +15126,15 @@
    "image": "6859dd1c7f88f205.svg"
   },
   {
-   "style": 819,
+   "style": 643,
    "children": [
-    1104
+    910
    ]
   },
   {
    "style": 330,
    "children": [
-    1105
+    911
    ]
   },
   {
@@ -17830,7 +15144,7 @@
   {
    "style": 347,
    "children": [
-    1107
+    913
    ]
   },
   {
@@ -17855,7 +15169,7 @@
     433,
     434,
     436,
-    1106,
+    912,
     440,
     441,
     442,
@@ -17870,28 +15184,28 @@
     451,
     452,
     453,
-    1108
+    914
    ]
   },
   {
-   "style": 820
+   "style": 644
   },
   {
-   "style": 821,
+   "style": 645,
    "children": [
     404
    ]
   },
   {
-   "style": 822,
+   "style": 646,
    "text": "ZONA RAWAN"
   },
   {
-   "style": 823,
+   "style": 647,
    "text": "Kurangi kecepatan"
   },
   {
-   "style": 824
+   "style": 648
   },
   {
    "style": 67,
@@ -17907,10 +15221,10 @@
     402,
     366,
     367,
-    1110,
-    1111,
-    1112,
-    1113,
+    916,
+    917,
+    918,
+    919,
     373,
     374,
     375,
@@ -17924,7 +15238,7 @@
     412,
     413,
     414,
-    1114
+    920
    ]
   },
   {
@@ -17949,7 +15263,7 @@
     433,
     434,
     436,
-    1106,
+    912,
     763,
     441,
     442,
@@ -17964,11 +15278,11 @@
     451,
     452,
     453,
-    1108
+    914
    ]
   },
   {
-   "style": 825
+   "style": 649
   },
   {
    "style": 67,
@@ -17984,10 +15298,10 @@
     753,
     366,
     367,
-    1110,
-    1111,
-    1112,
-    1113,
+    916,
+    917,
+    918,
+    919,
     373,
     374,
     375,
@@ -18001,7 +15315,7 @@
     412,
     413,
     414,
-    1117
+    923
    ]
   },
   {
@@ -18009,15 +15323,15 @@
    "image": "a65d43227d7fc337.svg"
   },
   {
-   "style": 819,
+   "style": 643,
    "children": [
-    1119
+    925
    ]
   },
   {
    "style": 330,
    "children": [
-    1120
+    926
    ]
   },
   {
@@ -18027,7 +15341,7 @@
   {
    "style": 347,
    "children": [
-    1122
+    928
    ]
   },
   {
@@ -18052,7 +15366,7 @@
     462,
     463,
     465,
-    1121,
+    927,
     469,
     470,
     471,
@@ -18067,11 +15381,11 @@
     480,
     481,
     482,
-    1123
+    929
    ]
   },
   {
-   "style": 826
+   "style": 650
   },
   {
    "style": 109,
@@ -18087,10 +15401,10 @@
     418,
     384,
     385,
-    1110,
-    1111,
-    1112,
-    1113,
+    916,
+    917,
+    918,
+    919,
     391,
     392,
     393,
@@ -18104,7 +15418,7 @@
     423,
     424,
     425,
-    1125
+    931
    ]
   },
   {
@@ -18129,7 +15443,7 @@
     462,
     463,
     465,
-    1121,
+    927,
     770,
     470,
     471,
@@ -18144,11 +15458,11 @@
     480,
     481,
     482,
-    1123
+    929
    ]
   },
   {
-   "style": 827
+   "style": 651
   },
   {
    "style": 109,
@@ -18164,10 +15478,10 @@
     757,
     384,
     385,
-    1110,
-    1111,
-    1112,
-    1113,
+    916,
+    917,
+    918,
+    919,
     391,
     392,
     393,
@@ -18181,7 +15495,7 @@
     423,
     424,
     425,
-    1128
+    934
    ]
   }
  ]

@@ -14,11 +14,10 @@ import {
   PanelsTopLeft,
   Play,
   Pause,
-  Expand,
-  ZoomIn,
   Ellipsis,
   X,
 } from 'lucide-react'
+import { accounts, signIn } from './accounts'
 import { request, type Comparison } from './data'
 import { categories, saveReport, sites, type RouteId } from './nearMiss'
 import { routeLabels } from './AntarRoute'
@@ -66,7 +65,18 @@ const query = new URLSearchParams(location.search)
 const initial = Number(query.get('layar'))
 const chooser = (route: RouteId, light: boolean) =>
   (route === 'alternative' ? 264 : 348) + (light ? 1266 : 0)
-const isK3 = (id: number) => frames[id].title.includes('K3')
+// Old bookmarks for the two sets of K3 frames now lead to the live summary.
+const legacyDashboard = [1101, 1175, 1227, 2367, 2441, 2493].includes(initial)
+
+function openDishub(destination: string = accounts.Dishub.home, navigation: 'assign' | 'replace' = 'assign') {
+  try {
+    signIn('Dishub', destination, navigation)
+  } catch {
+    // The login page explains how to enable storage for demo accounts.
+    location.replace('/login')
+  }
+}
+
 function viewport() {
   return { w: document.documentElement.clientWidth, h: document.documentElement.clientHeight }
 }
@@ -109,7 +119,7 @@ function Artwork({
         />
       )
     }
-    if (item.text === 'Jl. Teuku Umar' && !isK3(id)) {
+    if (item.text === 'Jl. Teuku Umar') {
       const centered = style.left === '119px'
       return (
         <span
@@ -271,7 +281,7 @@ function Screen({
     const reduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
-    setPrevious(!reduced && isK3(current) === isK3(id) ? current : undefined)
+    setPrevious(reduced ? undefined : current)
     setCurrent(id)
   }
   const motion = previous === undefined ? undefined : transition(previous, id)
@@ -369,7 +379,6 @@ export default function MitraDemo() {
   const [size, setSize] = useState(viewport)
   const [playback, setPlayback] = useState<Playback>('manual')
   const [menu, setMenu] = useState(false)
-  const [fit, setFit] = useState(false)
   const [hidden, setHidden] = useState(document.hidden)
   const [id, setId] = useState(frames[initial] ? initial : 13)
   const [data, setData] = useState<Comparison>()
@@ -381,20 +390,13 @@ export default function MitraDemo() {
   const [receipt, setReceipt] = useState<ReturnType<typeof saveReport>>()
   const frame = frames[id]
   const light = frame.title.startsWith('Emerald')
-  const wide = isK3(id)
-  const desktop = size.w > 790 && size.h >= 585 && !wide
+  const desktop = size.w > 790 && size.h >= 585
   const availableHeight = Math.max(120, size.h - (desktop ? 34 : 72))
-  const boardScale = Math.min(size.w / 1280, availableHeight / 840, 1.3)
-  const compactBoard = boardScale < 0.7
-  const zoom = wide
-    ? fit || !compactBoard
-      ? boardScale
-      : Math.max(0.82, boardScale)
-    : Math.min(
-        (size.w - (desktop ? 395 : 0)) / 390,
-        availableHeight / 844,
-        1.15,
-      )
+  const zoom = Math.min(
+    (size.w - (desktop ? 395 : 0)) / 390,
+    availableHeight / 844,
+    1.15,
+  )
   const finished = /Tiba/.test(frame.title) && !/Transisi/.test(frame.title)
   const paused = hidden || menu || playback === 'paused'
   const active = !finished && playback !== 'manual'
@@ -427,6 +429,10 @@ export default function MitraDemo() {
     }
   }, [])
   useEffect(() => {
+    if (legacyDashboard) {
+      openDishub(accounts.Dishub.home, 'replace')
+      return
+    }
     let current = true
     loadDemoRoutes()
       .then((result) => {
@@ -567,20 +573,14 @@ export default function MitraDemo() {
       {playing ? 'Jeda demo' : active ? 'Lanjutkan demo' : 'Putar demo'}
     </button>
   )
-  const boardButton = (
-    <button
-      onClick={() => {
-        setFit(false)
-        go(wide ? (light ? 1358 : 92) : light ? 2367 : 1101)
-      }}
-    >
-      <PanelsTopLeft size={17} />
-      {wide ? 'Aplikasi mitra' : 'Dasbor K3'}
+  const dashboardButton = (
+    <button onClick={() => openDishub()} title="Buka ringkasan SAFERA sebagai Dinas Perhubungan">
+      <PanelsTopLeft size={17} /> Dasbor K3
     </button>
   )
   const controls = (
     <>
-      {(desktop || wide) && (
+      {desktop && (
         <button onClick={restart}>
           <RotateCcw size={17} /> Ulangi demo
         </button>
@@ -589,7 +589,7 @@ export default function MitraDemo() {
         <Route size={17} />
         Langsung pilih rute
       </button>
-      {!wide && boardButton}
+      {dashboardButton}
       <div className="partner-links">
         <a href="/uji-rute">
           Uji SAFERA API <ArrowUpRight size={14} />
@@ -612,7 +612,8 @@ export default function MitraDemo() {
   if (!data)
     return (
       <main className="antar" role="status">
-        {error || 'Memuat rute SAFERA…'}
+        {legacyDashboard ? 'Membuka dasbor SAFERA…' : error || 'Memuat rute SAFERA…'}
+        {error && dashboardButton}
         {error && (
           <button
             onClick={() => {
@@ -630,7 +631,6 @@ export default function MitraDemo() {
       className={
         'antar' +
         (light ? ' emerald' : '') +
-        (wide ? ' wide' : '') +
         (!desktop ? ' compact' : '')
       }
     >
@@ -661,13 +661,13 @@ export default function MitraDemo() {
           {controls}
         </div>
       )}
-      <div className={wide ? 'partner-board' : 'partner-stage'}>
+      <div className="partner-stage">
         <section
           className="phone"
           inert={menu}
           data-paused={paused || undefined}
           aria-label={frame.title}
-          style={{ zoom, width: wide ? 1280 : 390, height: wide ? 840 : 844 }}
+          style={{ zoom }}
         >
           <Screen id={id} data={data} choice={choice} paused={paused} />
           {frame.links.map((link, i) => {
@@ -702,18 +702,10 @@ export default function MitraDemo() {
       )}
       {!desktop && (
         <div className="partner-tools">
-          {wide ? boardButton : playbackButton}
-          {wide && compactBoard && (
-            <button onClick={() => setFit((v) => !v)}>
-              {fit ? <ZoomIn size={16} /> : <Expand size={16} />}
-              {fit ? 'Perbesar' : 'Sesuaikan'}
-            </button>
-          )}
-          {!wide && (
-            <button aria-label="Ulangi demo" onClick={restart}>
-              <RotateCcw size={18} />
-            </button>
-          )}
+          {playbackButton}
+          <button aria-label="Ulangi demo" onClick={restart}>
+            <RotateCcw size={18} />
+          </button>
           <button
             aria-label="Menu demo"
             aria-expanded={menu}
@@ -730,15 +722,14 @@ export default function MitraDemo() {
         </div>
       )}
       {receipt &&
-        !wide &&
         frame.title.includes('Laporan') &&
         !frame.title.endsWith('Lapor') && (
-          <a
+          <button
             className="partner-result"
-            href={'/?topik=near-miss&lokasi=' + choice}
+            onClick={() => openDishub('/?topik=near-miss&lokasi=' + choice)}
           >
             {receipt.matches.length} laporan · Lihat di dasbor Dishub
-          </a>
+          </button>
         )}
       {error && (
         <button

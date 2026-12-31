@@ -68,10 +68,6 @@
   flex-wrap: wrap;
   column-gap: min(8vw, 110px);
   row-gap: 0;
-  &.wide {
-    flex-direction: column;
-    justify-content: center;
-  }
   .antar-art,
   .antar-art > div {
     position: absolute;
@@ -374,18 +370,6 @@
       border-top: 1px solid var(--stroke);
       color: var(--dim);
     }
-  }
-  .partner-board {
-    display: grid;
-    width: 100%;
-    height: calc(100dvh - 72px);
-    overflow: auto;
-    align-items: safe center;
-    justify-items: safe center;
-  }
-  .partner-board .phone {
-    box-shadow: none;
-    border-radius: 0;
   }
   &.compact {
     flex-direction: column;

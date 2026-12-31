@@ -31,7 +31,7 @@ export function switchAccount() {
   location.replace('/login')
 }
 
-export function signIn(role: Role, destination: string) {
+export function signIn(role: Role, destination: string, navigation: 'replace' | 'assign' = 'replace') {
   sessionStorage.setItem(key, role)
-  location.replace(destination)
+  location[navigation](destination)
 }
